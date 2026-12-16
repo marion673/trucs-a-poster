@@ -1,1 +1,1 @@
-window.TAP_LATEST={v:6,date:"2026-12-16"};
+window.TAP_LATEST={v:7,date:"2026-12-16"};
