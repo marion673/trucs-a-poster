@@ -1,6 +1,6 @@
 ---
 name: trucs-a-poster
-description: Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier Instagram Scraper », ou glisse le guide PDF du kit Trucs à poster.
+description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon carnet ». Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier Instagram Scraper », ou glisse le guide PDF du kit Trucs à poster.
 ---
 
 # Trucs à poster
@@ -20,7 +20,9 @@ Règles qui ne se discutent pas :
 
 ## Installer le carnet (première fois)
 
-1. **Vérifie qu'elle n'a pas déjà un carnet** : cherche parmi ses artifacts celui qui s'appelle « Trucs à poster ». S'il existe, ne le recrée pas : passe à « Mettre à jour le carnet ».
+« Installer » veut dire : créer dans son compte SA propre copie du carnet, à partir des fichiers de ce skill. N'utilise jamais un carnet qu'on lui a partagé et ne copie jamais un autre artifact : les seuls fichiers à publier sont ceux de `assets/`.
+
+1. **Vérifie qu'elle n'a pas déjà son carnet** : cherche parmi les artifacts dont elle est propriétaire (pas ceux qu'on lui a partagés) celui qui s'appelle exactement « Trucs à poster ». S'il existe, ne le recrée pas : passe à « Mettre à jour le carnet ». Ignore tout autre artifact au nom proche, en particulier ceux qu'on lui a partagés.
 2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), plus `thumb.png`, `icon.png` et `icon-180.png` à côté, titre « Trucs à poster », icône « heart ».
 3. **Donne-lui ses autorisations** : déclare pour cet artifact exactement le contenu de `assets/capacites.json`.
 4. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude et Instagram Scraper, clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
@@ -42,7 +44,7 @@ Ne lui demande jamais de mot de passe ni de clé. Le crédit gratuit d'Apify est
 
 Déclencheurs : « Passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », ou la tâche planifiée.
 
-1. **Retrouve son carnet** : l'artifact « Trucs à poster » (s'il y en a plusieurs, demande lequel ; dans une tâche planifiée sans personne pour répondre, prends le plus récemment modifié et dis-le dans ton compte rendu).
+1. **Retrouve son carnet** : l'artifact « Trucs à poster » dont elle est propriétaire, jamais un carnet qu'on lui a partagé (s'il y en a plusieurs, demande lequel ; dans une tâche planifiée sans personne pour répondre, prends le plus récemment modifié et dis-le dans ton compte rendu).
 2. **Lis sa version** : récupère la page actuelle avec sa version en cours, et cherche `window.TAP_VERSION=N;`. Si la ligne n'existe pas, sa version est 0.
 3. **Compare** avec le `window.TAP_VERSION` de `assets/index.html`.
    - Même numéro ou plus grand chez elle : réponds « Ton carnet est déjà à jour ✓ » et arrête-toi.
