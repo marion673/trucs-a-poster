@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trucs à poster</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="claude:search" content="Application de planning Instagram façon carnet : vue d'ensemble, veille de ce qui marche dans sa niche, banque d'idées, planning (semaine, circuit de production, calendrier), statistiques et réglages. Claude y propose des idées, des accroches, des scripts et analyse les reels repérés. Équivalent d'un planning éditorial ou d'un hook board pour créatrices de contenu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, énergique, carnet d'entrepreneuse — une appli qu'on a envie d'ouvrir
+   IDEA: un carnet ouvert sur papier quadrillé, onglets en marque-pages, cartes scotchées
+   PICTURE: chaque onglet est l'outil lui-même (tableau, galerie, calendrier)
+   COLOUR+TYPE: blanc quadrillé pêche très pâle, framboise, pastels lavande/pêche/rose ; Poppins + Caveat
+   LAYOUT: barre d'onglets en haut, contenu en bandes, tiroir d'édition à droite */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1418);--grid:light-dark(#fef3ef,#261c22);--paper:light-dark(#fff,#2a1d24);--soft:light-dark(#faf7f8,#241a20);--ink:light-dark(#7a3b5c,#f5ecf0);--pru:light-dark(#7a3b5c,#e3a9c6);--rose:light-dark(#fde7ee,#3a2230);--mute:light-dark(#8b7f85,#b9a9b1);--fr:light-dark(#b03a6a,#f0789a);--line:light-dark(#efe6ea,#3a2a32);--peach:#ffd6b8;--E:#adbdff;--A:#ffb98a;--T:#f590a8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;background-attachment:fixed;color:var(--ink);font:14px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,2.4vw,28px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:18px;color:var(--pru);font-weight:700}
+.hand{display:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--fr);outline-offset:2px}
+.btn{border:0;border-radius:999px;padding:8px 16px;min-height:38px;font-size:13.5px;background:var(--fr);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:wait}
+.chip{font-size:12px;color:var(--mute);white-space:nowrap}.chip+.chip::before{content:'· ';}
+.pil{color:var(--ink);font-weight:500}.pil::after{display:none}.chip.pil+.chip::before{content:''}.pil::before{content:''!important;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.empty{color:var(--mute);font-style:italic}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;padding:10px max(4vw,14px)}
+.logo{flex:none;font-weight:700;font-size:15px;color:var(--fr);white-space:nowrap}.logo span{font-family:Caveat,cursive;font-size:20px;font-weight:600;color:var(--fr)}
+nav{flex:1 1 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:8px 9px;font-weight:500;font-size:13.5px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--fr);font-weight:600;box-shadow:inset 0 -2px 0 var(--fr)}
+.sync{flex:none;max-width:120px;font-size:12px;line-height:1.3;color:var(--mute);text-align:right}
+@media(max-width:900px){.bar .wrap{flex-wrap:wrap;gap:6px}.sync{max-width:none;text-align:left;order:3;width:100%}nav{order:2;width:100%}}
+
+.ni,.ns,.mob{display:none}
+.agd{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.agr{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper);text-align:left;font:inherit;color:var(--ink);width:100%;cursor:pointer}
+.agr .dt{flex:none;width:52px;text-align:center;line-height:1.1;color:var(--fr);font-weight:700;font-size:18px}.agr .dt small{display:block;font-size:10.5px;font-weight:500;color:var(--mute);text-transform:uppercase}
+.agr .tx{flex:1;min-width:0}.agr .tx b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agr .tx span{font-size:12px;color:var(--mute)}
+.agr.hole{border-style:dashed;background:transparent;color:var(--mute)}
+.banner{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+</style>
+<header class="bar"><div class="wrap">
+  <div class="logo">Trucs <span>à poster</span></div>
+  <nav id="nav" aria-label="Onglets">
+    <a href="#apercu"><i class="ni" aria-hidden="true">🏠</i><span class="nl">Vue d'ensemble</span><span class="ns">Accueil</span></a><a href="#niche"><i class="ni" aria-hidden="true">🔥</i><span class="nl">Ce qui marche</span><span class="ns">Tendances</span></a><a href="#idees"><i class="ni" aria-hidden="true">💡</i><span class="nl">Mes idées</span><span class="ns">Idées</span></a><a href="#planning"><i class="ni" aria-hidden="true">📅</i><span class="nl">Mon planning</span><span class="ns">Planning</span></a><a href="#stats"><i class="ni" aria-hidden="true">📊</i><span class="nl">Mes stats</span><span class="ns">Stats</span></a><a href="#reglages"><i class="ni" aria-hidden="true">⚙️</i><span class="nl">Réglages</span><span class="ns">Réglages</span></a>
+  </nav>
+  <div class="sync" id="genbar" hidden style="color:var(--fr)"></div><div class="sync" id="sync">Ouverture du carnet…</div>
+</div></header>
+<div class="wrap" style="padding:0 max(4vw,14px)"><div id="banner"></div><div id="vbanner"></div></div>
+
+<main>
+<style>
+.view[hidden]{display:none}
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;background:light-dark(#fffaf7,#2a1d24);border:1px solid var(--line);border-radius:16px}
+.stat{padding:12px 16px}.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:24px;line-height:1;font-weight:700;color:var(--pru);margin-bottom:6px}
+.stat small{color:var(--mute);font-size:12px}
+.todo{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 4px;padding:14px 18px;border-radius:18px;background:var(--pru);color:#fff;text-decoration:none}.todo small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:600}.todo b{display:block;font-size:17px;margin-top:2px}.todo span.s{display:block;font-size:12.5px;opacity:.85;margin-top:2px}.todo em{flex:none;font-style:normal;background:#fff4c9;color:#3a2530;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px}.todo:hover em{background:#fff}
+.nb{display:inline-block;margin-left:5px;min-width:18px;padding:1px 5px;border-radius:999px;background:var(--fr);color:#fff;font-size:10.5px;font-weight:700;font-style:normal;text-align:center;line-height:16px}
+.alerts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
+.alert{font-size:12.5px;color:var(--mute)}.alert::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fr);margin-right:8px;vertical-align:2px}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.big{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;min-height:116px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left}
+.big:hover,.idea:hover,.card:hover{border-color:color-mix(in srgb,var(--fr) 40%,var(--line))}
+.day{font-weight:500;font-size:12px;color:var(--fr);text-transform:capitalize}
+.big h3{font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.row{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;width:100%}
+.row b{font-size:14px;white-space:nowrap}
+@media(max-width:820px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}.week,.two{grid-template-columns:1fr}}
+</style>
+<section class="view band" id="v-apercu" hidden><div class="wrap ovgrid">
+  <aside class="igp" id="igp" hidden></aside>
+  <div class="ovmain">
+    <p class="hand" id="hello">coucou ✿</p>
+    <h1 id="headline" style="font-size:24px;font-weight:700;color:var(--fr)">Coucou</h1>
+    <a class="todo" id="todo" href="#planning" hidden></a>
+    <div class="stats4" id="stats4"></div>
+    <div class="alerts" id="alerts"></div>
+    <h2 style="margin-top:28px">À venir</h2><p class="hand">les 3 prochains à sortir ↓</p>
+    <div class="week" id="week"></div>
+    <h2 style="margin-top:28px">Ça cartonne dans ta niche</h2><p class="hand"><span id="xinfo"></span> <a href="#niche" style="color:inherit">tout voir →</a></p>
+    <div class="mini" id="lastNiche"></div>
+  </div>
+</div></section>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+.form .wide{grid-column:span 2}.form .full{grid-column:1/-1}
+input[type=text],input[type=url],input[type=number],input[type=date],input[type=search],select,textarea{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 11px;font-size:14px;min-height:38px;color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical;line-height:1.45}
+.ovgrid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:36px;align-items:start}
+@media (max-width:900px){.ovgrid{grid-template-columns:1fr}}
+.igp{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;position:sticky;top:76px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c1c1c;box-shadow:0 6px 24px -14px #7a3b5c55}
+.igp .bar{display:flex;align-items:center;justify-content:center;gap:5px;padding:12px 14px 6px;font-weight:700;font-size:15px}
+.igp .bar svg{flex:none}
+.igp .hd{display:flex;align-items:center;gap:18px;padding:10px 16px 4px}
+.igp .ava{flex:none;display:block}
+.igp .hd>div{min-width:0}
+.igp .av{width:82px;height:82px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px #dbdbdb}
+.igp .nm{font-weight:700;font-size:13.5px;line-height:1.25;margin-bottom:6px}
+.igp .ct{display:flex;gap:16px}.igp .ct div{display:flex;flex-direction:column;font-size:12px;line-height:1.2}.igp .ct b{font-size:15px}
+.igp .bio{padding:8px 16px 0;font-size:12.5px;line-height:1.45;white-space:pre-line}
+.igp .lk{display:block;padding:2px 16px 0;font-size:12.5px;color:#00376b;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igp .bt{display:flex;gap:6px;padding:12px 16px 4px}.igp .bt a{flex:1;text-align:center;background:#efefef;border-radius:8px;padding:6px 0;font-size:12.5px;font-weight:600;color:#1c1c1c;text-decoration:none}
+.igp .hl{display:flex;gap:16px;padding:10px 16px 12px}.igp .hl a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#1c1c1c;text-decoration:none;width:74px;text-align:center;white-space:nowrap}
+.igp .hl img{width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px #dbdbdb}
+.igp .tabs{display:flex;border-top:1px solid #efefef}.igp .tabs button{flex:1;background:none;border:0;border-bottom:1.5px solid transparent;padding:9px 0;cursor:pointer;color:#8e8e8e;display:flex;justify-content:center}
+.igp .tabs button[aria-pressed=true]{color:#1c1c1c;border-color:#1c1c1c}
+.igp .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.igp .gr a{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f3f3f3;display:block}
+.igp .gr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.igp .gr .tg{position:absolute;left:5px;bottom:5px;display:flex;align-items:center;gap:4px;background:#fffffff0;color:#3a2530;border-radius:999px;padding:2px 7px 2px 4px;font-size:10px;font-weight:600}.igp .gr .tg:empty{display:none}.igp .gr .tg i{width:9px;height:9px;border-radius:50%;display:block}
+.igp .gr .pv{position:absolute;right:6px;left:auto;bottom:5px;color:#fff;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px #0009;display:flex;align-items:center;gap:3px}
+.igp .gr .md{position:absolute;right:6px;top:6px;font-size:13px;filter:drop-shadow(0 1px 2px #0007)}
+.igp .ft{font-size:11px;color:#8e8e8e;text-align:center;padding:8px}
+.ovtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.igc{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 16px 10px 10px;text-decoration:none;color:var(--ink);max-width:380px}
+.igc img{width:52px;height:52px;border-radius:50%;object-fit:cover;outline:2px solid var(--rose);outline-offset:2px}
+.igc b{font-size:13px;color:var(--pru)}.igc .nb{display:flex;gap:14px;font-size:12px;color:var(--mute)}.igc .nb strong{color:var(--ink);font-size:14px}
+.igc .bio{font-size:11.5px;color:var(--mute);line-height:1.3;margin-top:2px}
+.igc:hover{border-color:color-mix(in srgb,var(--fr) 40%,var(--line))}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,160px));gap:14px;margin-top:10px}
+.mini .tile .ov b{font-size:18px}
+.mini .idea .foot{justify-content:space-between!important;align-items:center}.ix{all:unset;min-width:28px;height:28px;padding:0 8px;box-sizing:border-box;border-radius:999px;text-align:center;font-size:14px;line-height:28px;color:var(--mute);cursor:pointer;opacity:.45;filter:grayscale(1)}.ix:hover,.ix:focus{filter:none}.ix:hover,.ix:focus{opacity:1;background:var(--paper)}.ix.on{filter:none;opacity:1;background:#b8445e;color:#fff;font-size:12px;font-weight:600}
+.cap{font-size:12px;line-height:1.3;margin-top:5px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini .sv{font-size:11px;color:var(--mute)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px 14px;margin-top:14px}
+.rc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--rose),light-dark(#fff3ec,#2a1d24));display:block;text-decoration:none}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .ph{position:absolute;inset:0;padding:14px;font-size:13px;font-weight:600;color:var(--pru);display:flex;align-items:center}
+.tile .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,#2b0f1ecc);color:#fff;display:flex;flex-direction:column;line-height:1.05}
+.tile .ov b{font-size:22px;font-weight:700}.tile .ov small{font-size:10.5px;letter-spacing:.04em;opacity:.85}
+.tile .xb{position:absolute;top:8px;left:8px;background:#fff8d6;color:#5a3a00;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700}
+.tile .nw{position:absolute;top:8px;right:8px;background:var(--fr);color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700}
+.tile:hover{outline:2px solid color-mix(in srgb,var(--fr) 50%,transparent)}
+.rt{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rm{margin:0;font-size:11.5px;color:var(--mute)}.dotp{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px}
+.rbtn{width:100%;justify-content:center;background:var(--pru);min-height:34px;padding:6px 10px;font-size:12.5px}
+.rd summary{cursor:pointer;font-size:12px;color:var(--mute)}.rd h4{margin:8px 0 2px;font-size:11.5px;color:var(--mute)}.rd p{margin:0;font-size:12.5px;line-height:1.4}
+.rlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px!important}.lk{border:0;background:none;color:var(--mute);font-size:12px;cursor:pointer;padding:0;text-decoration:underline}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.pcard span{font-size:12px;color:var(--mute)}.pcard b{font-size:20px;color:var(--pru)}.pcard small{font-size:11px;color:var(--mute)}
+.stc{display:flex;gap:12px;align-items:center;min-width:230px}.stth{flex:none;display:block;width:54px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--rose)}.stth img{width:100%;height:100%;object-fit:cover}.stth:hover{outline:2px solid var(--fr)}
+.stt{color:var(--ink);text-decoration:none;font-weight:600}.stt:hover{color:var(--fr);text-decoration:underline}
+.sth{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}.sth[aria-pressed=true]{color:var(--fr)}
+#stbl td.top1{color:var(--fr);font-weight:700}
+.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:4px;border-radius:50%;border:1px solid var(--mute);font:italic 600 10px/1 Georgia,serif;color:var(--mute);cursor:help;position:relative;vertical-align:1px}
+.info.w:hover::after,.info.w:focus::after{width:320px}
+.info.l::after{right:auto!important;left:-8px}
+input::placeholder,textarea::placeholder{color:#c4babe!important;font-weight:400!important;font-style:italic!important;opacity:1}
+.btn.ok{background:#3f8a5a!important}
+#pmsg a{color:var(--fr);font-weight:600}
+.pchoose{margin:-4px 0 8px;font-size:12.5px;color:var(--mute)}.popt .pv{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fr);margin-bottom:4px;font-style:normal}.popt[aria-pressed=true] .pv::after{content:' · choisie ✓'}
+.pmine{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:12.5px;color:var(--mute);font-weight:600}.pmine textarea{font:inherit;font-weight:400;font-size:13px;color:var(--ink);border:1.5px dashed var(--line);border-radius:12px;padding:9px 11px;background:var(--paper);min-height:0;resize:vertical}.pmine textarea.sugg{color:#a99ea3;font-style:italic;font-weight:300}.pmine textarea:focus{border-style:solid;border-color:var(--fr);outline:none}
+.pval{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.pval .regen{margin:0}.pval .btn{padding:7px 14px;font-size:13px}
+.tagrow[hidden],#txtbox[hidden]{display:none!important}
+#stepper,#pinf,#finf,.dmeta .mlab>span{display:none!important}.dmeta{gap:6px!important;margin-top:4px}.dmeta .chipsel{min-height:0!important;padding:3px 10px!important;font-size:12.5px!important;border-color:transparent!important;background:var(--soft)!important}.dmeta select{font-size:12.5px!important}
+.prog{display:flex;align-items:center;gap:8px;margin-top:2px}.prog .pbar{flex:1 1 auto;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.prog .pbar i{display:block;height:100%;background:var(--c,var(--fr));border-radius:99px}.prog small{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.card[draggable=true]{cursor:grab}.card.dragging{opacity:.45}.col.over{outline:2px dashed var(--fr);outline-offset:-4px;background:color-mix(in srgb,var(--fr) 6%,var(--soft))}
+.igwait{border:1px dashed var(--line);border-radius:16px;padding:14px 16px;background:var(--paper);font-size:13px}.gr .noimg{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;background:light-dark(#f3ece9,#2a2026);font-size:22px}
+.igwait .igsteps{margin:6px 0 10px 18px;padding:0;color:var(--mute);line-height:1.7}.igwait .igsteps a{font-weight:600}.igcopy{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:1px 9px;font-size:12px;cursor:pointer;margin-left:4px}.igwait .btn{margin:4px 8px 0 0}
+.igwait p{margin:4px 0 8px;color:var(--mute)}.igwait a{color:var(--fr);font-weight:600}
+.ptools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:10px}.ptools .tl{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:999px}.ptools .tl:hover,.ptools .tl.on{background:var(--soft);color:var(--fr)}.ptools{gap:6px!important}.ptools .tlh{flex-basis:100%;font-size:12.5px;color:var(--mute);margin:0 0 -2px 2px}.ptools .tl{color:var(--fr)!important;background:var(--soft);white-space:nowrap;padding:6px 11px!important;font-size:12.5px!important}.ptools .tl:hover,.ptools .tl.on{background:color-mix(in srgb,var(--fr) 12%,var(--paper))!important}@media(max-width:640px){.ptools .btn{flex-basis:100%;margin-left:0!important;margin-top:4px;text-align:center;justify-content:center}}.ptools .btn{margin-left:auto;padding:7px 16px;font-size:13px}
+.pcons{display:flex;gap:8px;margin-top:10px}.pcons input{flex:1 1 auto;min-width:0;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--paper);color:var(--ink)}.pcons .btn{flex:none;padding:7px 12px;font-size:12.5px}
+.psec.later{background:transparent;padding:8px 12px}.psec.later h4{margin:0;color:var(--mute)}.psec.later .num{background:var(--line);color:var(--mute)}
+.nextbar[hidden]{display:none!important}
+.hint{font-size:11.5px;color:var(--mute);font-weight:400;line-height:1.4}
+.pil3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pil3 div{background:var(--soft);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--ink)}.pil3 b{display:block;font-size:14px;margin-bottom:2px}@media(max-width:700px){.pil3{grid-template-columns:1fr}}
+.info:hover::after,.info:focus::after{content:attr(data-tip);position:absolute;top:22px;right:-8px;width:240px;background:var(--pru);color:#fff;font:400 12px/1.45 Poppins,system-ui,sans-serif;text-align:left;white-space:pre-line;padding:9px 11px;border-radius:10px;z-index:9;box-shadow:0 6px 18px -8px #0006}
+.scroll{padding-bottom:140px;margin-bottom:-140px}
+.mi{width:72px!important;min-height:30px!important;padding:3px 6px!important;text-align:right;font-size:13.5px!important;border-style:dashed!important}.top1 .mi{color:var(--fr);font-weight:700}
+.flab{font-size:11.5px;color:var(--mute);width:54px;flex:none}
+#nfilters{flex-direction:column;align-items:stretch;gap:8px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow select{width:auto;min-width:220px;border-radius:999px;font-size:13px;min-height:34px;padding:5px 14px}
+.pdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+details.add{margin-top:26px}details.add summary{cursor:pointer;color:var(--fr);font-weight:600;font-size:13.5px}
+.fiche{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px}
+.fiche .pic{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--rose),#fff3ec);position:relative}
+.fiche .pic img{width:100%;height:100%;object-fit:cover}
+.fcap{position:absolute;left:8px;right:8px;bottom:8px;background:#2b0f1ecc;color:#fff;border-radius:10px;padding:6px 9px;font-size:12px;line-height:1.35}
+.fctl{display:flex;gap:6px;margin-top:8px}.fctl .btn{flex:1;justify-content:center;padding:6px 8px}.fctl .btn.ghost{flex:0 0 40px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.fr{flex:0 0 92px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:4px;cursor:pointer;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px}
+.fr img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:7px}.fr span{font-size:10.5px;line-height:1.3;color:var(--mute)}
+.fr.on{border-color:var(--fr);box-shadow:0 0 0 1px var(--fr)}
+.fiche h4{margin:12px 0 4px;font-size:12px;color:var(--mute);font-weight:600}
+.fiche p{margin:0;white-space:pre-wrap}
+@media(max-width:600px){.fiche{grid-template-columns:1fr}.fiche .pic{max-width:220px}}
+.nc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.nc .hook{font-weight:600;font-size:16px;line-height:1.3}
+.nc .why{font-size:14.5px;background:var(--soft);border-radius:8px;padding:10px;white-space:pre-wrap}
+.nc .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.nc .acts button{min-height:40px;padding:8px 14px;font-size:14px}
+.link{color:var(--fr);font-weight:600}
+@media(max-width:700px){.form{grid-template-columns:1fr}.form .wide{grid-column:auto}}
+</style>
+<section class="view band" id="v-niche" hidden><div class="wrap">
+  <h2>Ce qui marche dans ma niche</h2>
+  <p class="hand">les reels de ta niche qui font beaucoup plus de vues que d'habitude : inspire-toi du sujet et de l'accroche, jamais des mots exacts</p>
+  <p class="note" id="vinfo"></p>
+  <div class="filters" id="nfilters"></div>
+  <div class="wall" id="wall"></div>
+  <details class="add"><summary>+ Ajouter un reel moi-même</summary>
+  <form class="form" id="nform">
+    <label class="wide">Lien du reel<input type="url" name="url" placeholder="https://www.instagram.com/reel/…" required></label>
+    <label>Compte<input type="text" name="compte" placeholder="@compte"></label>
+    <label>Vues (environ)<input type="number" name="vues" min="0" inputmode="numeric"></label>
+    <label class="full">Ce qu'elle dit au début / le texte à l'écran<textarea name="hook" placeholder="Recopie l'accroche, le texte affiché…" required></textarea></label>
+    <div class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">✨ Ajouter et analyser</button><span class="note" id="nmsg"></span></div>
+  </form></details>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.f{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:36px;font-size:13px;cursor:pointer;font-weight:500}
+.f[aria-pressed=true]{background:var(--pru);border-color:var(--pru);color:#fff;font-weight:600}
+.ihead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.ihead h2{margin:0}.ihead .note{margin:4px 0 0}
+.iact{display:flex;gap:10px;flex-wrap:wrap}
+.gmsg{min-height:1em;margin:8px 0 0}
+.cap{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.caph{margin:0 0 8px;font-weight:600;color:var(--ink);font-size:15px}.caps{margin:8px 0 0;font-size:12px;color:var(--mute)}.lnk{all:unset;cursor:pointer;color:var(--fr);font-weight:600;text-decoration:underline;margin-left:4px}
+.paste{display:flex;gap:8px;margin-top:0}.paste input{flex:1 1 auto;border-radius:999px}.paste .btn{flex:none}@media(max-width:600px){.paste{flex-direction:column}}
+.itools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:10px;background:var(--soft);border-radius:16px}
+.itools input[type=search]{flex:1 1 220px;min-width:0;border-radius:999px;margin:0}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}
+.seg button:hover{background:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--pru);color:#fff;font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--fr);outline-offset:1px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.idea .it{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.idea .it b{display:inline-flex;align-items:center;font-weight:600;color:var(--c)}
+.idea .src{font-size:12px;color:var(--mute)}
+.idea .foot{margin-top:auto;padding-top:6px;display:flex;justify-content:flex-end}
+.inone{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--mute)}
+.inone button{margin-top:10px}
+.idea{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;cursor:pointer;text-align:left;transition:box-shadow .15s,transform .15s}
+.idea:hover{box-shadow:0 6px 16px -10px #0005;transform:translateY(-1px)}
+.idea:focus-visible{outline:2px solid var(--fr);outline-offset:2px}
+.idea p{margin:0;font-weight:500;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.gen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.gen select{width:auto}
+</style>
+<section class="view band" id="v-idees" hidden><div class="wrap">
+  <div class="ihead">
+    <div><h2>Mes idées</h2><p class="note" id="count"></p></div>
+    <div class="iact"><button class="btn ghost" id="genBtn" type="button">✨ 5 idées de Claude</button></div>
+  </div>
+  <p class="note gmsg" id="genMsg" aria-live="polite"></p>
+  <form class="cap" id="pasteF"><p class="caph">💡 Une idée ou un reel qui t’inspire ?</p><div class="paste"><input type="text" name="u" placeholder="Colle le lien d’un reel, ou écris ton idée en quelques mots…" aria-label="Lien d’un reel ou idée" required autocomplete="off"><button class="btn" type="submit">Ajouter</button></div><p class="caps">Claude te prépare des accroches et un script, tout seul. <button type="button" class="lnk" id="newIdea">Ou remplis une fiche complète</button></p></form>
+  <div class="itools" id="filters"></div>
+  <div class="ideas" id="ideas"></div>
+</div></section>
+
+<style>
+.board{align-items:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(175px,1fr);gap:14px;overflow-x:auto;padding:14px 2px 12px;scroll-snap-type:x mandatory}
+.col{background:var(--soft);border:0;border-radius:16px;padding:12px;scroll-snap-align:start;min-height:150px}
+.col h4{margin:0 0 10px;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}
+.col h4 em{align-self:flex-start;font-style:normal;color:var(--mute);font-weight:500;font-size:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;cursor:pointer;text-align:left;width:100%;display:block}
+.card b{font-weight:500;display:block}
+.card{padding:0;overflow:hidden;cursor:default}.card .cb{all:unset;display:block;padding:8px 10px;cursor:pointer;box-sizing:border-box;width:100%}
+.card .meta i{color:var(--mute)}.card .nx{all:unset;display:block;border-top:1px dashed var(--line);padding:5px 10px;font-size:12px;color:var(--fr);font-weight:600;cursor:pointer;text-align:right}
+.card .nx:hover{background:var(--soft)}.card .nx.bk{color:var(--mute);font-weight:500}.colh{font-size:12px;color:var(--mute);margin:-4px 0 10px}
+.rdy{background:var(--soft);border-radius:16px;padding:14px;margin-bottom:16px}.rst{font-weight:600;color:var(--fr);margin:0 0 10px;font-size:14px}
+.rsl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.rsl figure{margin:0;flex:0 0 46%;scroll-snap-align:start}.rsl img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}.rsl figcaption{font-size:11px;color:var(--mute);text-align:center}.card .thm{display:flex;gap:4px;padding:8px 10px 0}.card .thm img,.card .thm video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:var(--soft);display:block;pointer-events:none}.card .thm{justify-content:center}.card .thm:not(.c) img,.card .thm video{width:auto;height:130px}.card .thm.c img{max-height:130px;width:auto}.card .thm.c img{aspect-ratio:3/4}.card .nomed{display:block;margin:8px 10px 0;padding:6px 8px;border-radius:8px;background:var(--soft);font-size:11.5px;color:var(--mute)}
+.rmed{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rmed figure{margin:0}.rmed video,.rmed img,.rph{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:block}
+.rph{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--mute);padding:12px;box-sizing:border-box;line-height:1.4}.rph small{margin-top:8px;color:var(--ink)}
+.rmed figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+.rcap{margin-top:12px}.rcap pre{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0 8px;max-height:260px;overflow:auto}
+.shoot{all:unset;font-size:12.5px;font-weight:600;color:var(--fr);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;background:var(--paper)}.shoot:hover{background:var(--soft)}
+.shl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.sh{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:12px 14px}
+.sh summary{cursor:pointer;list-style:none}.sh summary b{display:block;font-weight:600}.sh summary span{font-size:12.5px;color:var(--mute)}
+.shh{font-weight:600;margin:12px 0 8px}.shs{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.5;background:var(--soft);border-radius:10px;padding:10px;max-height:360px;overflow:auto}
+.sha{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.agr.hole{cursor:default}
+.board{grid-auto-columns:minmax(175px,1fr)}
+#agenda .agd{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.calhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.calhead button{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.calhead strong{font-size:17px;font-weight:600;min-width:9em;text-transform:capitalize}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-left:auto}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.dow{font-size:13px;color:var(--mute);text-align:center;font-weight:600}
+.cell{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:78px;padding:6px;font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.cell.out{opacity:.35}.cell.today{outline:3px solid var(--fr)}
+.cell .n{font-weight:600;color:var(--mute)}
+.ev{background:color-mix(in srgb,var(--c) 35%,var(--paper));color:#2a0f1c;border:0;border-radius:5px;padding:3px 5px;line-height:1.2;text-align:left;cursor:pointer;font-size:12px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.hole{border:1px dashed color-mix(in srgb,var(--fr) 50%,var(--line));color:var(--mute);font-weight:500!important;background:transparent;border-radius:5px;padding:2px 5px;font-weight:600;font-size:12px;cursor:pointer}
+@media(max-width:600px){.cell{min-height:60px;font-size:11px}.ev{-webkit-line-clamp:2}.legend{margin-left:0}}
+</style>
+<section class="view band" id="v-planning" hidden><div class="wrap">
+  <h2>🧭 Mon circuit</h2><p class="hand">de l'idée choisie jusqu'à la publication : chaque contenu avance de colonne en colonne</p>
+  <div class="board" id="board"></div>
+  <p class="note">Dès qu'une vidéo passe en « Prêt », je la booke sur ton prochain créneau libre (ton rythme est dans Réglages), en respectant reel ou carrousel.</p>
+  <h2 style="margin-top:34px">📅 Mon mois</h2><p class="hand">tes contenus datés, case par case : clique sur un contenu pour l'ouvrir</p>
+  <div class="calhead"><button type="button" id="mPrev" aria-label="Mois précédent">‹</button><strong id="mlabel"></strong><button type="button" id="mNext" aria-label="Mois suivant">›</button><div class="legend" id="legend"></div></div>
+  <div class="cal" id="cal"></div>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px;font-size:14.5px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{background:var(--soft);font-size:13px;color:var(--mute);font-weight:600}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap}
+.tbl tr[data-id]{cursor:pointer}
+.barc{height:10px;border-radius:5px;background:var(--c);min-width:2px}
+.scroll{overflow-x:auto}.tbl{min-width:620px}
+.folc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;margin-top:16px}.folc:empty{display:none}.folc h3{margin:0;font-size:15px}.folc .fs{margin:2px 0 12px;font-size:12.5px;color:var(--mute)}
+.fbars{display:flex;align-items:flex-end;gap:3px;height:130px}.fbars .fb{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;position:relative}.fbars .fb i{display:block;width:100%;border-radius:4px 4px 1px 1px;background:color-mix(in srgb,var(--fr) 35%,var(--paper))}.fbars .fb.pk i{background:var(--fr)}.fbars .fb .pd{position:absolute;bottom:-14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.faxis{display:flex;gap:3px;margin-top:18px;font-size:10px;color:var(--mute)}.faxis span{flex:1 1 0;text-align:center;min-width:0;overflow:hidden}.flg{font-size:11.5px;color:var(--mute);margin-top:8px}
+.insight{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap}
+</style>
+<section class="view band" id="v-stats" hidden><div class="wrap">
+  <h2>Mes stats</h2><p class="hand" id="stSub"></p>
+  <div class="stats4" id="kpis"></div>
+  <div class="pcards" id="stPil"></div>
+  <div class="folc" id="folc"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px"><button class="btn" id="insBtn">✨ Qu'est-ce que je dois en retenir ?</button><button class="btn" id="impBtn" style="background:var(--paper);color:var(--fr);border:1px solid var(--fr)">🎯 Qu'est-ce que je dois améliorer ?</button><span class="note" id="insMsg"></span></div>
+  <div id="insight"></div>
+  <div class="frow" id="stSortBar" style="margin-top:22px"></div>
+  <div class="scroll"><table class="tbl" id="stbl"></table></div>
+</div></section>
+
+<style>
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.set label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+.days{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.dayw{display:flex;flex-direction:column;gap:6px;align-items:stretch}.dayh{font:inherit;font-size:13px;padding:5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-align:center;max-width:84px}
+.dayb{border:1px solid var(--line);background:var(--paper);border-radius:12px;min-width:84px;min-height:56px;padding:6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:13px}
+.dayb b{font-size:15px}.dayb[data-k=R],.dayb[data-k=C]{background:var(--pru);border-color:var(--pru);color:#fff}
+@media(max-width:700px){.set{grid-template-columns:1fr}}
+</style>
+<section class="view band" id="v-reglages" hidden><div class="wrap">
+  <h2>Réglages</h2><p class="hand">Claude se sert de tout ça pour écrire comme toi</p>
+  <form id="pform">
+  <div class="set">
+    <label>Ton prénom<input type="text" name="prenom" placeholder="Ex. : Julie"></label><label><span>Ton compte Instagram<span class="info l" tabindex="0" role="note" aria-label="Ton @ Instagram : l’appli s’en sert pour afficher ton compte sur l’accueil et relever tes stats." data-tip="Ton @ Instagram : l’appli s’en sert pour afficher ton compte sur l’accueil et relever tes stats.">i</span></span><input type="text" name="ig" placeholder="Ex. : @julie_ceramique" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label><span>Ce que tu fais<span class="info l" tabindex="0" role="note" aria-label="Ton métier en une phrase. Claude s’en sert pour toutes tes idées." data-tip="Ton métier en une phrase. Claude s’en sert pour toutes tes idées.">i</span></span><input type="text" name="metier" placeholder="Ex. : céramiste, je vends mes pièces en ligne"></label>
+    <label><span>Ta cible<span class="info l" tabindex="0" role="note" aria-label="La personne idéale à qui tu parles, avec son problème ou son envie." data-tip="La personne idéale à qui tu parles, avec son problème ou son envie.">i</span></span><input type="text" name="cible" placeholder="Ex. : les jeunes mamans qui veulent une déco faite main"></label>
+    <label><span>Ce que tu vends<span class="info l" tabindex="0" role="note" aria-label="Tes offres : Claude fait en sorte que tes contenus mènent vers elles." data-tip="Tes offres : Claude fait en sorte que tes contenus mènent vers elles.">i</span></span><input type="text" name="offre" placeholder="Ex. : mes tasses, mes ateliers poterie"></label>
+    <label style="grid-column:1/-1"><span>Comment tu parles<span class="info l" tabindex="0" role="note" aria-label="Tes expressions, ton énergie à l’oral. Plus c’est précis, plus les scripts te ressemblent." data-tip="Tes expressions, ton énergie à l’oral. Plus c’est précis, plus les scripts te ressemblent.">i</span></span><textarea name="ton" placeholder="Ex. : spontanée, drôle, je dis « bah » et « du coup », je tutoie…"></textarea></label>
+    <label style="grid-column:1/-1"><span>Ta recette de script (facultatif)<span class="info l" tabindex="0" role="note" aria-label="Laisse vide : Claude applique tout seul la méthode de Marion, celle du coaching." data-tip="Laisse vide : Claude applique tout seul la méthode de Marion, celle du coaching.">i</span></span><textarea name="methode" placeholder="Si tu n’en as pas, laisse vide pour utiliser celle du carnet"></textarea></label>
+    
+    <label><span>Objectif par semaine<span class="info l" tabindex="0" role="note" aria-label="Ce que tu veux publier chaque semaine." data-tip="Ce que tu veux publier chaque semaine.">i</span></span><input type="text" name="obj" placeholder="Ex. : 2 reels + 1 carrousel"></label>
+    <p class="hint" style="grid-column:1/-1;margin:6px 0 -4px;font-size:13px"><b style="color:var(--ink)">Tes 3 paquets de hashtags</b> · 5 hashtags tournés vers ta cible dans chaque paquet. Le carnet les alterne d'un post à l'autre et les ajoute sous ta légende.</p>
+    <label style="grid-column:1/-1">Paquet 1<input type="text" name="tag1" placeholder="Ex. : #ceramiste #faitmain #potier #artisanat #decofaitmain"></label>
+    <label style="grid-column:1/-1">Paquet 2<input type="text" name="tag2" placeholder="Ex. : #poterie #ceramiquefaitmain #artisanatfrancais #tassefaitmain #decomaison"></label>
+    <label style="grid-column:1/-1">Paquet 3<input type="text" name="tag3" placeholder="Ex. : #atelierpoterie #faitmainenfrance #creatricefrancaise #cadeaufaitmain #ceramiquecontemporaine"></label>
+  </div>
+  <h3 style="margin-top:22px;font-size:18px">Mon rythme</h3><p class="note">Les jours où tu publies. Clique sur un jour pour passer de rien → reel → carrousel, puis choisis ton heure de publication. Le carnet place tes vidéos prêtes sur ces jours-là.</p>
+  <div class="days" id="days"></div>
+  <div style="margin-top:18px;display:flex;gap:10px;align-items:center"><button class="btn" type="submit">Enregistrer</button><span class="note" id="pmsg"></span></div>
+  </form>
+</div></section>
+</main>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:#3b142655}
+.drawer[hidden]{display:none}
+.dpanel{width:min(760px,100%);height:100%;overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);padding:20px clamp(16px,3vw,28px) 40px;display:flex;flex-direction:column;gap:12px}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-20px;z-index:3;background:var(--bg);margin:-20px calc(-1 * clamp(16px,3vw,28px)) 0;padding:12px clamp(16px,3vw,28px);border-bottom:1px solid var(--line)}
+.dsaved{font-size:12.5px;color:var(--mute);flex:1;text-align:right}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ttl{font:inherit;font-size:22px!important;font-weight:700;color:var(--pru);border:0!important;border-bottom:2px dashed transparent!important;border-radius:0!important;background:transparent!important;padding:6px 0!important;width:100%}
+.ttl:hover,.ttl:focus{border-bottom-color:var(--line)!important;outline:none}
+.dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:-4px}
+.chipsel{width:auto!important;min-height:32px!important;border-radius:999px!important;font-size:13px!important;padding:4px 12px!important;background:var(--paper);border:1px solid var(--line)}
+.dpanel>*{flex-shrink:0}
+.mlab{padding:3px 6px 3px 12px!important}.mlab>span{font-size:11.5px;color:var(--mute);font-weight:500}.mlab select{border:0!important;background-color:transparent!important;min-height:26px!important;padding:2px 24px 2px 4px!important;font-size:13px!important;font-weight:600;color:var(--pru);width:auto!important}
+.dpanel .chipd{display:inline-flex;flex-direction:row;align-items:center;gap:4px;color:var(--ink)}
+.chipd[hidden],.dtabs button[hidden]{display:none!important}.chipd input{border:0!important;background:transparent!important;padding:0!important;min-height:0!important;font-size:13px!important;width:auto}
+.stepper{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:4px;overflow-x:auto}
+.stepper li{flex:1 1 0;min-width:74px}
+.stepper .stp{box-sizing:border-box;cursor:default;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--mute);text-align:center;padding:6px 2px;border-radius:10px}
+
+.stepper .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:13px;border:2px solid transparent}
+.stepper .past .dot{background:#e8f6ec;color:#2f7d4c}
+.stepper .now .stp{color:var(--pru);font-weight:700}.stepper .now .dot{background:var(--paper);border-color:var(--fr)}
+.stepper{gap:2px;margin:0}.stepper li{min-width:0}.stepper .stp{flex-direction:row;justify-content:center;gap:5px;padding:4px 2px;font-size:11.5px}.stepper .dot{width:20px;height:20px;font-size:10px;border-width:1.5px}.stepper li:not(.now) .stp{font-size:0;gap:0}.stepper li:not(.now) .dot{font-size:10px}
+.nextbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:12px 14px}
+.nextbar p{margin:0;font-size:13.5px;line-height:1.45;flex:1 1 240px}.nextbar p b{color:var(--pru)}
+.dtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:4px}
+.dtabs button{all:unset;cursor:pointer;padding:9px 12px;font-size:13.5px;font-weight:600;color:var(--mute);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.dtabs button[aria-selected=true]{color:var(--pru);border-bottom-color:var(--fr)}
+.dtabs button:focus-visible{outline:2px solid var(--fr)}
+.dpane{display:flex;flex-direction:column;gap:12px}.dpane[hidden]{display:none}
+.linkdel{all:unset;cursor:pointer;align-self:flex-start;font-size:13px;color:var(--mute);margin-top:10px;padding:4px 0}.linkdel:hover{color:#b3261e}
+.psec .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pru);color:#fff;font-style:normal;font-size:11px;margin-right:8px}
+.psec.done{background:transparent;border-style:dashed}.psec.done .num{background:#3f9d63}
+.psec h4>span{display:flex;align-items:center}
+.psec .info{margin-left:6px}.psec .info::after{right:auto!important;left:-12px;font-weight:400}
+.chg{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--fr)}.chg:hover{text-decoration:underline}
+.pch{margin:0;font-size:13px;white-space:pre-line;color:var(--ink);line-height:1.5}
+.back{border:0;background:var(--soft);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;color:var(--pru);cursor:pointer;white-space:nowrap}.back:hover{background:var(--rose)}.rdone{display:flex;gap:6px}.rdone .rbtn{flex:1}.rundo{padding-left:12px;padding-right:12px;white-space:nowrap}.rbtn.done{background:#e8f6ec;color:#2f7d4c;border-color:#3f9d63}
+.x{border:0;background:var(--soft);border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+.dpanel label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.txtbox>summary{cursor:pointer;font-weight:600;color:var(--fr);font-size:13.5px;padding:6px 0}.txtbox[open]>summary{margin-bottom:8px}.txtbox>label{display:block;margin-bottom:12px}
+.psec{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.psec h4{font-size:13px;color:var(--pru);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}.regen{all:unset;cursor:pointer;color:var(--fr);font-weight:600;font-size:12.5px;display:inline-block;margin-top:8px;padding:5px 10px;border:1px dashed var(--fr);border-radius:999px}.regen:hover{text-decoration:underline}
+.popts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.popts{grid-template-columns:1fr}}
+.popt{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px 10px 34px;font:inherit;font-size:13px;line-height:1.4;color:var(--ink);cursor:pointer;white-space:pre-line}
+.popt.long{max-height:260px;overflow-y:auto}
+.popt::before{content:"";position:absolute;left:10px;top:11px;width:15px;height:15px;border:1.5px solid var(--mute);border-radius:4px}
+.popt[aria-pressed=true]{border-color:#3f9d63;background:#e8f6ec}
+.popt[aria-pressed=true]::before{content:"✓";border-color:#3f9d63;background:#3f9d63;color:#fff;font-size:11px;line-height:15px;text-align:center;font-weight:700}
+#props{display:flex;flex-direction:column;gap:10px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tagrow .f{min-height:30px;padding:3px 12px;font-size:12.5px}
+.igs{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:12px;align-items:center;background:var(--paper)}.igs img{width:52px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}.igs .n{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute)}.igs .n b{color:var(--ink)}
+.ai{display:flex;flex-wrap:wrap;gap:8px}
+.ai button{min-height:40px;padding:8px 14px;font-size:14px}
+.dpanel textarea[name=script]{min-height:200px}
+</style>
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <form class="dpanel" id="dform">
+    <div class="dhead"><button type="button" class="back" id="dclose">← Retour</button><span class="dsaved" id="dsaved" aria-live="polite"></span><button class="btn" type="submit" id="dsub">✓ Terminé</button></div>
+    <h3 id="dtitle" class="vh">Mon contenu</h3>
+    <input type="text" name="t" class="ttl" required placeholder="Le titre de ton idée…" aria-label="Titre">
+    <div class="dmeta"><label class="chipsel chipd mlab"><span>Pilier</span><select name="p" aria-label="Pilier"></select></label><span id="pinf"></span><label class="chipsel chipd mlab"><span>Format</span><select name="k" aria-label="Format"><option value="FC">🎥 Face caméra</option><option value="VO">🎙️ Voix off</option><option value="TX">📝 Texte à l'écran</option><option value="C">▦ Carrousel</option></select></label><span id="finf"></span><label class="chipsel chipd" id="dwrap">📅 <input type="date" name="d" aria-label="Date de publication"></label><select name="s" hidden aria-hidden="true"></select></div>
+    <ol class="stepper" id="stepper" aria-label="Où en est ce contenu"></ol>
+    <div class="nextbar" id="nextbar"></div>
+    <div id="rdy" hidden></div>
+    <div class="dtabs" role="tablist"><button type="button" role="tab" data-dtab="w">✍️ Écrire</button><button type="button" role="tab" data-dtab="i">📎 Inspi & notes</button><button type="button" role="tab" data-dtab="st" id="tabst">📊 Stats</button></div>
+    <div class="dpane" data-dpane="w">
+      <div class="ai"><button type="button" class="btn" data-props>✨ Écris-moi les accroches, le script et la légende</button><span class="note" id="propmsg"></span></div>
+      <div id="props"></div>
+      <details id="txtbox" class="txtbox"><summary>✏️ Retoucher les textes à la main</summary>
+      <label>Phrase d'accroche orale<textarea name="hook" style="min-height:54px"></textarea></label>
+      <label>Titre à l'écran<input type="text" name="hookw"></label>
+      <label>Titre sur la couverture<input type="text" name="cover" placeholder="Ce qui sera écrit sur la couverture"></label>
+      <label>Ton script / plan des slides<textarea name="script"></textarea></label>
+      <label>Ta légende<textarea name="caption"></textarea></label>
+      <span class="note" id="aimsg" hidden></span>
+      </details>
+      <div class="tagrow" id="tagrow"><span class="note">Hashtags</span><span id="tagbtns"></span><span class="note" id="tagtxt" style="flex-basis:100%"></span><button type="button" class="btn ghost" id="copycap">📋 Copier la légende + hashtags</button><span class="note" id="copymsg"></span></div>
+    </div>
+    <div class="dpane" data-dpane="i" hidden>
+      <label>Lien du reel qui t'a inspirée<input type="url" name="ins" placeholder="https://"></label>
+      <p class="note" id="inslink" style="margin:-4px 0 0"></p>
+      <label>Tes notes<textarea name="notes" style="min-height:120px" placeholder="Tout ce qui te passe par la tête pour ce contenu…"></textarea></label>
+      <button class="linkdel" type="button" id="ddel">🗑️ Supprimer ce contenu</button>
+    </div>
+    <div class="dpane" data-dpane="st" hidden>
+      <div id="igstat"></div>
+      <p class="note">Les stats se remplissent toutes seules une fois le post publié. Tu peux aussi les corriger ici.</p>
+      <div class="g3">
+        <label>Vues<input type="number" min="0" name="vues"></label><label>J'aime<input type="number" min="0" name="likes"></label><label>Commentaires<input type="number" min="0" name="comm"></label>
+        <label>Partages<input type="number" min="0" name="part"></label><label>Enregistr.<input type="number" min="0" name="enr"></label><label>Abonnées +<input type="number" min="0" name="abo"></label>
+      </div>
+    </div>
+    <span class="note" id="dmsg" aria-live="polite"></span>
+  </form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=[['I','Idée'],['S','À scripter'],['T','À tourner'],['M','À monter'],['V','À valider'],['P','Prêt'],['G','Programmé'],['D','Publié']];
+const SN=Object.fromEntries(ST);
+const STEPS=[{s:['T'],ic:'🎬',t:'À tourner',h:'script validé, prête pour ta session',nx:'M',nl:'✓ Tournée',bk:'I',bl:'↩ En idée'},{s:['M'],ic:'✂️',t:'À monter',h:'monte-la avec ton outil (CapCut, Edits…)',nx:'P',nl:'✓ Montée'},{s:['P','G'],ic:'🗓️',t:'Prêt à poster',h:'programme-la sur Insta à la date prévue',bk:'M',bl:'↩ Pas prête'},{s:['D'],ic:'✅',t:'Publié',h:'les 30 derniers jours'}];
+const DEF={prenom:'',metier:'',cible:'',offre:'',ton:'',methode:'',_m:"Accroche = une scène courte + un élément manquant (le mystère) → bridge (phrase de rétention qui relance la curiosité avec un élément manquant, sans donner la réponse) → contexte → bridge → chute utile avec la révélation à la fin, et un seul appel à l'action qui ne fait pas commercial.",pE:'Éducatif',pA:'Attache',pT:'Attire',obj:'',tag1:'',tag2:'',tag3:'',slots:{2:'R',5:'R',0:'C'}};
+const S={veille:[],db:null,items:[],niche:[],prof:{...DEF},col:null,uid:null,sample:null,ready:false};
+const FMT=[['FC','🎥 Face caméra'],['VO','🎙️ Voix off'],['TX','📝 Texte à l\'écran'],['C','▦ Carrousel']];
+const fmtOf=x=>x.k==='C'?'C':(['FC','VO','TX'].includes(x.fmt)?x.fmt:'FC');
+const fmtLab=x=>(FMT.find(f=>f[0]===fmtOf(x))||FMT[0])[1];
+const fmtDesc=x=>({FC:"reel face caméra (elle parle face à la caméra)",VO:"reel en voix off (elle ne parle pas face caméra : des plans d'illustration et sa voix par-dessus ; pas de « regarde-moi » ni d'indications de regard caméra)",TX:"reel texte à l'écran, sans parler (des plans + des textes courts affichés à l'écran, sur une musique ; le « script » = le déroulé plan par plan avec le texte à afficher sur chaque plan, pas de texte dit à l'oral)",C:"carrousel"})[fmtOf(x)];
+const P=()=>({E:'Éducatif',A:'Attirant',T:'Attachant'});
+const PDEF={E:"tes astuces et conseils concrets, ceux qu'on enregistre pour les refaire. Ils prouvent que tu sais de quoi tu parles.",A:"une situation de ta cible dans laquelle elle se reconnaît, sans conseil (ex. « Tu sais que tu es … quand… »). Ils se partagent et font venir du monde.",T:"toi, ta vie, un moment qui t'a touchée. Ils créent le lien et donnent envie d'acheter chez toi."};
+const PTXT='• Attirant : '+PDEF.A+'\n\n• Éducatif : '+PDEF.E+'\n\n• Attachant : '+PDEF.T;
+const FTXT="• Face caméra : tu parles en regardant l'objectif. Le plus fort pour créer le lien.\n\n• Voix off : tu filmes ce que tu fais et tu parles par-dessus. Parfait si tu n'aimes pas te montrer.\n\n• Texte à l'écran : une vidéo d'ambiance avec ton message écrit dessus, sans parler.\n\n• Carrousel : plusieurs images qu'on fait défiler. Idéal pour une liste ou un pas-à-pas qu'on enregistre.";
+const KTXT="• Reel : une vidéo courte (face caméra, voix off ou texte à l'écran). C'est ce qui touche le plus de nouvelles personnes.\n\n• Carrousel : plusieurs images qu'on fait défiler. Idéal pour une liste ou un pas-à-pas qu'on enregistre.";
+const XTXT="Ce reel a fait beaucoup plus de vues que d'habitude sur ce compte : 34× = 34 fois sa moyenne. Plus le chiffre est haut, plus le sujet a plu, indépendamment de la taille du compte.";
+const info=(t,w)=>`<span class="info${w?' w':''}" tabindex="0" role="note" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>`;
+const cv=p=>'var(--'+(['E','A','T'].includes(p)?p:'E')+')';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);const TODAY=iso(today);
+const rot=()=>'0deg';
+const fmtDay=s=>parse(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const short=s=>parse(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{const n=Number(v);return Number.isFinite(n)&&v!==''&&v!=null?n:null};
+const fmtN=n=>n==null?'–':n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace('.',',')+'k':String(n);
+const sync=$('#sync');
+
+/* ---------- stockage ---------- */
+const LS='carnet-contenu-v1';
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){S.items=o.items||[];S.niche=o.niche||[];S.prof={...DEF,...(o.prof||{})}}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({items:S.items,niche:S.niche,prof:S.prof}))}catch(e){}}
+async function put(doc){if(S.col){try{await S.col.doc(doc.id).set(doc);sync.textContent='Enregistré ✓'}catch(e){sync.textContent='Pas enregistré ('+(e&&e.code||'erreur')+')'}}else{lsSave();sync.textContent='Enregistré sur cet appareil'}}
+async function del(id){if(S.col){try{await S.col.doc(id).delete()}catch(e){}}else lsSave()}
+function upsert(list,doc){const i=list.findIndex(x=>x.id===doc.id);if(i<0)list.push(doc);else list[i]=doc}
+function freeSlots(n,k){const taken=new Set(S.items.filter(x=>x.d&&['P','G','D'].includes(x.s)).map(x=>x.d)),out=[];const d=new Date(today);d.setDate(d.getDate()+1);
+  for(let i=0;i<120&&out.length<n;i++,d.setDate(d.getDate()+1)){const sl=S.prof.slots[d.getDay()],key=iso(d);if(sl&&!taken.has(key)&&(!k||sl===k))out.push(key)}return out}
+let booking=false;
+async function autoBook(){if(booking||!S.ready)return;booking=true;try{const todo=S.items.filter(x=>x.s==='P'&&(!x.d||x.d<TODAY)).sort((a,b)=>(a.vat||a.at||0)-(b.vat||b.at||0));
+  for(const x of todo){const d=freeSlots(1,x.k)[0]||freeSlots(1)[0];if(!d)break;x.d=d;upsert(S.items,x);await put(x)}if(todo.length)render()}finally{booking=false}}
+async function repairIdeas(){if(S.prof.mig1)return;const bad=S.items.filter(x=>x.s==='S'&&x.props&&!x.d&&!(x.hook||'').trim()&&!(x.script||'').trim()&&!Object.keys(x.pick||{}).length);
+  for(const x of bad){x.s='I';upsert(S.items,x);await put(x)}S.prof.mig1=1;await put({...S.prof,id:'profile',type:'profile'});render()}
+async function saveItem(x){x.type='item';upsert(S.items,x);render();await put(x)}
+async function saveNiche(x){x.type='niche';upsert(S.niche,x);render();await put(x)}
+
+/* ---------- Claude ---------- */
+function pdef(){const pp=P();return ['A','E','T'].map(k=>`${pp[k]} = ${PDEF[k]}`).join(' ')}
+function ctx(){const p=S.prof,pp=P();return `Tu aides ${p.prenom||'une créatrice'} à créer son contenu Instagram.
+Ce qu'elle fait : ${p.metier||'non précisé'}. Sa cible : ${p.cible||'non précisée'}. Ce qu'elle vend : ${p.offre||'non précisé'}.
+Son ton : ${p.ton||'naturel, parlé, comme à une copine'}.
+Ses 3 piliers : E = ${pp.E}, A = ${pp.A}, T = ${pp.T}. ${pdef()}
+Sa méthode de script : ${p.methode||DEF._m}
+Écris en français, comme elle parle à l'oral, tutoiement. Pas de point seul en fin de phrase (… ! ? OK). Jamais d'écriture inclusive entre parenthèses.`}
+async function ask(prompt,json){if(!S.sample)throw{code:'not_granted'};return json?await S.sample.json(prompt,{modelTier:'default'}):(await S.sample(prompt,{modelTier:'default'})).text}
+const aiErr=e=>e&&e.code==='not_granted'?"Claude n'est pas disponible ici (ouvre l'appli depuis ton compte Claude)":e&&e.code==='rate_limited'?'Claude souffle un peu, réessaie dans une minute':'Claude n\'a pas pu répondre, réessaie';
+
+/* ---------- onglets ---------- */
+const VIEWS=['apercu','niche','idees','planning','stats','reglages'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'apercu';VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- rendu ---------- */
+function render(){
+  const pp=P(),ideas=S.items.filter(x=>x.s==='I'),prod=S.items.filter(x=>x.s!=='I'&&x.s!=='D'),pub=S.items.filter(x=>x.s==='D');
+  $('#headline').textContent=S.prof.prenom?'Coucou '+S.prof.prenom:'Coucou';
+  const ready=prod.filter(x=>['P','G'].includes(x.s)).length,val=prod.filter(x=>x.s==='V').length,todo=prod.filter(x=>['S','T','M'].includes(x.s)).length;
+  $('#stats4').innerHTML=[[ideas.length,'idées'],[prod.filter(x=>['S','T'].includes(x.s)).length,'à scripter ou tourner'],[prod.filter(x=>x.s==='M').length,'à monter'],[ready,'prêts à poster']].map((a,i)=>`<div class="stat" style="--r:${rot(i)}"><b>${a[0]}</b><small>${a[1]}</small></div>`).join('');
+  // alertes
+  const holes=[],end=new Date(today);end.setDate(end.getDate()+28);
+  for(const d=new Date(today);d<=end;d.setDate(d.getDate()+1)){if(S.prof.slots[d.getDay()]&&!S.items.some(x=>x.d===iso(d)&&x.s!=='I'))holes.push(iso(d))}
+  const al=[];
+  const last=S.items.filter(x=>x.d&&x.d>=TODAY&&x.s!=='I').map(x=>x.d).sort().pop();
+  al.push(last?`${Math.round((parse(last)-today)/864e5)} jours d'avance`:'Rien de daté');const ALT=["Ton dernier contenu prévu tombe dans ce nombre de jours : c'est ton stock d'avance.","Les jours de ton rythme (dans Réglages) qui n'ont encore aucun contenu prévu sur les 4 prochaines semaines."];
+  if(holes.length)al.push(`${holes.length} créneau${holes.length>1?'x':''} vide${holes.length>1?'s':''} (prochain le ${short(holes[0])})`);
+  
+  ['A','E','T'].forEach(p=>{if(!ideas.some(x=>x.p===p))al.push('Plus d\'idée '+pp[p])});
+  $('#alerts').innerHTML=al.map((a,i)=>`<span class="alert">${esc(a)}${i<2&&ALT[i]&&!/Rien de daté/.test(a)?' '+info(ALT[i]):''}</span>`).join('');
+  {const sh=prod.filter(x=>x.s==='T').length,mo=prod.filter(x=>x.s==='M').length,t=$('#todo');let o;
+   if(!S.prof.prenom||!S.prof.metier)o=['#reglages','Commence par te présenter','Ton prénom, ton métier et ta cible : Claude s’en sert pour écrire comme toi','C’est parti'];
+   else if(val)o=['#planning',`${val} contenu${val>1?'s':''} à valider`,'Regarde le montage et dis-moi OK','Je valide'];
+   else if(sh)o=['#planning',`${sh} vidéo${sh>1?'s':''} à tourner`,'Tes scripts sont prêts, il ne manque que toi','Je tourne'];
+   else if(holes.length)o=['#idees',`${holes.length} créneau${holes.length>1?'x':''} à remplir`,'Choisis une idée et coche ton script','Choisir une idée'];
+   else if(mo)o=['#planning',`${mo} vidéo${mo>1?'s':''} à monter`,'Monte-les avec ton outil habituel','Voir'];
+   else o=['#idees','Choisis ta prochaine idée','Ta banque d’idées t’attend','Mes idées'];
+   t.href=o[0];t.innerHTML=`<div><small>À faire maintenant</small><b>${esc(o[1])}</b><span class="s">${esc(o[2])}</span></div><em>${esc(o[3])} →</em>`;t.hidden=false;
+   const pl=document.querySelector('nav a[href="#planning"]');if(pl){pl.querySelectorAll('.nb').forEach(b=>b.remove());if(val)pl.querySelector('.nl')?.insertAdjacentHTML('beforeend',`<em class="nb" title="à valider">${val}</em>`)}}
+  const next=S.items.filter(x=>x.d&&x.d>=TODAY&&!['I','D'].includes(x.s)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,3);
+  $('#week').innerHTML=next.length?next.map((x,i)=>`<button class="big" data-open="${esc(x.id)}" style="--r:${rot(i+3)};--c:${cv(x.p)}"><span class="day">${esc(fmtDay(x.d))}</span><h3>${esc(x.t)}</h3><span class="chips"><span class="chip pil" style="--c:${cv(x.p)}">${esc(pp[x.p]||'')}</span><span class="chip">${x.k==='C'?'Carrousel':'Reel'}</span><span class="chip">${esc(SN[x.s]||'')}</span></span></button>`).join(''):'<p class="empty">Rien de prévu, place des contenus dans ton planning</p>';
+  const me=S.veille.find(v=>v.id==='_moi')||igMine();drawIg(me);
+  const tile=(o)=>`<div class="rc"><a class="tile" href="${esc(o.url)}" target="_blank" rel="noopener">${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy">`:`<span class="ph">${esc(o.t)}</span>`}${o.badge?`<span class="xb">${esc(o.badge)}</span>`:''}${o.nw?'<span class="nw">Nouveau</span>':''}<span class="ov"><b>${fmtN(o.v)}</b><small>VUES</small></span></a><span class="cap">${esc(o.t)}</span>${o.sub?`<span class="sv">${esc(o.sub)}</span>`:''}</div>`;
+  const ln=allNiche().filter(n=>n.id!=='_moi').sort((a,b)=>(b.ratio||0)-(a.ratio||0)).slice(0,4);
+  $('#lastNiche').innerHTML=ln.length?ln.map(n=>tile({url:n.url,img:n.thumb,t:n.title||n.hook||'',v:num(n.vues),badge:n.ratio?(Math.round(n.ratio*10)/10).toString().replace('.',',')+'× sa normale':'',nw:isNew(n),sub:'@'+String(n.compte||'').replace(/^@/,'')})).join(''):'<p class="empty">Rien de repéré pour l\'instant</p>';
+  // niche
+  $('#xinfo').innerHTML=info(XTXT,1);
+  drawWall();
+  // idées
+  $('#genBtn').textContent='✨ 5 idées de Claude'+(fp?' · '+(pp[fp]||''):'');
+  $('#genBtn').title=fp?'Claude te propose 5 idées '+(pp[fp]||'')+', tirées de ton profil et de ce qui marche':'Claude te propose 5 idées tirées de ton profil et de ce qui marche';
+  if(!$('#q')){$('#filters').innerHTML=`<input type="search" id="q" placeholder="🔍 Chercher une idée…" aria-label="Chercher une idée"><div class="seg" role="group" aria-label="Format" id="segK"></div>${info(KTXT,1)}<div class="seg" role="group" aria-label="Pilier" id="segP"></div>${info(PTXT,1)}`}
+  if($('#q').value!==q)$('#q').value=q;
+  $('#segK').innerHTML=[['','Tout'],['R','🎬 Reels'],['C','▦ Carrousels']].map(([k,t])=>`<button type="button" data-fk="${k}" aria-pressed="${fk===k}">${t}</button>`).join('');
+  $('#segP').innerHTML=`<button type="button" data-fp="" aria-pressed="${!fp}">Tous les piliers</button>`+['A','E','T'].map(p=>`<button type="button" data-fp="${p}" aria-pressed="${fp===p}"><i class="pdot" style="background:${cv(p)}"></i>${esc(pp[p])}</button>`).join('');
+  drawIdeas();
+  // circuit
+  const lim=iso(new Date(today.getTime()-30*864e5)),flow=[...prod,...pub.filter(x=>(x.d||'')>=lim)];
+  $('#board').innerHTML=STEPS.map(z=>{const l=flow.filter(x=>z.s.includes(x.s)).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9'));return `<div class="col" data-drop="${z.s[0]}"><h4>${z.ic} ${z.t}<em>${l.length}</em></h4><p class="colh">${z.h}</p>${l.map(x=>`<div class="card" draggable="true" data-drag="${esc(x.id)}" style="--c:${cv(x.p)}">${thumbOf(x)}<button class="cb" data-open="${esc(x.id)}"><b>${esc(x.t)}</b><span class="meta">${['P','G'].includes(x.s)&&x.d?'📅 '+esc(short(x.d))+' · ':''}${x.k==='C'?'Carrousel':'Reel'}${x.s==='P'?' · <b style="display:inline;color:var(--fr)">pas encore programmé</b>':x.s==='G'?' · programmé ✓':''}</span></button>${z.nx?`<button class="nx" data-next="${esc(x.id)}" data-to="${z.nx}">${z.nl} →</button>`:''}${z.bk?`<button class="nx bk" data-next="${esc(x.id)}" data-to="${z.bk}">${z.bl}</button>`:''}</div>`).join('')||'<p class="empty" style="font-size:13px">rien ici</p>'}</div>`}).join('');
+  if($('#legend'))$('#legend').innerHTML=['A','E','T'].map(p=>`<span><i style="background:${cv(p)}"></i>${esc(pp[p])}</span>`).join('')+'';
+  drawShoot();drawAgenda();drawCal();drawStats();
+}
+let igTab='grid';
+
+/* ---------- aperçu Instagram de la personne (connecteur Instagram Scraper d'Apify) ---------- */
+const IG_SERVERS=['Instagram Scraper','Instagram scraper'];
+const APIFY_URL='https://mcp.apify.com?tools=apify/instagram-scraper,get-actor-run,get-dataset-items';
+let IGST='',IGERR='',IGBUSY=false;
+function igHandle(){return String((S.prof||{}).ig||'').trim().replace(/^@/,'').toLowerCase()}
+function igMine(){const h=igHandle();return S.insta&&S.insta.user&&S.insta.user.toLowerCase()===h?S.insta:null}
+function igWaitHtml(ig){const link=`<a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener">Voir mon compte →</a>`;
+  if(IGST==='load')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>⏳ Je vais chercher ton compte Instagram… (ça peut prendre une minute)</p></div>`;
+  if(IGST==='noconn')return `<div class="igwait"><b>📸 Relie ton Instagram (une seule fois, 3 minutes)</b>
+   <p>Pour afficher ton compte et tes stats ici, ton Claude a besoin d’un petit outil gratuit qui lit Instagram : Apify.</p>
+   <ol class="igsteps"><li>Crée un compte gratuit sur <a href="https://console.apify.com/sign-up" target="_blank" rel="noopener">apify.com</a> (sans carte bancaire).</li>
+   <li>Dans Claude, ouvre <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Paramètres → Connecteurs</a> et clique sur <b>Ajouter un connecteur personnalisé</b>.</li>
+   <li>Nom : <b>Instagram Scraper</b> (écris-le exactement comme ça) <button type="button" class="igcopy" data-igcopy="Instagram Scraper">Copier</button></li>
+   <li>Adresse : <button type="button" class="igcopy" data-igcopy="${esc(APIFY_URL)}">Copier l’adresse</button></li>
+   <li>Clique sur <b>Ajouter</b>, puis connecte-toi à ton compte Apify.</li>
+   <li>Reviens ici, recharge la page, accepte que ton carnet utilise tes connexions, puis :</li></ol>
+   <button type="button" class="btn" data-igsync>J’ai relié, vérifier</button></div>`;
+  if(IGST==='limit')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>Ton crédit Apify gratuit du mois est épuisé : l’aperçu reviendra le mois prochain, rien ne t’est facturé.</p>${link}</div>`;
+  if(IGST==='err')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>Instagram n’a pas répondu${IGERR?' ('+esc(IGERR)+')':''}. Vérifie que ton compte est public et bien écrit dans tes réglages.</p><button type="button" class="btn" data-igsync>Réessayer</button> ${link}</div>`;
+  return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>L’aperçu de ton compte (tes derniers posts, tes abonnées) arrive dans un instant.</p>${link}</div>`}
+function igJSON(p){if(p==null)return null;if(typeof p!=='string')return p;try{return JSON.parse(p)}catch(e){const i=p.indexOf('{');try{return i>=0?JSON.parse(p.slice(i)):null}catch(_){return null}}}
+function igThumb(u){return new Promise(res=>{if(!/^https:\/\//.test(u||''))return res('');fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(!b||!/^image\//.test(b.type))return res('');const o=URL.createObjectURL(b),im=new Image();im.onload=()=>{const W=200,k=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);res(c.toDataURL('image/jpeg',.65))};im.onerror=()=>{URL.revokeObjectURL(o);res('')};im.src=o}).catch(()=>res(''))})}
+async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return;
+  if(S.veille.some(v=>v.id==='_moi'))return;
+  const mine=igMine();if(mine&&!force&&Date.now()-(mine.at||0)<20*3600e3)return;
+  IGBUSY=true;IGST='load';IGERR='';render();
+  try{let m=null;try{m=await window.claude?.use?.('mcp')}catch(e){}
+    if(!m){IGST='noconn';return}
+    const url='https://www.instagram.com/'+ig+'/';let p=null,srv=null,last='';
+    for(const sv of IG_SERVERS){try{p=igJSON((await m.callTool(sv,'apify--instagram-scraper',{directUrls:[url],resultsType:'details',resultsLimit:12,waitSecs:45},{cache:false})).payload);srv=sv;break}
+      catch(e){last=String(e&&(e.code||e.message)||'');if(/not_connected|not_granted|denied|unknown_server|no_server/i.test(last))continue;if(/limit|exceeded|disabled|402|403/i.test(String(e&&(e.message||''))+last)){IGST='limit';return}srv=sv;break}}
+    if(!srv){IGST='noconn';return}
+    if(!p){IGST='err';IGERR=last;return}
+    let items=Array.isArray(p.items)&&p.items.length?p.items:Array.isArray(p)?p:null;
+    const ds=p.storages&&p.storages.datasets&&p.storages.datasets.default&&p.storages.datasets.default.id||p.datasetId||p.defaultDatasetId;
+    let st=p.status,runId=p.runId||p.id,n=0;
+    while(!items&&st&&st!=='SUCCEEDED'&&runId&&n<4){n++;try{const q=igJSON((await m.callTool(srv,'get-actor-run',{runId,waitSecs:40},{cache:false})).payload);st=q&&q.status}catch(e){break}}
+    if(!items&&ds){try{const r=igJSON((await m.callTool(srv,'get-dataset-items',{datasetId:ds,limit:1,clean:true},{cache:false})).payload);items=(r&&(r.items||(Array.isArray(r)?r:null)))||[]}catch(e){IGST='err';IGERR='lecture';return}}
+    const x=items&&items[0];if(!x||(!x.username&&!x.followersCount)){IGST='err';IGERR=x&&x.error?String(x.error).slice(0,60):'compte introuvable';return}
+    const posts=(x.latestPosts||[]).slice(0,9);
+    const grid=[];for(const q of posts){grid.push({img:(await igThumb(q.displayUrl))||'',url:q.url||('https://www.instagram.com/p/'+(q.shortCode||'')+'/'),v:+(q.videoViewCount||q.videoPlayCount||0)||null,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':''})}
+    const top=[...grid].sort((a,b)=>((b.v||b.li)-(a.v||a.li))).slice(0,3).map(g=>({thumb:g.img,url:g.url,v:g.v||g.li,k:g.k}));
+    const doc={id:'insta',type:'insta',user:x.username||ig,nom:x.fullName||'',pic:(await igThumb(x.profilePicUrlHD||x.profilePicUrl))||'',pubs:x.postsCount??'',abos:x.followersCount??null,suivis:x.followsCount??'',bio:x.biography||'',lien:/^https:\/\//.test(x.externalUrl||'')?x.externalUrl:'',grid,top,at:Date.now()};
+    S.insta=doc;await put(doc);IGST='ok'}
+  catch(e){IGST='err';IGERR=String(e&&(e.code||e.message)||'').slice(0,60)}
+  finally{IGBUSY=false;render()}}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-igcopy]');if(c){navigator.clipboard?.writeText(c.dataset.igcopy).then(()=>{c.textContent='Copié ✓'},()=>{c.textContent='Copie impossible ici'});return}
+  if(e.target.closest('[data-igsync]'))igSync(true)});
+function drawIg(me){const el=$('#igp');if(!me){const ig=igHandle();if(!ig){el.hidden=true;return}el.hidden=false;el.innerHTML=igWaitHtml(ig);return}el.hidden=false;
+  const prof='https://www.instagram.com/'+me.user+'/';
+  const kfmt=n=>n==null?'':n>=1e6?(Math.round(n/1e5)/10+'').replace('.',',')+' M':n>=1e4?Math.floor(n/1e3)+' K':String(n);
+  const top=(me.top||[]);
+  const cells=igTab==='top'?top.map((x,i)=>({img:x.thumb,url:x.url,v:x.v,md:['🥇','🥈','🥉'][i],p:x.p,k:x.k})):(me.grid||[]).map(x=>({img:x.img,url:x.url||prof,md:x.pin?'📌':'',v:x.v,p:x.p,k:x.k}));
+  el.innerHTML=`<div class="bar">${esc(me.user)}<svg width="15" height="15" viewBox="0 0 24 24"><path fill="#0095f6" d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.3 3.2 1.3 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.4 13 2.1 9.8l3-1.7.9-3.3 3.4.4z"/><path d="M8 12.2l2.6 2.6L16.2 9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
+  <div class="hd"><a class="ava" href="${prof}" target="_blank" rel="noopener"><img class="av" src="${esc(me.pic||'')}" alt=""></a><div><div class="nm">${esc(me.nom||'')}</div><div class="ct"><div><b>${esc(String(me.pubs||''))}</b>publications</div><div><b>${kfmt(me.abos)}</b>followers</div><div><b>${esc(String(me.suivis||''))}</b>suivi(e)s</div></div></div></div>
+  <div class="bio">${esc(me.bio||'')}</div>${me.lien?`<a class="lk" href="${esc(me.lien)}" target="_blank" rel="noopener">🔗 ${esc(me.lien.replace(/^https?:\/\//,''))}</a>`:''}
+  <div class="bt"><a href="${prof}" target="_blank" rel="noopener">Voir sur Insta</a><a href="#stats">Mes stats</a></div>
+  ${(me.hl||[]).length?`<div class="hl">${me.hl.map(h=>`<a href="${prof}" target="_blank" rel="noopener"><img src="${esc(h.img)}" alt="">${esc(h.t)}</a>`).join('')}</div>`:''}
+  <div class="tabs"><button data-igt="grid" aria-pressed="${igTab==='grid'}" title="Derniers posts" style="gap:5px;align-items:center;font-size:11.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>Mes posts</button><button data-igt="top" aria-pressed="${igTab==='top'}" title="Mes meilleurs contenus du mois" style="gap:5px;align-items:center;font-size:11.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Top du mois</button></div>
+  <div class="gr">${cells.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:`<span class="noimg">${c.k==='C'?'🖼️':'🎬'}</span>`}${c.md?`<span class="md">${c.md}</span>`:''}<span class="tg">${c.p?`<i style="background:${cv(c.p)}" title="${esc(P()[c.p]||'')}"></i>`:''}${c.k?(c.k==='C'?'Carrousel':'Reel'):''}</span>${c.v?`<span class="pv">${kfmt(c.v)}</span>`:''}</a>`).join('')}</div>
+  <div class="ft">${['A','E','T'].map(p=>`<span style="display:inline-flex;align-items:center;gap:3px;margin:0 5px"><i style="width:8px;height:8px;border-radius:50%;background:${cv(p)};display:inline-block"></i>${esc(P()[p]||'')}</span>`).join('')}<br>${igTab==='top'?'tes 3 meilleurs contenus des 30 derniers jours':'tes derniers posts'}${me.maj?' · mis à jour le '+esc(me.maj.split('-').reverse().slice(0,2).join('/')):''}</div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sts]');if(!b)return;const k=b.dataset.sts;stSort=stSort.k===k?{k,dir:stSort.dir==='asc'?'desc':'asc'}:{k,dir:k==='p'||k==='k'?'asc':'desc'};drawStats()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shoot],[data-unshoot]');if(!b)return;e.stopPropagation();e.preventDefault();const id=b.dataset.shoot||b.dataset.unshoot,x=S.items.find(i=>i.id===id);if(!x)return;const hasSc=!!(x.script||pickTxt(x,'script'));if(b.dataset.shoot&&!hasSc){openItem(x);const m=$('#dmsg');if(m)m.textContent='✍️ Coche ton script ci-dessous : l’idée partira toute seule dans « À tourner ».';return}saveItem({...x,s:b.dataset.shoot?'T':'I'})},true);
+
+// glisser-déposer dans le circuit
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-drag]');if(!c)return;dragId=c.dataset.drag;c.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+document.addEventListener('dragend',e=>{document.querySelectorAll('.dragging').forEach(n=>n.classList.remove('dragging'));document.querySelectorAll('.col.over').forEach(n=>n.classList.remove('over'));dragId=null});
+document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('[data-drop]');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(n=>n!==col&&n.classList.remove('over'));col.classList.add('over')});
+document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('[data-drop]');if(!col||!dragId)return;e.preventDefault();col.classList.remove('over');const x=S.items.find(i=>i.id===dragId);dragId=null;if(!x)return;const to=col.dataset.drop;if(x.s===to||(to==='P'&&x.s==='G'))return;const y={...x,s:to};if(to==='P'){delete y.d;y.vat=Date.now()}if(to==='V'){delete y.d;delete y.vat}if(to==='D'&&!y.d)y.d=iso(new Date());saveItem(y).then(autoBook)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;const x=S.items.find(i=>i.id===b.dataset.next);if(!x)return;const y={...x,s:b.dataset.to};if(y.s==='P'){delete y.d;y.vat=Date.now()}if(y.s==='V'){delete y.d;delete y.vat}saveItem(y).then(autoBook)});
+document.addEventListener('change',async e=>{const mi=e.target.closest&&e.target.closest('.mi');if(!mi)return;const key=mi.dataset.mk,f=mi.dataset.mf,v=num(mi.value);
+  let d=S.veille.find(x=>x.id==='_manuel');if(!d){d={id:'_manuel',m:{}};S.veille.push(d)}d.m={...(d.m||{})};d.m[key]={...(d.m[key]||{})};if(v==null)delete d.m[key][f];else d.m[key][f]=v;
+  drawStats();if(S.db){try{await S.db.doc('veille/_manuel').set({...d});sync.textContent='Enregistré ✓'}catch(err){sync.textContent='Pas enregistré'}}});
+document.addEventListener('change',e=>{if(e.target.id==='naccSel'){nacc=e.target.value;drawWall()}if(e.target.id==='nsortSel'){nsort=e.target.value;drawWall()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-igt]');if(!b)return;igTab=b.dataset.igt;drawIg(S.veille.find(v=>v.id==='_moi')||igMine())});
+let fp='',fk='',q='';
+function pickTxt(x,k){const a=(x.props||{})[k]||[];const i=(x.pick||{})[k];return i!=null&&a[i]!=null?a[i]:''}
+function drawShoot(){if(!$('#shoot'))return;const l=S.items.filter(x=>x.s==='T').sort((a,b)=>(a.at||0)-(b.at||0));
+  $('#shoot').innerHTML=l.length?`<div class="shl">${l.map(x=>{const h=x.hook||pickTxt(x,'oral')||((x.props||{}).oral||[])[0]||'',sc=x.script||pickTxt(x,'script')||'';return `<details class="sh" style="--c:${cv(x.p)}"><summary><b>${esc(x.t)}</b><span>${x.k==='C'?'Carrousel':'Reel'}${sc?'':' · <em>script pas encore coché</em>'}</span></summary>${h?`<p class="shh">🎙️ « ${esc(h)} »</p>`:''}${sc?`<pre class="shs">${esc(sc)}</pre>`:`<p class="empty" style="font-size:13px">Ouvre la fiche pour cocher ton script.</p>`}<div class="sha"><button class="btn ghost" data-open="${esc(x.id)}">Ouvrir la fiche</button><button class="btn" data-next="${esc(x.id)}" data-to="M">✓ Tournée</button><button class="btn ghost" data-unshoot="${esc(x.id)}">Retirer</button></div></details>`}).join('')}</div>`:'<p class="empty">Rien à tourner pour l’instant. Va dans « Idées » et ouvre une idée, coche ton script : elle arrive ici toute seule.</p>'}
+function srcLab(x){const m={'Veille':'🔥 reel qui cartonne en ce moment','DM espion':'🕵️ repéré sur ton compte espion','Collection espion':'🕵️ repéré sur ton compte espion','Note':'📝 ta note','Claude':'✨ idée de Claude','Lien collé':'🔗 reel que tu as gardé'};return m[x.src]||(x.src?x.src:(x.ins?'🔗 inspi':''))}
+function drawIdeas(){
+  const pp=P(),qq=q.trim().toLowerCase();
+  const l=S.items.filter(x=>x.s==='I'&&(!fp||x.p===fp)&&(!fk||(x.k||'R')===fk)&&(!qq||(x.t+' '+(x.hook||'')).toLowerCase().includes(qq))).sort((a,b)=>(b.at||0)-(a.at||0));
+  const tot=S.items.filter(x=>x.s==='I').length,filt=fp||fk||qq;
+  $('#count').textContent=(filt?l.length+' sur '+tot:tot)+' idée'+((filt?tot:tot)>1?'s':'')+' · clique sur une idée pour l’écrire';
+  $('#ideas').innerHTML=l.map(x=>{const sl=srcLab(x),hk=x.hook&&x.hook.trim()!==x.t.trim()?x.hook:'';return `<div class="idea" role="button" tabindex="0" data-open="${esc(x.id)}" style="--c:${cv(x.p)}"><span class="it"><b><i class="pdot" style="background:${cv(x.p)}"></i>${esc(pp[x.p]||'')}</b><span>${fmtLab(x)}</span></span><p>${esc(x.t)}</p>${hk?`<span class="note">« ${esc(hk.slice(0,110))} »</span>`:''}${(()=>{const pr=x.props,pk=x.pick||{},secs=PSEC.filter(([k])=>!pr||(pr[k]||[]).length),d=secs.filter(([k])=>pk[k]!=null).length,pc=Math.round(100*d/(secs.length||1));return `<span class="prog" title="${d} étape${d>1?'s':''} sur ${secs.length}"><span class="pbar"><i style="width:${pc}%"></i></span><small>${pr?pc+' % écrit':(typeof GEN!=='undefined'&&GEN.has(x.id)?'✨ Claude prépare…':'0 % écrit')}</small></span>`})()}<span class="foot"><button type="button" class="ix" data-delidea="${esc(x.id)}" aria-label="Supprimer cette idée" title="Supprimer cette idée">🗑️</button><button class="shoot" data-shoot="${esc(x.id)}">🎬 Je la tourne</button></span></div>`}).join('')||(tot?`<div class="inone">Aucune idée avec ces filtres.<br><button class="btn ghost" type="button" data-freset>Tout afficher</button></div>`:`<div class="inone">Ta banque d’idées est vide.<br>Ajoute ta première idée ou demande-en 5 à Claude ✿</div>`);
+}
+function drawAgenda(){const el=$('#agenda');if(!el)return;const pp=P(),out=[],end=new Date(today);end.setDate(end.getDate()+28);
+  for(const d=new Date(today);d<=end;d.setDate(d.getDate()+1)){const k=iso(d),ev=S.items.filter(x=>x.d===k&&['P','G','D'].includes(x.s)),slot=0;
+    const dt=`<span class="dt">${d.getDate()}<small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small></span>`;
+    ev.forEach(x=>out.push(`<button class="agr" data-open="${esc(x.id)}">${dt}<span class="tx"><b>${esc(x.t)}</b><span><i class="pdot" style="background:${cv(x.p)}"></i>${esc(pp[x.p]||'')} · ${x.k==='C'?'Carrousel':'Reel'} · ${esc(SN[x.s]||'')}</span></span></button>`));
+    if(slot&&!ev.length)out.push(`<div class="agr hole">${dt}<span class="tx"><b>Créneau à remplir</b><span>${slot==='C'?'carrousel':'reel'} · je le remplis avec ta prochaine vidéo montée</span></span></div>`)}
+  el.innerHTML=`<div class="agd">${out.join('')||'<p class="empty">Rien de booké pour l\'instant : dès qu\'une vidéo est prête, je la place sur ton prochain créneau.</p>'}</div>`}
+let cm=new Date(today.getFullYear(),today.getMonth(),1);
+function drawCal(){if(!$('#cal'))return;
+  $('#mlabel').textContent=cm.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  const start=new Date(cm);start.setDate(1-((cm.getDay()+6)%7));
+  let h=['lun','mar','mer','jeu','ven','sam','dim'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i===35&&d.getMonth()!==cm.getMonth())break;const k=iso(d),ev=S.items.filter(x=>x.d===k&&['V','P','G','D'].includes(x.s)),slot=0;
+    h+=`<div class="cell${d.getMonth()!==cm.getMonth()?' out':''}${k===TODAY?' today':''}"><span class="n">${d.getDate()}</span>${ev.map(x=>`<button class="ev" data-open="${esc(x.id)}" style="--c:${cv(x.p)}">${x.s==='D'?'✓ ':x.k==='C'?'▦ ':'▶ '}${esc(x.t)}</button>`).join('')}${slot&&k>=TODAY&&!ev.length?`<button class="hole" data-slot="${k}" data-k="${slot}">${slot==='C'?'carrousel':'reel'} ?</button>`:''}</div>`}
+  $('#cal').innerHTML=h;
+}
+let stSort={k:'d',dir:'desc'};
+function drawStats(){
+  const pp=P(),st=S.veille.find(v=>v.id==='_stats'),ig=(st&&st.posts)||[];
+  const urls=new Set(ig.map(x=>x.url));
+  const man=S.items.filter(x=>x.s==='D'&&num(x.vues)!=null&&!urls.has(x.lien)&&!urls.has(x.ins)).map(x=>({id:x.id,t:x.t,d:x.d,p:x.p,k:x.k,vues:x.vues,enr:x.enr,part:x.part,comm:x.comm,reach:null}));
+  const mo=((S.veille.find(v=>v.id==='_manuel')||{}).m)||{};
+  const fd=S.veille.find(v=>v.id==='_fol');const fol={...((fd&&fd.fol)||{}),...((st&&st.fol)||{})};
+  const aboOf=d=>{if(!d)return null;let s=0;for(let i=0;i<3;i++){const x=parse(d);x.setDate(x.getDate()+i);const v=num(fol[iso(x)]);if(v==null)return null;s+=v}return s};
+  const MK=['vis','clk'];const fill=(x,key)=>{const o=mo[key]||{};const y={...x,mkey:key,abo:aboOf(x.d)??num(x.abo)};MK.forEach(k=>{y[k]=num(o[k])??num(x[k])});return y};
+  const TIP={vues:"Le nombre de fois où ta vidéo a été vue (une même personne peut compter plusieurs fois).",enr:"Le nombre de personnes qui ont gardé ton post pour le revoir. Le meilleur signe qu'il est utile, et Instagram le montre à plus de monde.",part:"Le nombre de fois où ton post a été envoyé à quelqu'un ou mis en story. C'est ce qui fait venir de nouvelles personnes.",reach:"Le nombre de personnes différentes qui ont vu ton post.",abo:"Estimation : toutes les nouvelles abonnées gagnées le jour de la publication et les 2 jours suivants. Ça compte aussi celles venues de tes stories, lives ou autres posts ces jours-là, donc c'est plus que le chiffre « abonnements » affiché sous le post dans Insta. Parfait pour comparer tes posts entre eux.",vis:"Instagram ne donne pas ce chiffre pour les reels : recopie-le depuis les statistiques du post dans l'appli Insta (clique dans la case).",clk:"Instagram ne donne pas ce chiffre pour les reels : recopie-le depuis les statistiques du post dans l'appli Insta (clique dans la case)."};
+  const rows=[...ig.map(p=>fill({...p,id:(S.items.find(i=>i.lien===p.url)||{}).id},p.url)),...man.map(x=>fill({...x,abo:(S.items.find(i=>i.id===x.id)||{}).abo},'item:'+x.id))].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  const sum=k=>rows.reduce((a,x)=>a+(num(x[k])||0),0),V=sum('vues');
+  const pct=(a,b)=>b?(a/b*100).toFixed(1).replace('.',',')+' %':'–';
+  $('#stSub').textContent=st?`tes posts des 30 derniers jours, lus sur Instagram · mis à jour le ${st.maj.split('-').reverse().join('/')} · chaque lundi`:'note tes chiffres dans chaque contenu publié, je calcule le reste';
+  $('#kpis').innerHTML=[[rows.length,'posts publiés'],[rows.length?fmtN(Math.round(V/rows.length)):'–','vues en moyenne'],[pct(sum('enr'),V),"taux d'enregistrement","Sur 100 vues, combien de personnes ont enregistré ton post. Plus il monte, plus tes contenus sont jugés utiles."],[pct(sum('part'),V),'taux de partage',"Sur 100 vues, combien de personnes ont partagé ton post. C'est ce qui t'amène de nouvelles abonnées."]].map((a,i)=>`<div class="stat" style="--r:${rot(i+1)}"><b>${a[0]}</b><small>${a[1]}${a[2]?' '+info(a[2]):''}</small></div>`).join('');
+  // moyenne par pilier
+  const byP=['A','E','T'].map(p=>{const l=rows.filter(x=>x.p===p);return {p,n:l.length,v:l.length?Math.round(l.reduce((a,x)=>a+(x.vues||0),0)/l.length):0,e:l.length?Math.round(l.reduce((a,x)=>a+(x.enr||0),0)/l.length):0}}).filter(x=>x.n);
+  $('#stPil').innerHTML=byP.map(x=>`<div class="pcard" style="--c:${cv(x.p)}"><span><i class="pdot" style="background:${cv(x.p)}"></i>${esc(pp[x.p]||'')} · ${x.n} post${x.n>1?'s':''}</span><b>${fmtN(x.v)}</b><small>vues en moyenne · ${fmtN(x.e)} enreg.</small></div>`).join('');
+  const cols=[['d','Date'],['p','Pilier'],['k','Format'],['vues','Vues'],['likes','Likes'],['enr','Enreg.'],['part','Partages'],['comm','Comm.'],['reach','Comptes touchés'],['abo','Abonnées +'],['vis','Visites profil'],['clk','Clics lien bio']];
+  const order={E:0,A:1,T:2};
+  const val=(x,k)=>k==='p'?(order[x.p]??9):k==='d'||k==='k'?(x[k]||''):(num(x[k])??-1);
+  const so=[...rows].sort((a,b)=>{const A=val(a,stSort.k),B=val(b,stSort.k);const c=typeof A==='string'?A.localeCompare(B):A-B;return stSort.dir==='asc'?c:-c});
+  const best={};['vues','likes','enr','part','comm','reach','abo','vis','clk'].forEach(k=>best[k]=Math.max(...rows.map(x=>num(x[k])||0)));
+  const cell=(x,k)=>{const v=num(x[k]);return `<td class="num${v!=null&&v===best[k]&&v>0?' top1':''}">${fmtN(v)}</td>`};
+  $('#stbl').innerHTML=rows.length?`<thead><tr><th>Contenu</th>${cols.filter(c=>c[0]!=='d'&&c[0]!=='k').map(c=>`<th class="${c[0]==='p'?'':'num'}"><button class="sth" data-sts="${c[0]}" aria-pressed="${stSort.k===c[0]}">${c[1]}${stSort.k===c[0]?(stSort.dir==='asc'?' ↑':' ↓'):''}</button>${TIP[c[0]]?`<span class="info" tabindex="0" role="note" aria-label="${esc(TIP[c[0]])}" data-tip="${esc(TIP[c[0]])}">i</span>`:''}</th>`).join('')}</tr></thead><tbody>${so.map(x=>`<tr${x.id?` data-open="${esc(x.id)}"`:''}><td><div class="stc">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" class="stth">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:''}</a>`:''}<div>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" class="stt">${esc(x.t)}</a>`:esc(x.t)}<br><span class="note">${x.d?esc(short(x.d))+' · ':''}${x.k==='C'?'Carrousel':'Reel'}</span></div></div></td><td><span class="chip pil" style="--c:${cv(x.p)}">${esc(pp[x.p]||'')}</span></td>${cell(x,'vues')}${cell(x,'likes')}${cell(x,'enr')}${cell(x,'part')}${cell(x,'comm')}${cell(x,'reach')}${cell(x,'abo')}${MK.map(k=>{const v=num(x[k]);return `<td class="num${v!=null&&v===best[k]&&v>0?' top1':''}"><input class="mi" type="number" min="0" inputmode="numeric" data-mk="${esc(x.mkey)}" data-mf="${k}" value="${v??''}" placeholder="–" aria-label="${k==='abo'?'Abonnées gagnées':k==='vis'?'Visites du profil':'Clics sur le lien en bio'}"></td>`}).join('')}</tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty">Pas encore de stats</td></tr></tbody>';
+  {const keys=Object.keys(fol).sort().slice(-30),el=$('#folc');
+   if(keys.length<5)el.innerHTML='';else{const vals=keys.map(k=>num(fol[k])||0),mx=Math.max(...vals,1),tot=vals.reduce((a,b)=>a+b,0),pi=vals.indexOf(mx);
+    const byDay={};rows.forEach(x=>{if(x.d)(byDay[x.d]=byDay[x.d]||[]).push(x)});
+    el.innerHTML=`<h3>Nouvelles abonnées par jour</h3><p class="fs">+${fmtN(tot)} du ${esc(short(keys[0]))} au ${esc(short(keys[keys.length-1]))} · pic le ${esc(short(keys[pi]))} avec +${mx}</p><div class="fbars">${keys.map((k,i)=>{const po=byDay[k]||[];return `<div class="fb${i===pi?' pk':''}" title="${esc(short(k))} : +${vals[i]}${po.length?' · '+po.map(x=>x.t).join(' / '):''}"><i style="height:${Math.max(2,Math.round(vals[i]/mx*100))}%"></i>${po.length?`<span class="pd" style="--c:${cv(po[0].p)}"></span>`:''}</div>`}).join('')}</div><div class="faxis">${keys.map((k,i)=>`<span>${i%3===0||i===keys.length-1?parse(k).getDate():''}</span>`).join('')}</div><p class="flg">● un point = un post publié ce jour-là (couleur du pilier) · passe la souris sur une barre pour voir le détail</p>`}}
+  $('#stSortBar').innerHTML=`<span class="flab">Trier par</span>`+cols.map(c=>`<button class="f" data-sts="${c[0]}" aria-pressed="${stSort.k===c[0]}">${c[1]}${stSort.k===c[0]?(stSort.dir==='asc'?' ↑':' ↓'):''}</button>`).join('');
+}
+
+/* ---------- tiroir ---------- */
+const dr=$('#drawer'),df=$('#dform');let cur=null,lastFocus=null;
+df.s.innerHTML=ST.map(z=>`<option value="${z[0]}">${z[1]}</option>`).join('');
+function openItem(x){cur=x;POPEN.clear();MINEO.clear();CONSO.clear();lastFocus=document.activeElement;const pp=P();df.p.innerHTML=['A','E','T'].map(p=>`<option value="${p}">${esc(pp[p])}</option>`).join('');
+  for(const k of ['t','s','d','p','k','hook','hookw','cover','script','caption','ins','notes','vues','likes','comm','part','enr','abo'])df[k].value=x[k]??'';df.k.value=fmtOf(x);$('#pinf').innerHTML=info(PTXT,1);$('#finf').innerHTML=info(FTXT,1);drawProps();drawTags();drawIgStat();drawReady(x);if(!x.props&&['I','S','T'].includes(x.s)&&S.sample&&!GEN.has(x.id)){$('#propmsg').textContent='Claude écrit tes 3 versions…';genProps(x).then(()=>{$('#propmsg').textContent='Coche tes préférées ↓'}).catch(()=>{$('#propmsg').textContent=''})}
+  $('#dtitle').textContent=S.items.some(i=>i.id===x.id)?'Mon contenu':'Nouveau contenu';$('#dsaved').textContent='';$('#dsub').textContent=S.items.some(i=>i.id===x.id)?'✓ Terminé':'Créer l’idée';dtab(x.s==='D'?'st':'w');refreshD();$('#ddel').hidden=!S.items.some(i=>i.id===x.id);$('#aimsg').textContent='';$('#dmsg').textContent='';dr.hidden=false;if(!x.t){df.t.focus()}else{$('#dclose').focus({preventScroll:true});df.scrollTop=0}}
+function drawReady(x){const el=$('#rdy');if(!['V','P','G','D'].includes(x.s)){el.hidden=true;el.innerHTML='';return}
+  const cap=(x.caption||pickTxt(x,'caption')||'').trim(),tags=S.prof['tag'+tagOf(x)]||'',full=(cap+(tags?'\n\n'+tags:'')).trim();
+  const st=x.s==='V'?'👀 à valider par toi':x.s==='P'?(x.d?'✅ prêt · booké le '+short(x.d)+' · pas encore programmé':'✅ prêt'):x.s==='G'?'🗓️ programmé le '+short(x.d||''):'✓ publié';
+  const sl=x.slides||[];el.hidden=false;el.innerHTML=`<div class="rdy"><p class="rst">${esc(st)}</p>${x.k==='C'&&sl.length?`<div class="rsl">${sl.map((u,i)=>`<figure><img src="${esc(u)}" alt="Slide ${i+1}" loading="lazy"><figcaption>${i+1}/${sl.length}</figcaption></figure>`).join('')}</div>${x.canva?`<p class="note" style="margin:6px 0 0"><a href="${esc(x.canva)}" target="_blank" rel="noopener">Ouvrir dans Canva →</a></p>`:''}`:`<div class="rmed"><figure>${x.video?`<video src="${esc(x.video)}" controls playsinline preload="metadata"${x.coverImg?` poster="${esc(x.coverImg)}"`:''}></video>`:`<div class="rph">🎬<br>La vidéo montée apparaîtra ici</div>`}<figcaption>Vidéo</figcaption></figure><figure>${x.coverImg?`<img src="${esc(x.coverImg)}" alt="Couverture">`:`<div class="rph">🖼️<br>La couverture (DA carnet) apparaîtra ici${x.cover?`<br><small>texte prévu : « ${esc(x.cover)} »</small>`:''}</div>`}<figcaption>Couverture</figcaption></figure></div>`}
+  <div class="rcap"><b>Légende</b>${full?`<pre>${esc(full)}</pre><button type="button" class="btn ghost" data-copyfull>📋 Copier la légende + hashtags</button>`:'<p class="empty" style="font-size:13px">Demande ta légende à Claude juste au-dessus.</p>'}</div></div>`;
+  const b=el.querySelector('[data-copyfull]');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(full);b.textContent='Copié ✓'}catch(e){b.textContent='Copie impossible'}}}
+function thumbOf(x){if(!['V','P','G','D'].includes(x.s))return '';const sl=x.slides||[];
+  if(x.k==='C'){const u=sl[0]||x.coverImg;return u?`<button class="cb thm c" data-open="${esc(x.id)}" style="padding:8px 10px 0"><img src="${esc(u)}" alt="" loading="lazy">${sl[1]?`<img src="${esc(sl[1])}" alt="" loading="lazy">`:''}</button>`:`<span class="nomed">🖼️ slides pas encore ajoutées</span>`}
+  if(x.video)return `<button class="cb thm" data-open="${esc(x.id)}" style="padding:8px 10px 0"><video src="${esc(x.video)}#t=0.5" muted playsinline preload="metadata"${x.coverImg?` poster="${esc(x.coverImg)}"`:''}></video></button>`;
+  if(x.coverImg)return `<button class="cb thm" data-open="${esc(x.id)}" style="padding:8px 10px 0"><img src="${esc(x.coverImg)}" alt="" loading="lazy"></button>`;
+  return x.s==='D'?'':`<span class="nomed">🎬 pas encore de vidéo</span>`}
+const FLOW=[['I','💡','Idée'],['T','🎬','À tourner'],['M','✂️','À monter'],['P','🗓️','Prêt à poster'],['D','✅','Publié']];
+const fl=s=>s==='S'?'I':s==='G'||s==='V'?'P':s;
+function dtab(t){document.querySelectorAll('[data-dtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.dtab===t));document.querySelectorAll('[data-dpane]').forEach(p=>p.hidden=p.dataset.dpane!==t)}
+function refreshD(){if(!cur)return;const s=df.s.value||cur.s||'I',f=fl(s),ix=FLOW.findIndex(z=>z[0]===f);
+  $('#stepper').innerHTML=FLOW.map((z,i)=>`<li class="${i<ix?'past':i===ix?'now':''}" aria-current="${i===ix?'step':'false'}"><span class="stp"><span class="dot">${i<ix?'✓':z[1]}</span>${z[2]}</span></li>`).join('');
+  $('#dwrap').hidden=!['P','G','D','V'].includes(s);$('#tabst').hidden=s!=='D';
+  const pk=cur.pick||{},hasSc=!!(df.script.value.trim()||pk.script!=null),d=df.d.value;let msg='',bt='';
+  if(f==='I'){if(hasSc){msg='<b>Ton script est prêt.</b> Ajoute ce contenu à ta prochaine session tournage.';bt='<button type="button" class="btn" data-go="T">🎬 Je la tourne</button>'}
+    else msg=cur.props?'<b>Prochaine étape :</b> choisis ta phrase d’accroche orale, puis le reste, dans l’ordre, juste en dessous.':'<b>Prochaine étape :</b> demande à Claude d’écrire tes accroches et ton script, ou écris-les toi-même.'}
+  else if(f==='T'){msg='<b>À filmer.</b> Une fois tournée, passe-la dans « À monter ».';bt='<button type="button" class="btn" data-go="M">✓ Je l’ai tournée</button>'}
+  else if(f==='M'){msg='<b>À monter.</b> Monte ta vidéo avec ton outil habituel (CapCut, Edits…), avec l’accroche écrite et la couverture ci-dessus.';bt='<button type="button" class="btn" data-go="P">✓ Elle est montée</button>'}
+  else if(f==='V'){msg='<b>À toi de valider.</b> Regarde la vidéo et la couverture ci-dessous.';bt='<button type="button" class="btn" data-go="P">✅ Je valide</button>'}
+  else if(s==='P'){msg=d?`<b>Prête.</b> Programme-la sur Instagram pour le ${esc(short(d))} à ${hh(d)}, avec la légende ci-dessous.`:'<b>Prête.</b> Je lui choisis une date sur ton prochain créneau.';bt='<button type="button" class="btn ghost" data-go="M">↩ Pas encore prête</button>'}
+  else if(s==='G'){msg=`<b>Programmé</b>${d?' le '+esc(short(d))+' à '+hh(d):''} ✓`;bt='<button type="button" class="btn ghost" data-go="M">↩ Pas encore prête</button>'}
+  else if(f==='D'){msg='<b>Publié 🎉</b> Ses stats sont dans l’onglet 📊 Stats.'}
+  $('#nextbar').innerHTML=`<p>${msg}</p>${bt}`;$('#nextbar').hidden=(f==='I'&&!!(cur&&cur.props)&&!hasSc);
+  const u=df.ins.value.trim();$('#inslink').innerHTML=u.startsWith('https://')?`<a href="${esc(u)}" target="_blank" rel="noopener">Voir le reel d’origine →</a>`:''}
+async function goStep(to){const x=readD();if(!x.t){$('#dmsg').textContent='Donne d’abord un titre à ton idée ✍️';df.t.focus();return}
+  x.s=to;if(to==='P'){delete x.d;x.vat=Date.now()}if(to==='V'){delete x.d;delete x.vat}x.at=x.at||Date.now();cur=x;df.s.value=to;if(to!=='P'&&to!=='V')df.d.value=x.d||'';if(to==='P'||to==='V')df.d.value='';
+  refreshD();drawReady(x);await saveItem(x);autoBook();$('#dsaved').textContent='Enregistré ✓';$('#dsub').textContent='✓ Terminé'}
+df.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){goStep(g.dataset.go);return}
+  const tb=e.target.closest('[data-dtab]');if(tb){dtab(tb.dataset.dtab);return}
+  const po=e.target.closest('[data-popen]');if(po){POPEN.add(po.dataset.popen);drawProps();return}
+  const pc=e.target.closest('[data-pclose]');if(pc){POPEN.delete(pc.dataset.pclose);drawProps();return}});
+let asT=null;df.addEventListener('input',e=>{if(!cur||!S.items.some(i=>i.id===cur.id))return;if(e.target.name==='ins'||e.target.name==='script')refreshD();$('#dsaved').textContent='…';clearTimeout(asT);asT=setTimeout(async()=>{const x=readD();if(!x.t)return;cur=x;await saveItem(x);$('#dsaved').textContent='Enregistré ✓'},900)});
+function closeD(){dr.hidden=true;cur=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function readD(){const x={...cur};for(const k of ['t','s','d','p','k','hook','hookw','cover','script','caption','ins','notes'])x[k]=df[k].value.trim();for(const k of ['vues','likes','comm','part','enr','abo']){const v=num(df[k].value);if(v==null)delete x[k];else x[k]=v}if(x.ins&&!x.ins.startsWith('https://'))x.ins='';{const fv=df.k.value;x.fmt=fv==='C'?'':fv;x.k=fv==='C'?'C':'R';if(!x.fmt)delete x.fmt}return x}
+$('#dclose').onclick=closeD;dr.addEventListener('click',e=>{if(e.target===dr)closeD()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden)closeD()});
+df.addEventListener('submit',async e=>{e.preventDefault();const x=readD();x.at=x.at||Date.now();await saveItem(x);closeD()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-delidea]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Supprimer ?';b.classList.add('on');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='🗑️';b.classList.remove('on')}},3000);return}
+  const id=b.dataset.delidea;S.items=S.items.filter(x=>x.id!==id);render();await del(id)},true);
+df.addEventListener('input',e=>{const t=e.target.closest('[data-mine]');if(!t||!cur)return;const k=t.dataset.mine,sec=PSEC.find(z=>z[0]===k);cur.pick={...(cur.pick||{})};if(t.value.trim()){df[sec[2]].value=t.value;cur.pick[k]=-1;df.querySelectorAll(`[data-pk="${k}"]`).forEach(b=>{b.setAttribute('aria-pressed','false')})}else{if(cur.pick[k]===-1)delete cur.pick[k];df[sec[2]].value=''}});
+df.addEventListener('click',async e=>{const v=e.target.closest('[data-pvalid]');if(!v||!cur)return;const k=v.dataset.pvalid;if(!cur.pick||cur.pick[k]==null){$('#dmsg').textContent='Choisis une version ou écris la tienne ✍️';return}if(k==='oral'&&df.hook.value.trim())hookIntoScripts(df.hook.value.trim());POPEN.delete(k);const x=readD();x.pick=cur.pick;cur=x;drawProps();if(S.items.some(z=>z.id===x.id)){await saveItem(x);cur=x}});
+df.addEventListener('change',async e=>{const t=e.target.closest('[data-mine]');if(!t||!cur)return;const x=readD();x.pick=cur.pick;if(S.items.some(z=>z.id===x.id)){await saveItem(x);cur=x;$('#dmsg').textContent='Ta version est enregistrée ✓'}});
+let armed=false;
+$('#ddel').onclick=async()=>{if(!armed){armed=true;$('#ddel').textContent='Sûre ? Re-clique';setTimeout(()=>{armed=false;$('#ddel').textContent='Supprimer'},3000);return}armed=false;$('#ddel').textContent='Supprimer';const id=cur.id;S.items=S.items.filter(x=>x.id!==id);closeD();render();await del(id)};
+df.addEventListener('click',async e=>{const b=e.target.closest('[data-ai]');if(!b)return;const x=readD(),m=$('#aimsg'),pp=P();
+  const base=`${ctx()}\n\nLe contenu : « ${x.t} » (${fmtDesc(x)}, pilier ${pp[x.p]||''}).${x.hook?'\nAccroche actuelle : '+x.hook:''}${x.script?'\nScript actuel :\n'+x.script:''}${x.notes?'\nNotes : '+x.notes:''}`;
+  b.disabled=true;m.textContent='Claude écrit…';
+  try{if(b.dataset.ai==='hooks'){const r=await ask(base+'\n\nPropose 5 accroches courtes (moins de 15 mots), chacune différente : scène + élément manquant, chiffre, idée reçue, miroir « si toi aussi… », question. Réponds en JSON : {"accroches":["…"]}',true);const l=(r&&r.accroches)||[];if(l.length){df.notes.value=(df.notes.value?df.notes.value+'\n\n':'')+'Accroches proposées :\n'+l.map(a=>'• '+a).join('\n');if(!df.hook.value)df.hook.value=l[0]}m.textContent='5 accroches ajoutées dans les notes ↓'}
+    else if(b.dataset.ai==='script'){const t=await ask(base+(x.k==='C'?'\n\nÉcris le plan du carrousel slide par slide (Slide 1 : …), 7 à 10 slides, slide 1 et 2 très accrocheuses, une boucle ouverte jusqu\'à la fin. Texte brut, pas de markdown.':'\n\nÉcris le script du reel (30 à 60 secondes à l\'oral) en suivant sa méthode. Indique [ACCROCHE], [BRIDGE], [CONTEXTE], [BRIDGE], [CHUTE], [CTA]. Les [BRIDGE] sont des phrases de rétention courtes qui relancent la curiosité sans donner la réponse : elles annoncent qu\'un élément arrive mais le gardent caché (ex. « Et là, elle m\'a dit un truc qui m\'a laissée sans voix… », « Mais le pire, c\'est pas ça… », « Sauf qu\'il y avait un détail que personne n\'avait vu… »). Jamais de transition neutre ou explicative. Phrases courtes, à l\'oral. Texte brut, pas de markdown.'),false);df.script.value=t.trim();m.textContent='Script écrit ✓ (pense à enregistrer)'}
+    else if(b.dataset.ai==='cover'){const r=await ask(base+'\n\nPropose 3 textes de couverture de '+(x.k==='C'?'carrousel':'reel')+' : très courts (3 à 7 mots), lisibles en un coup d\'œil, qui parlent de la PROMESSE (ce que la personne va y gagner), pas du détail de l\'histoire. Un mot fort peut être en MAJUSCULES. Pas de point final. Réponds en JSON : {"couvertures":["…"]}',true);const l=(r&&r.couvertures)||[];if(l.length){df.cover.value=l[0];df.notes.value=(df.notes.value?df.notes.value+'\n\n':'')+'Couvertures proposées :\n'+l.map(a=>'• '+a).join('\n')}m.textContent='Couverture proposée ✓ (les 3 idées sont dans les notes)'}
+    else{const t=await ask(base+'\n\nÉcris une '+CAPRULE+'. Texte brut.',false);df.caption.value=t.trim();m.textContent='Légende écrite ✓ (pense à enregistrer)'}}
+  catch(err){m.textContent=aiErr(err)}finally{b.disabled=false}});
+
+function tagAuto(x){const l=S.items.filter(i=>i.d&&i.id!==x.id&&(!x.d||i.d<x.d)&&!['I'].includes(i.s)).length;return (l%3)+1}
+function tagOf(x){return x.tagp||tagAuto(x)}
+function drawTags(){if(!cur)return;const n=tagOf(cur);$('#tagbtns').innerHTML=[1,2,3].map(i=>`<button type="button" class="f" data-tagp="${i}" aria-pressed="${n===i}">Paquet ${i}</button>`).join('')+(cur.tagp?'':' <span class="note">(choisi automatiquement, en alternance)</span>');$('#tagtxt').textContent=S.prof['tag'+n]||''}
+function postOf(x){const st=S.veille.find(v=>v.id==='_stats');const ps=(st&&st.posts)||[];return ps.find(p=>x.lien&&p.url===x.lien)||null}
+function drawIgStat(){const el=$('#igstat');if(!cur){el.innerHTML='';return}const p=postOf(cur);el.innerHTML=p?`<a class="igs" href="${esc(p.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${p.img?`<img src="${esc(p.img)}" alt="">`:''}<div><b style="color:var(--fr);font-size:13px">Publié le ${esc(short(p.d))} · voir sur Instagram</b><div class="n"><span><b>${fmtN(p.vues)}</b> vues</span><span><b>${fmtN(p.enr)}</b> enreg.</span><span><b>${fmtN(p.part)}</b> partages</span><span><b>${fmtN(p.comm)}</b> comm.</span><span><b>${fmtN(p.likes)}</b> likes</span><span><b>${fmtN(p.reach)}</b> comptes touchés</span></div></div></a>`:''}
+df.addEventListener('click',async e=>{const t=e.target.closest('[data-tagp]');if(t){cur.tagp=+t.dataset.tagp;drawTags();const x=readD();if(S.items.some(i=>i.id===x.id)){await saveItem(x);cur=x}return}
+  if(e.target.closest('#copycap')){const txt=(df.caption.value.trim()+'\n\n'+(S.prof['tag'+tagOf(cur)]||'')).trim();try{await navigator.clipboard.writeText(txt);$('#copymsg').textContent='Copié ✓'}catch(err){$('#copymsg').textContent='Copie impossible ici : sélectionne le texte à la main'}}});
+let linking=false;
+async function autoLink(){if(linking)return;const st=S.veille.find(v=>v.id==='_stats');if(!st||!st.posts||!S.ready)return;linking=true;
+  try{for(const p of st.posts){if(S.items.some(i=>i.lien===p.url))continue;const c=S.items.filter(i=>i.d===p.d&&!i.lien&&(i.k||'R')===p.k);if(c.length!==1)continue;
+    const y={...c[0],lien:p.url,s:'D',vues:p.vues,likes:p.likes,comm:p.comm,part:p.part,enr:p.enr};await saveItem(y)}}finally{linking=false}}
+
+const PSEC=[['oral','Phrase d\'accroche orale','hook'],['ecrit','Titre à l\'écran','hookw'],['cover','Titre sur la couverture','cover'],['script','Ton script','script'],['caption','Ta légende','caption']];
+const PTIP={oral:"La toute première phrase que tu dis face caméra. C'est elle qui donne envie de rester après les 3 premières secondes.",ecrit:"Le petit texte affiché à l'écran au début de la vidéo, pour celles qui regardent sans le son. Plus court que ce que tu dis.",cover:"Les quelques mots écrits sur la couverture, celle qu'on voit sur ta grille de profil. Ils disent ce qu'on va gagner à regarder.",script:"Tout ce que tu dis dans la vidéo, de ton accroche jusqu'à l'appel à l'action. Il commence par la phrase choisie à l'étape 1.",caption:"Le texte sous ta publication. Tes hashtags s'ajoutent tout seuls en dessous."};
+var POPEN=new Set(),MINEO=new Set(),CONSO=new Set();
+function withHook(sc,h){sc=String(sc||'');h=String(h||'').trim();if(!h)return sc;const m=sc.match(/\[ACCROCHE\][ \t]*\n?/i);
+  if(m){const st=m.index+m[0].length,rest=sc.slice(st),nx=rest.search(/\n\s*\n|\n?\[[A-ZÉÈ]+\]/);return sc.slice(0,st)+h+(nx<0?'':rest.slice(nx))}
+  return '[ACCROCHE] '+h+'\n\n'+sc}
+function hookIntoScripts(h){if(!cur||!cur.props||!(cur.props.script||[]).length)return;cur.props={...cur.props,script:cur.props.script.map(sc=>withHook(sc,h))};
+  const pk=cur.pick||{};if(pk.script>=0)df.script.value=cur.props.script[pk.script];else if(df.script.value)df.script.value=withHook(df.script.value,h);
+  const m=$('#propmsg');if(m)m.textContent='✍️ Tes scripts commencent maintenant par ton accroche.'}
+function drawProps(){const el=$('#props');let pr=cur&&cur.props;const tb=$('#txtbox');if(tb){tb.open=!pr;tb.hidden=!!pr}const pb=document.querySelector('[data-props]');if(pb)pb.hidden=!!pr;if(!pr){el.innerHTML='';return}{const h=df.hook.value.trim();if(h&&(pr.script||[]).some(sc=>withHook(sc,h)!==sc)){cur.props={...pr,script:pr.script.map(sc=>withHook(sc,h))};pr=cur.props}}const pk=cur.pick||{};
+  {const tr=$('#tagrow');if(tr)tr.hidden=!!(pr&&(cur.pick||{}).caption==null)}const secs=PSEC.filter(([k])=>(pr[k]||[]).length),left=secs.filter(([k])=>pk[k]==null).length;
+  el.innerHTML=(left?(()=>{const busyI=secs.findIndex(([q])=>POPEN.has(q)&&pk[q]!=null),cu=busyI>=0?busyI:secs.findIndex(([q])=>pk[q]==null);return `<p class="note" style="margin:0"><b style="color:var(--pru)">Étape ${cu+1} sur ${secs.length}</b></p>`})():`<p class="note" style="margin:0">✓ Tout est choisi. Tu peux retoucher les textes en bas.</p>`)+secs.map(([k,lab],n)=>{const has=pk[k]!=null;const fu=secs.findIndex(([q])=>pk[q]==null),busy=secs.some(([q])=>POPEN.has(q)&&pk[q]!=null);if(!has&&(busy||n!==fu)&&!POPEN.has(k))return `<div class="psec later"><h4><span><i class="num">${n+1}</i>${lab}</span><button type="button" class="chg" data-popen="${k}">Voir</button></h4></div>`;if(has&&!POPEN.has(k))return `<div class="psec done"><h4><span><i class="num">✓</i>${lab}<span class="info" tabindex="0" role="note" aria-label="${esc(PTIP[k]||'')}" data-tip="${esc(PTIP[k]||'')}">i</span></span><button type="button" class="chg" data-popen="${k}">Changer</button></h4><p class="pch">${esc(df[PSEC.find(z=>z[0]===k)[2]].value||pr[k][pk[k]]||'')}</p></div>`;
+    return `<div class="psec"><h4><span><i class="num">${n+1}</i>${lab}<span class="info" tabindex="0" role="note" aria-label="${esc(PTIP[k]||'')}" data-tip="${esc(PTIP[k]||'')}">i</span></span></h4><div class="popts">${pr[k].map((t,i)=>`<button type="button" class="popt${k==='script'||k==='caption'?' long':''}" data-pk="${k}" data-pi="${i}" aria-pressed="${pk[k]===i}"><b class="pv">Version ${'ABCDEF'[i]||i+1}</b>${esc(t)}</button>`).join('')}</div>${(MINEO.has(k)||pk[k]===-1)?`<label class="pmine"><textarea data-mine="${k}" rows="${k==='script'||k==='caption'?6:2}" placeholder="✍️ Écris ici ta propre version…">${pk[k]===-1?esc(df[PSEC.find(z=>z[0]===k)[2]].value):''}</textarea></label>`:''}${CONSO.has(k)?`<div class="pcons"><input type="text" data-cons="${k}" placeholder="${k==='script'?'Ex. : donne une astuce en parlant à la 1re personne (« j’ai… », « je… »)':'Ex. : plus court, plus drôle, avec un chiffre…'}" aria-label="Consigne pour Claude"><button type="button" class="btn ghost" data-consgo="${k}">✨ Réécrire</button></div>`:''}<div class="ptools"><span class="tlh">Aucune ne te plaît ?</span><button type="button" class="tl${MINEO.has(k)||pk[k]===-1?' on':''}" data-tmine="${k}">✍️ J’écris la mienne</button><button type="button" class="tl" data-regen="${k}">${REGEN.has(k)?'⏳ Claude écrit…':'🔄 3 nouvelles versions'}</button><button type="button" class="tl${CONSO.has(k)?' on':''}" data-tcons="${k}">💬 Je donne une consigne à Claude</button><button type="button" class="btn" data-pvalid="${k}">✓ Valider</button></div></div>`}).join('')}
+df.addEventListener('click',async e=>{const o=e.target.closest('[data-pk]');if(o){const k=o.dataset.pk,i=+o.dataset.pi,sec=PSEC.find(z=>z[0]===k);cur.pick={...(cur.pick||{})};POPEN.add(k);if(cur.pick[k]===i){delete cur.pick[k]}else{cur.pick[k]=i;df[sec[2]].value=cur.props[k][i];if(k==='oral')hookIntoScripts(cur.props.oral[i])}drawProps();const x=readD();if(k==='script'&&x.pick&&x.pick.script!=null&&['I','S'].includes(x.s)){x.s='T';df.s.value='T';$('#dmsg').textContent='🎬 Script choisi : l\'idée est ajoutée à ta prochaine session tournage.';refreshD()}if(S.items.some(z=>z.id===x.id)){await saveItem(x);cur=x}return}
+  const b=e.target.closest('[data-props]');if(!b)return;const m=$('#propmsg');if(!S.sample){m.textContent=aiErr({code:'not_granted'});return}
+  const x=readD();b.disabled=true;m.textContent='Claude écrit 3 nouvelles versions…';
+  try{await genProps(x,true);m.textContent='Coche tes préférées ↓'}catch(err){m.textContent=err&&err.message==='vide'?'Claude n\'a rien renvoyé, réessaie':aiErr(err)}finally{b.disabled=false}});
+const GEN=new Set();
+var REGEN=new Set();var RGL={oral:'3 autres accroches orales',ecrit:'3 autres accroches écrites',cover:'3 autres couvertures',script:'3 autres scripts',caption:'3 autres légendes'};
+const CAPRULE="légende Instagram SUPER courte, selon sa méthode : 1re ligne = une accroche de 4 à 5 mots qui pique la curiosité (c'est tout ce qu'on voit avant le « plus ») ; elle n'est JAMAIS l'accroche de la vidéo. La légende n'est JAMAIS une description ni un résumé de ce qu'on vient de voir : elle apporte un complément qui n'est PAS dans la vidéo (une info en plus, un détail croustillant, une anecdote, un « bonus ») ; compare avec le script et n'en reprends aucune idée. Juste après, une phrase formulée comme une recherche Google de sa cible (ex. « Comment trouver des clientes sur Insta quand… »), avec des mots-clés tournés vers sa cible et son problème, pas de jargon marketing. Puis la fin selon le pilier : contenu éducatif = un petit exercice à faire en commentaire du post OU simplement « Enregistre-le pour… » ; contenu attirant = « Envoie-le à une copine qui… » ; contenu attachant = une question qui donne envie de commenter. Une phrase par ligne, avec une ligne vide entre les blocs. Jamais « commente MOT pour recevoir… », jamais de point seul en fin de phrase (… ! ? OK), pas de hashtags, pas d'écriture inclusive entre parenthèses";
+const RGP={oral:"3 nouvelles accroches orales (ce qu'elle dit face caméra dans les 3 premières secondes : une scène courte + un élément manquant, moins de 20 mots, à l'oral avec son naturel)",
+ecrit:"3 nouvelles accroches écrites (texte affiché à l'écran au début, 3 à 8 mots, qui pique la curiosité)",
+cover:"3 nouveaux textes de couverture (3 à 7 mots, la promesse, un mot fort peut être en MAJUSCULES, pas de point final)",
+caption:"3 nouvelles légendes ("+CAPRULE+")"};
+df.addEventListener('click',e=>{const b=e.target.closest('[data-regen]');if(!b)return;e.preventDefault();regenSec(b.dataset.regen)});
+df.addEventListener('click',e=>{const t=e.target.closest('[data-tmine],[data-tcons]');if(!t)return;e.preventDefault();if(t.dataset.tmine){const k=t.dataset.tmine;MINEO.has(k)?MINEO.delete(k):MINEO.add(k);drawProps();const ta=df.querySelector(`[data-mine="${k}"]`);if(ta)ta.focus()}else{const k=t.dataset.tcons;CONSO.has(k)?CONSO.delete(k):CONSO.add(k);drawProps();const i=df.querySelector(`[data-cons="${k}"]`);if(i)i.focus()}});
+df.addEventListener('click',e=>{const b=e.target.closest('[data-consgo]');if(!b)return;e.preventDefault();const k=b.dataset.consgo,i=df.querySelector(`[data-cons="${k}"]`),v=i&&i.value.trim();if(!v){i&&i.focus();return}regenSec(k,false,v)});
+df.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-cons]');if(!i||e.key!=='Enter')return;e.preventDefault();const v=i.value.trim();if(v)regenSec(i.dataset.cons,false,v)});
+async function regenSec(k,follow,cons){if(REGEN.has(k))return;
+  const m=$('#propmsg');if(!S.sample){m.textContent=aiErr({code:'not_granted'});return}
+  const x=readD(),id=x.id,pp=P(),pr=x.props||{},pk=x.pick||{};
+  const chosen=k2=>{if(pk[k2]==null)return '';const sec=PSEC.find(z=>z[0]===k2);return sec?String(df[sec[2]].value||'').trim():''};
+  const base=`${ctx()}\n\nLe contenu : « ${x.t} » (${fmtDesc(x)}, pilier ${pp[x.p]||''}).${x.notes?'\nSes notes sur cette idée (à respecter en priorité) : '+x.notes:''}${chosen('oral')?'\nAccroche orale choisie : '+chosen('oral'):''}${chosen('script')&&k!=='script'?'\nScript choisi :\n'+chosen('script'):''}`;
+  const old=(pr[k]||[]).map((t,i)=>`${i+1}. ${t}`).join('\n');
+  const what=k==='script'?(x.k==='C'?"3 nouveaux plans de carrousel slide par slide (Slide 1 : …, 7 à 10 slides, boucle ouverte jusqu'à la fin)":"3 nouveaux scripts de reel (30 à 60 secondes à l'oral"+(chosen('oral')?", qui commencent par l'accroche orale choisie":"")+", avec les repères [ACCROCHE] [BRIDGE] [CONTEXTE] [BRIDGE] [CHUTE] [CTA], phrases courtes à l'oral. Les [BRIDGE] sont des phrases de rétention courtes qui relancent la curiosité sans donner la réponse : elles annoncent qu'un élément arrive mais le gardent caché (ex. « Et là, elle m'a dit un truc qui m'a laissée sans voix… », « Mais le pire, c'est pas ça… », « Sauf qu'il y avait un détail que personne n'avait vu… »). Jamais de transition neutre ou explicative)"):RGP[k];
+  REGEN.add(k);drawProps();
+  try{const r=await ask(base+(follow?'':`\n\nVoici ce qui a déjà été proposé (elle n'en veut pas, fais vraiment différent) :\n${old}`)+(cons?`\n\nConsigne qu'elle te donne pour cette réécriture (à respecter en priorité) : ${cons}`:'')+`\n\nPropose ${what}. Les 3 doivent être vraiment différentes entre elles. Réponds en JSON : {"options":["…","…","…"]}`,true);
+    const l=((r&&r.options)||[]).map(String).filter(Boolean).slice(0,3);if(!l.length)throw new Error('vide');
+    if(!cur||cur.id!==id)return;const y=readD();y.props={...(y.props||{}),[k]:l};y.pick={...(y.pick||{})};delete y.pick[k];cur=y;if(S.items.some(z=>z.id===id))await saveItem(y);m.textContent=follow?'✍️ Scripts réécrits à partir de ton accroche ↓':'Nouvelles propositions ↓'}
+  catch(err){m.textContent=err&&err.message==='vide'?'Claude n\'a rien renvoyé, réessaie':aiErr(err)}
+  finally{REGEN.delete(k);if(cur&&cur.id===id)drawProps()}}
+async function genProps(x,force){if(GEN.has(x.id))return;if(x.props&&!force)return;GEN.add(x.id);updGen();
+  try{const pp=P();const base=`${ctx()}\n\nLe contenu : « ${x.t} » (${fmtDesc(x)}, pilier ${pp[x.p]||''}).${x.notes?'\nSes notes sur cette idée (à respecter en priorité) : '+x.notes:''}${x.ins?'\nInspiration : '+x.ins:''}${force&&x.props&&(x.props.oral||[]).length?'\nElle a déjà vu ces angles et en veut d\'autres, vraiment différents : '+x.props.oral.join(' / '):''}`;
+    const h=await ask(base+`\n\nTrouve 3 angles VRAIMENT différents pour ce contenu, fidèles à ses notes. Pour chaque angle donne : une accroche orale (ce qu'elle dit face caméra dans les 3 premières secondes, scène + élément manquant, moins de 20 mots), une accroche écrite (texte affiché à l'écran au début, 3 à 8 mots, plus courte et différente de l'orale), un texte de couverture (3 à 7 mots, la promesse, un mot fort peut être en MAJUSCULES, pas de point final). Réponds en JSON : {"angles":[{"oral":"…","ecrit":"…","cover":"…"}]}`,true);
+    const an=((h&&h.angles)||[]).slice(0,3);if(!an.length)throw new Error('vide');
+    const sc=await ask(base+`\n\nVoici 3 angles avec leur accroche orale :\n${an.map((a,i)=>`${i+1}. ${a.oral}`).join('\n')}\n\nPour CHAQUE angle, écris ${x.k==='C'?'le plan complet du carrousel slide par slide (Slide 1 : …, 7 à 10 slides, boucle ouverte jusqu\'à la fin)':'le script complet du reel (30 à 60 secondes à l\'oral) qui commence par cette accroche, en suivant sa méthode, avec les repères [ACCROCHE] [BRIDGE] [CONTEXTE] [BRIDGE] [CHUTE] [CTA], phrases courtes à l\'oral. Les [BRIDGE] sont des phrases de rétention courtes qui relancent la curiosité sans donner la réponse : elles annoncent qu\'un élément arrive mais le gardent caché (ex. « Et là, elle m\'a dit un truc qui m\'a laissée sans voix… », « Mais le pire, c\'est pas ça… », « Sauf qu\'il y avait un détail que personne n\'avait vu… »). Jamais de transition neutre ou explicative'}, puis une ${CAPRULE}. Si ses notes disent qu'elle ne sait pas quelle leçon en tirer, propose une morale différente dans chaque script. Les 3 scripts et les 3 légendes doivent être vraiment différents. Réponds en JSON : {"versions":[{"script":"…","caption":"…"}]}`,true);
+    const v=((sc&&sc.versions)||[]).slice(0,3);
+    const props={oral:an.map(a=>a.oral||''),ecrit:an.map(a=>a.ecrit||''),cover:an.map(a=>a.cover||''),script:v.map(z=>z.script||''),caption:v.map(z=>z.caption||'')};
+    const latest=S.items.find(i=>i.id===x.id)||x;const isOpen=cur&&cur.id===x.id;
+    const base2=isOpen?{...readD()}:{...latest};const y={...base2,props,pick:{}};y.at=y.at||Date.now();
+    await saveItem(y);if(isOpen){cur=y;df.s.value=y.s;drawProps()}}
+  finally{GEN.delete(x.id);updGen()}}
+let genOn=false,genDone=0;
+function updGen(){const el=$('#genbar');if(!el)return;const todo=S.items.filter(i=>['I','S'].includes(i.s)&&!i.props).length;el.textContent=GEN.size?`✨ Claude prépare tes idées… (${todo} restantes)`:'';el.hidden=!GEN.size}
+async function genQueue(){if(genOn||!S.sample)return;genOn=true;let stop=false;
+  const worker=async()=>{for(;;){if(stop)return;const todo=S.items.filter(i=>['I','S','T'].includes(i.s)&&!i.props&&!GEN.has(i.id)).sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999')||(b.at||0)-(a.at||0));if(!todo.length)return;
+    try{await genProps(todo[0])}catch(err){if(err&&(err.code==='not_granted'||err.code==='denied')){stop=true;return}await new Promise(r=>setTimeout(r,20000))}
+    await new Promise(r=>setTimeout(r,800))}};
+  try{await Promise.all([worker(),new Promise(r=>setTimeout(r,1500)).then(worker),new Promise(r=>setTimeout(r,3000)).then(worker)])}finally{genOn=false;updGen()}}
+
+let nf='';
+const IGA='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function pubDate(n){if(n._pd!==undefined)return n._pd;const m=String(n.url||'').match(/\/(?:reel|reels|p)\/([A-Za-z0-9_-]{11})/);let r=null;if(m&&typeof BigInt==='function'){try{let v=0n;for(const ch of m[1])v=v*64n+BigInt(IGA.indexOf(ch));const t=Number(v>>23n)+1314220021721;if(t>1.4e12&&t<Date.now()+864e5)r=t}catch(e){}}n._pd=r;return r}
+const isNew=n=>{const t=pubDate(n);return t!=null&&Date.now()-t<14*864e5};
+const allNiche=()=>[...S.veille.filter(v=>!v.hidden&&!String(v.id).startsWith('_')).map(v=>({...v,_v:1})),...S.niche].sort((a,b)=>(b.at||0)-(a.at||0)||(num(b.vues)||0)-(num(a.vues)||0));
+let nsort='ratio',nacc='';
+function drawWall(){const pp=P(),l=allNiche();
+  const accs=[...new Set(l.map(n=>n.compte).filter(Boolean))];
+  const at=a=>'@'+String(a).replace(/^@/,'');
+  const SORTS=[['ratio',"Plus de vues que d'habitude"],['vues','Le plus de vues'],['likes','Le plus de likes'],['enr',"Le plus d'enregistrements"],['comm','Le plus de commentaires'],['shares','Le plus de partages'],['recent','Les plus récents']].filter(([k])=>['ratio','vues','recent'].includes(k)||l.some(n=>num(n[k])!=null));
+  if(!SORTS.some(s=>s[0]===nsort))nsort='ratio';
+  $('#nfilters').innerHTML=`<div class="frow"><span class="flab">Trier</span><select id="nsortSel" aria-label="Trier les reels">${SORTS.map(([k,t])=>`<option value="${k}"${nsort===k?' selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="frow"><span class="flab">Pilier</span><button class="f" data-nf="" aria-pressed="${!nf}">Tous</button>${['A','E','T'].map(p=>`<button class="f" data-nf="${p}" aria-pressed="${nf===p}"><i class="pdot" style="background:${cv(p)}"></i>${esc(pp[p])}</button>`).join('')}${info(PTXT,1)}</div>
+  ${accs.length>1?`<div class="frow"><span class="flab">Compte</span><select id="naccSel" aria-label="Compte"><option value="">Tous les comptes (${accs.length})</option>${[...accs].sort((a,b)=>at(a).localeCompare(at(b))).map(a=>`<option value="${esc(a)}"${nacc===a?' selected':''}>${esc(at(a))}</option>`).join('')}</select></div>`:''}`;
+  const f=l.filter(n=>(!nf||n.p===nf)&&(!nacc||n.compte===nacc)).sort((a,b)=>{if(nsort==='recent'){const t=x=>pubDate(x)??(typeof x.at==='number'?x.at:(Date.parse(x.at)||0));return t(b)-t(a)}return (num(b[nsort])??-1)-(num(a[nsort])??-1)});
+  $('#wall').innerHTML=f.map(n=>{const ok=String(n.url||'').startsWith('https://');const img=String(n.thumb||'').startsWith('/_blob/')?`<img src="${esc(n.thumb)}" alt="" loading="lazy">`:`<span class="ph">${esc(String(n.hook||'').slice(0,120))}</span>`;
+    const pd=pubDate(n);const meta=[n.compte,pd?'publié le '+new Date(pd).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',num(n.dur)?Math.round(n.dur)+' s':'',num(n.likes)!=null?fmtN(num(n.likes))+' likes':'',num(n.comm)!=null?fmtN(num(n.comm))+' commentaires':'',num(n.shares)!=null?fmtN(num(n.shares))+' partages':'',num(n.enr)!=null?fmtN(num(n.enr))+' enreg.':''].filter(Boolean).map(esc).join(' · ');
+    return `<article class="rc" style="--c:${cv(n.p)}"><a class="tile" ${ok?`href="${esc(n.url)}" target="_blank" rel="noopener"`:''} aria-label="Voir le reel sur Instagram">${img}${num(n.ratio)?`<span class="xb">${esc(String(Math.round(n.ratio)))}× sa normale</span>`:''}${isNew(n)?'<span class="nw">Nouveau</span>':''}<span class="ov">${num(n.vues)!=null?`<b>${fmtN(num(n.vues))}</b><small>vues</small>`:''}</span></a>
+    <h3 class="rt">${esc(n.title||String(n.hook||'').slice(0,60))}</h3><p class="rm"><span class="dotp"></span>${meta}</p>
+    ${n.added?`<div class="rdone"><button class="btn rbtn done" data-redopen="${esc(n.id)}">✓ Je le refais</button><button class="btn ghost rundo" data-redo="${esc(n.id)}">↩ Retirer</button></div>`:`<button class="btn rbtn" data-redo="${esc(n.id)}">↻ Refaire ce reel</button>`}
+    <details class="rd"><summary>Détails</summary><h4>Ce qu'on y voit</h4><p>${esc(n.hook||'')}</p>${n.why?`<h4>Pourquoi ça marche</h4><p>${esc(n.why)}</p>`:''}${n.idea?`<h4>Ta version</h4><p>${esc(n.idea)}</p>`:''}${n.myhook?`<h4>Accroche proposée</h4><p>« ${esc(n.myhook)} »</p>`:''}<p class="rlinks">${ok?`<a class="link" href="${esc(n.url)}" target="_blank" rel="noopener">▶ Voir sur Instagram</a>`:''}${n._v?'':`<button class="lk" data-nan="${esc(n.id)}">✨ ${n.why?'Réanalyser':'Analyser'}</button>`}<button class="lk" data-nhide="${esc(n.id)}">${n._v?'Pas pour moi':'Supprimer'}</button></p></details></article>`}).join('')||'<p class="empty">Rien pour l\'instant</p>';
+  const lv=S.veille.reduce((a,v)=>Math.max(a,v.at||0),0);$('#vinfo').innerHTML=(lv?`${S.veille.filter(v=>!v.hidden).length} reels repérés · dernière veille le ${esc(new Date(lv).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))} · `:'')+'« × sa normale », c’est quoi ? '+info(XTXT,1);
+}
+const fi=document.createElement('div');fi.className='drawer';fi.hidden=true;fi.setAttribute('role','dialog');fi.setAttribute('aria-modal','true');document.body.appendChild(fi);
+let fcur=null;
+function openFiche(id){stopPlay();const n=allNiche().find(x=>x.id===id);if(!n)return;fcur=n;fi_i=0;const pp=P();const fr=(n.frames||[]).filter(f=>String(f.u||'').startsWith('/_blob/'));const ok=String(n.url||'').startsWith('https://');
+  fi.innerHTML=`<div class="dpanel" style="width:min(720px,100%)"><div class="dhead"><button type="button" class="back" data-fclose>← Retour</button><h3 style="font-size:16px;color:var(--fr);margin:0">${esc(n.compte||'Reel repéré')}</h3><span></span></div>
+  <div class="fiche"><div><div class="pic"><img id="fbig" alt="" ${fr.length||String(n.thumb||'').startsWith('/_blob/')?`src="${esc(fr.length?fr[0].u:n.thumb)}"`:'hidden'}>${fr.length?`<span class="fcap" id="fcap">1/${fr.length} · ${esc(fr[0].n)}</span>`:''}</div>${fr.length>1?`<div class="fctl"><button type="button" class="btn ghost" data-fprev aria-label="Image précédente">◀</button><button type="button" class="btn" data-fplay>▶ Lire le déroulé</button><button type="button" class="btn ghost" data-fnext aria-label="Image suivante">▶</button></div>`:''}${ok?`<a class="btn" style="display:flex;justify-content:center;margin-top:10px;text-decoration:none" href="${esc(n.url)}" target="_blank" rel="noopener">▶ Regarder sur Instagram</a>`:''}</div>
+  <div><div class="meta"><span class="chip pil" style="--c:${cv(n.p)}">${esc(pp[n.p]||'à classer')}</span>${num(n.vues)!=null?`<span class="chip">${fmtN(num(n.vues))} vues</span>`:''}${n.ratio?`<span class="chip">×${esc(n.ratio)} sa moyenne</span>`:''}${num(n.shares)?`<span class="chip">${fmtN(num(n.shares))} partages</span>`:''}</div>
+  <h4>Ce qu'on y voit</h4><p>${esc(n.hook||'')}</p>${fr.length?`<h4>Le déroulé</h4><div class="strip">${fr.map((f,i)=>`<button type="button" class="fr" data-fi="${i}"><img src="${esc(f.u)}" alt="" loading="lazy"><span>${i+1}. ${esc(f.n)}</span></button>`).join('')}</div>`:''}
+  <h4>Pourquoi ça marche</h4><p>${n.why?esc(n.why):'<span class="note">Pas encore analysé</span>'}</p>
+  ${n.idea?`<h4>Ta version</h4><p>${esc(n.idea)}</p>`:''}${n.myhook?`<h4>Accroche proposée</h4><p>« ${esc(n.myhook)} »</p>`:''}
+  <div class="ai" style="margin-top:16px">${n.idea?`<button class="btn" data-fadd ${n.added?'disabled':''}>${n.added?'✓ Dans mes idées':'+ Dans mes idées'}</button>`:''}${n._v?'':`<button class="btn ghost" data-fan>✨ ${n.why?'Réanalyser':'Analyser'}</button>`}<button class="btn ghost" data-fdel>${n._v?'Pas pour moi':'Supprimer'}</button><span class="note" id="fmsg"></span></div></div></div></div>`;
+  fi.hidden=false;fi.querySelector('[data-fclose]').focus()}
+async function vSet(id,patch){const v=S.veille.find(x=>x.id===id);if(v)Object.assign(v,patch);drawWall();if(S.db){try{await S.db.doc('veille/'+id).set({...v})}catch(e){}}}
+let fi_i=0,fi_t=null;
+function stopPlay(){if(fi_t){clearInterval(fi_t);fi_t=null;const b=fi.querySelector('[data-fplay]');if(b)b.textContent='▶ Lire le déroulé'}}
+function showF(i){const fr=(fcur&&fcur.frames||[]).filter(f=>String(f.u||'').startsWith('/_blob/'));if(!fr.length)return;fi_i=(i+fr.length)%fr.length;const im=fi.querySelector('#fbig'),c=fi.querySelector('#fcap');if(im)im.src=fr[fi_i].u;if(c)c.textContent=(fi_i+1)+'/'+fr.length+' · '+fr[fi_i].n;fi.querySelectorAll('.fr').forEach((b,k)=>b.classList.toggle('on',k===fi_i))}
+fi.addEventListener('click',async e=>{if(e.target===fi||e.target.closest('[data-fclose]')){stopPlay();fi.hidden=true;return}
+  if(e.target.closest('[data-fprev]')){stopPlay();showF(fi_i-1);return}
+  if(e.target.closest('[data-fnext]')){stopPlay();showF(fi_i+1);return}
+  const fb=e.target.closest('[data-fi]');if(fb){stopPlay();showF(+fb.dataset.fi);return}
+  const pl=e.target.closest('[data-fplay]');if(pl){if(fi_t){stopPlay()}else{pl.textContent='❚❚ Pause';showF(0);fi_t=setInterval(()=>{const L=(fcur.frames||[]).length;if(fi_i>=L-1){stopPlay();return}showF(fi_i+1)},1400)}return}
+  const n=fcur;if(!n)return;
+  if(e.target.closest('[data-fadd]')){await saveItem({id:uid(),t:n.idea,s:'I',p:n.p||'E',k:n.k||'R',hook:n.myhook||'',ins:String(n.url||'').startsWith('https://')?n.url:'',src:'Veille',at:Date.now()});if(n._v)await vSet(n.id,{added:true});else{const o=S.niche.find(x=>x.id===n.id);o.added=true;await saveNiche(o)}openFiche(n.id);return}
+  if(e.target.closest('[data-fan]')){const o=S.niche.find(x=>x.id===n.id);if(o){$('#fmsg').textContent='Claude analyse…';await analyse(o,null);openFiche(n.id)}return}
+  const d=e.target.closest('[data-fdel]');if(d){if(!d.dataset.armed){d.dataset.armed='1';d.textContent='Sûre ?';return}fi.hidden=true;if(n._v)await vSet(n.id,{hidden:true});else{S.niche=S.niche.filter(x=>x.id!==n.id);render();await del(n.id)}}});
+addEventListener('keydown',e=>{if(fi.hidden)return;if(e.key==='Escape'){stopPlay();fi.hidden=true}if(e.key==='ArrowRight'){stopPlay();showF(fi_i+1)}if(e.key==='ArrowLeft'){stopPlay();showF(fi_i-1)}});
+
+/* ---------- interactions ---------- */
+document.addEventListener('click',async e=>{
+  if(e.target.closest('.mi'))return;
+  const o=e.target.closest('[data-open]');if(o){const x=S.items.find(i=>i.id===o.dataset.open);if(x)openItem(x);return}
+  const h=e.target.closest('[data-slot]');if(h){openItem({id:uid(),t:'',s:'S',d:h.dataset.slot,p:'E',k:h.dataset.k});$('#dmsg').textContent='Astuce : choisis une idée dans « Mes idées » et mets-lui cette date';return}
+  const nfb=e.target.closest('[data-nf]');if(nfb){nf=nfb.dataset.nf;drawWall();return}
+  const nsb=e.target.closest('[data-ns]');if(nsb){nsort=nsb.dataset.ns;drawWall();return}
+  const nab=e.target.closest('[data-na]');if(nab){nacc=nab.dataset.na;drawWall();return}
+  const ro=e.target.closest('[data-redopen]');if(ro){const n=allNiche().find(x=>x.id===ro.dataset.redopen);const it=n&&(S.items.find(x=>x.id===n.added)||S.items.find(x=>x.src==='Veille'&&n.url&&x.ins===n.url));if(it)openItem(it);return}
+  const rd=e.target.closest('[data-redo]');if(rd){const n=allNiche().find(x=>x.id===rd.dataset.redo);if(!n)return;if(n.added){const it=S.items.find(x=>x.id===n.added)||S.items.find(x=>x.src==='Veille'&&n.url&&x.ins===n.url);if(it&&it.s!=='I'){rd.textContent='Déjà en fabrication';return}if(it){S.items=S.items.filter(x=>x.id!==it.id);await del(it.id)}if(n._v)await vSet(n.id,{added:false});else{const o=S.niche.find(x=>x.id===n.id);if(o){o.added=false;await saveNiche(o)}}render();return}const it={id:uid(),t:n.myhook||n.title||n.idea||'Reel à refaire',s:'I',p:n.p||'E',k:n.k||'R',hook:n.myhook||'',ins:String(n.url||'').startsWith('https://')?n.url:'',notes:[n.idea?'Ta version : '+n.idea:'',n.why?'Pourquoi ça marche : '+n.why:''].filter(Boolean).join('\n\n'),src:'Veille',at:Date.now()};await saveItem(it);if(n._v)await vSet(n.id,{added:it.id});else{const o=S.niche.find(x=>x.id===n.id);if(o){o.added=it.id;await saveNiche(o)}}render();if(S.sample)genProps(it).catch(()=>{});return}
+  const nh=e.target.closest('[data-nhide]');if(nh){const id=nh.dataset.nhide;if(!nh.dataset.armed){nh.dataset.armed='1';nh.textContent='Sûre ?';return}const v=S.veille.find(x=>x.id===id);if(v)await vSet(id,{hidden:true});else{S.niche=S.niche.filter(x=>x.id!==id);render();await del(id)}return}
+  const f=e.target.closest('[data-fp]');if(f){fp=f.dataset.fp;render();return}
+  const k=e.target.closest('[data-fk]');if(k){fk=k.dataset.fk;render();return}
+  const na=e.target.closest('[data-nan]');if(na){const n=S.niche.find(x=>x.id===na.dataset.nan);if(n)analyse(n,na);return}
+  const nd=e.target.closest('[data-nadd]');if(nd){const n=S.niche.find(x=>x.id===nd.dataset.nadd);if(n&&!n.added){await saveItem({id:uid(),t:n.idea,s:'I',p:n.p||'E',k:n.k||'R',hook:n.myhook||'',ins:String(n.url||'').startsWith('https://')?n.url:'',src:'Veille',at:Date.now()});n.added=true;await saveNiche(n)}return}
+  const ndl=e.target.closest('[data-ndel]');if(ndl){const id=ndl.dataset.ndel;if(ndl.dataset.armed){S.niche=S.niche.filter(x=>x.id!==id);render();await del(id)}else{ndl.dataset.armed='1';ndl.textContent='Sûre ?';setTimeout(()=>{ndl.textContent='🗑';delete ndl.dataset.armed},3000)}return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;drawIdeas()}});
+
+$('#mPrev').onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);drawCal()};$('#mNext').onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);drawCal()};
+$('#pasteF').onsubmit=async e=>{e.preventDefault();const u=e.target.u.value.trim();if(!u)return;e.target.reset();
+  if(!/^https?:\/\//i.test(u)){const x={id:uid(),t:u.slice(0,140),s:'I',p:fp||'E',k:fk||'R',fmt:fk==='C'?undefined:'FC',at:Date.now()};await saveItem(x);$('#genMsg').textContent='✓ Idée ajoutée ! Claude te prépare des accroches et un script.';setTimeout(genQueue,400);return}
+  openItem({id:uid(),t:'',s:'I',p:fp||'E',k:'R',fmt:'FC',ins:u,src:'Lien collé',at:Date.now()});const m=$('#dmsg');if(m)m.textContent='🔗 Lien rangé dans « Inspi & notes ». Donne juste un titre à ton idée.'};
+$('#newIdea').onclick=()=>openItem({id:uid(),t:'',s:'I',p:fp||'E',k:fk||'R',fmt:fk==='C'?undefined:'FC',at:Date.now()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.idea[data-open]')){e.preventDefault();e.target.click()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-freset]')){fp='';fk='';q='';render()}});
+
+async function analyse(n,btn){const pp=P();if(btn)btn.disabled=true;$('#nmsg').textContent='Claude analyse le reel…';
+  try{const r=await ask(`${ctx()}\n\nVoici un reel qui a bien marché${n.compte?' chez '+n.compte:''}${num(n.vues)!=null?' ('+n.vues+' vues)':''}. Ce qu'on y voit / entend au début :\n« ${n.hook} »\n\n1) Explique en 2-3 phrases simples POURQUOI ça marche pour Instagram (rétention, partages, enregistrements, identification…).\n2) Propose SA version à elle, adaptée à sa cible et à son ton : un titre d'idée et une accroche.\n3) Classe dans un de ses piliers (E, A ou T) et un format (R = reel, C = carrousel).\nRéponds en JSON : {"pourquoi":"…","idee":"…","accroche":"…","pilier":"E|A|T","format":"R|C"}`,true);
+    if(r&&r.pourquoi){n.why=String(r.pourquoi);n.idea=String(r.idee||'');n.myhook=String(r.accroche||'');n.p=['E','A','T'].includes(r.pilier)?r.pilier:n.p;n.k=r.format==='C'?'C':'R';await saveNiche(n);$('#nmsg').textContent='Analysé ✓'}else $('#nmsg').textContent='Réponse incomplète, réessaie'}
+  catch(err){$('#nmsg').textContent=aiErr(err)}finally{if(btn)btn.disabled=false}}
+$('#nform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,url=f.url.value.trim();const n={id:uid(),url:url.startsWith('https://')?url:'',compte:f.compte.value.trim(),vues:num(f.vues.value),hook:f.hook.value.trim(),p:'',at:Date.now()};f.reset();await saveNiche(n);analyse(n,null)});
+
+$('#genBtn').onclick=async()=>{const b=$('#genBtn'),m=$('#genMsg'),pp=P(),pil=fp;b.disabled=true;m.textContent='Claude cherche…';
+  const have=S.items.slice(-60).map(x=>'- '+x.t).join('\n'),trends=S.niche.filter(n=>n.why).slice(-8).map(n=>'- '+n.hook+' → '+n.why).join('\n');
+  try{const r=await ask(`${ctx()}\n\nSes idées et contenus existants (n'en refais aucun) :\n${have||'(aucun)'}\n\nCe qui marche en ce moment dans sa niche :\n${trends||'(rien de noté)'}\n\nPropose 5 nouvelles idées de contenu${pil?' du pilier '+pp[pil]+' ('+pil+')':' en variant les 3 piliers'}, concrètes, tirées de sa vie d'entrepreneuse ou de ses clientes, avec une accroche pour chacune. Mélange reels et au moins 1 carrousel.\nRéponds en JSON : {"idees":[{"titre":"…","accroche":"…","pilier":"E|A|T","format":"R|C"}]}`,true);
+    const l=(r&&r.idees)||[];for(const i of l){if(!i||!i.titre)continue;await saveItem({id:uid(),t:String(i.titre),hook:String(i.accroche||''),s:'I',p:['E','A','T'].includes(i.pilier)?i.pilier:(pil||'E'),k:i.format==='C'?'C':'R',src:'Claude',at:Date.now()})}
+    m.textContent=l.length?'✓ '+l.length+' nouvelles idées de Claude, en haut de la liste':'Pas d\'idées cette fois, réessaie'}
+  catch(err){m.textContent=aiErr(err)}finally{b.disabled=false}};
+
+async function statsAI(mode){const b=$(mode==='imp'?'#impBtn':'#insBtn'),m=$('#insMsg'),pp=P();const st=S.veille.find(v=>v.id==='_stats');const pub=[...((st&&st.posts)||[]),...S.items.filter(x=>x.s==='D'&&num(x.vues)!=null)];if(pub.length<2){m.textContent='Il faut au moins 2 contenus avec des stats';return}
+  const data=pub.map(x=>`- ${x.d||''} « ${x.t} » (${x.k==='C'?'carrousel':'reel'}, ${pp[x.p]||''}) : ${x.vues} vues, ${x.enr??'?'} enregistrements, ${x.part??'?'} partages, ${x.comm??'?'} commentaires, ${x.reach??'?'} comptes touchés, ${x.abo??'?'} nouvelles abonnées dans les 3 jours`).join('\n');
+  const piliers=`Ses piliers : ${pp.E} (astuces concrètes, pour être enregistrée), ${pp.A} et ${pp.T}. Son objectif de rythme : ${S.prof.obj||'non précisé'}.`;
+  const consigne=mode==='imp'?`Donne-lui un plan d'amélioration concret pour les 2 prochaines semaines : 4 actions maximum, classées de la plus importante à la moins importante. Pour chaque action : ce qu'elle doit changer, pourquoi (avec le chiffre de SES stats qui le montre, comparé à sa propre moyenne), et un exemple concret de post à faire. Pense à l'équilibre entre ses piliers, au rythme de publication, aux enregistrements et aux partages. Ne répète pas ce qui marche déjà sans dire quoi en faire.`:`Dis-lui en 5 points courts ce qui marche le mieux, ce qui marche moins, et quoi refaire la semaine prochaine.`;
+  b.disabled=true;m.textContent='Claude regarde tes chiffres…';
+  try{const t=await ask(`${ctx()}\n\n${piliers}\n\nSes contenus publiés et leurs chiffres :\n${data}\n\n${consigne} Compare toujours à ses propres moyennes, n'invente aucun chiffre. Tutoie-la. Texte brut, pas de markdown.`,false);$('#insight').innerHTML=`<div class="insight"><b style="display:block;margin-bottom:6px;color:var(--fr)">${mode==='imp'?'🎯 Ce que tu peux améliorer':'✨ Ce qu\'il faut en retenir'}</b>${esc(t.trim())}</div>`;m.textContent=''}
+  catch(err){m.textContent=aiErr(err)}finally{b.disabled=false}}
+$('#insBtn').onclick=()=>statsAI('ins');$('#impBtn').onclick=()=>statsAI('imp');
+
+/* ---------- réglages ---------- */
+const DAYS=[1,2,3,4,5,6,0],DN=['dim','lun','mar','mer','jeu','ven','sam'];
+let slots={},hours={};const hh=d=>{const v=(S.prof.hours||{})[new Date(d+'T12:00').getDay()]||'12:00';return v.replace(':','h').replace(/h00$/,'h')};
+function drawSettings(){const f=$('#pform');for(const k of ['prenom','ig','metier','cible','offre','ton','methode','obj','tag1','tag2','tag3'])f[k].value=(k==='methode'&&/élément manquant/.test(S.prof[k]||''))?'':(S.prof[k]||'');($('#pil3')||{}).innerHTML=['A','E','T'].map(p=>`<div style="--c:${cv(p)}"><b>${P()[p]}</b>${esc(PDEF[p].charAt(0).toUpperCase()+PDEF[p].slice(1))}</div>`).join('');slots={...S.prof.slots};hours={...(S.prof.hours||{})};drawDays()}
+function drawDays(){$('#days').innerHTML=DAYS.map(d=>`<div class="dayw"><button type="button" class="dayb" data-day="${d}" data-k="${slots[d]||''}"><b>${DN[d]}</b>${slots[d]==='R'?'reel':slots[d]==='C'?'carrousel':'–'}</button>${slots[d]?`<input type="time" class="dayh" data-h="${d}" value="${esc(hours[d]||'12:00')}" aria-label="Heure de publication le ${DN[d]}">`:''}</div>`).join('')}
+$('#days').addEventListener('change',e=>{const i=e.target.closest('[data-h]');if(i)hours[i.dataset.h]=i.value||'12:00'});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const d=b.dataset.day,c=slots[d];if(!c)slots[d]='R';else if(c==='R')slots[d]='C';else delete slots[d];drawDays()});
+$('#pform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const p={...S.prof};for(const k of ['prenom','ig','metier','cible','offre','ton','methode','obj','tag1','tag2','tag3'])p[k]=f[k].value.trim();p.ig=String(p.ig||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?].*$/,'').replace(/^@?/,p.ig&&p.ig.trim()?'@':'');p.slots={...slots};p.hours={...hours};p.id='profile';p.type='profile';const igChanged=(S.prof.ig||'')!==(p.ig||'');S.prof=p;if(igChanged)setTimeout(()=>igSync(true),300);render();const sb=e.target.querySelector('[type=submit]');try{await put(p)}catch(err){$('#pmsg').textContent='Pas enregistré, réessaie';return}sb.textContent='Enregistré ✓';sb.classList.add('ok');setTimeout(()=>{sb.textContent='Enregistrer';sb.classList.remove('ok')},2500);$('#pmsg').innerHTML='C’est noté ! Prochaine étape : <a href="#idees">trouver tes idées →</a>'});
+
+/* ---------- import d'un carnet existant ---------- */
+async function offerImport(db){try{const snap=await db.doc('import/marion').get();if(!snap.exists)return;const data=snap.data();const items=(data&&data.items)||[];if(!items.length)return;
+  const bn=$('#banner');bn.innerHTML=`<div class="banner"><span>J'ai retrouvé ton carnet de départ : <b>${items.length} contenus</b> et ton profil. On les importe ?</span><button class="btn" id="doImp">Importer</button></div>`;
+  $('#doImp').onclick=async()=>{const b=$('#doImp');b.disabled=true;b.textContent='Import…';
+    if(data.prof&&!S.prof.prenom){S.prof={...DEF,...data.prof,id:'profile',type:'profile'};await put(S.prof)}
+    for(const x of items){if(S.items.some(i=>i.id===x.id))continue;const d={...x,type:'item',at:x.at||Date.now()};S.items.push(d);await put(d)}
+    render();drawSettings();bn.innerHTML=`<div class="banner"><span>C'est fait ✿ ${items.length} contenus importés</span></div>`;setTimeout(()=>{bn.innerHTML=''},6000)}}catch(e){}}
+
+/* ---------- démarrage ---------- */
+route();render();drawSettings();
+(async()=>{
+  let db=null,user=null;try{[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')])}catch(e){}
+  try{S.sample=await window.claude?.use?.('sample')}catch(e){S.sample=null}
+  if(!db||!user){lsLoad();render();drawSettings();sync.textContent='Enregistré sur cet appareil seulement';return}
+  try{S.uid=await user.id()}catch(e){}
+  if(!S.uid){lsLoad();render();drawSettings();sync.textContent='Enregistré sur cet appareil seulement';return}
+  S.col=db.collection('data/users/'+S.uid);S.db=db;
+  try{db.collection('veille').onSnapshot(sn=>{S.veille=sn.docs.map(d=>({...d.data(),id:d.id}));drawWall();render();setTimeout(autoLink,2000)},()=>{})}catch(e){}
+  const timer=setTimeout(()=>{if(!S.ready)sync.textContent='Ton carnet met du temps à s\'ouvrir…'},10000);
+  S.col.onSnapshot(snap=>{clearTimeout(timer);const it=[],ni=[];let pr=null;for(const d of snap.docs){const v=d.data();if(!v)continue;if(v.type==='item')it.push({...v});else if(v.type==='niche')ni.push({...v});else if(v.type==='profile')pr={...v};else if(v.type==='insta')S.insta={...v}}
+    S.items=it;S.niche=ni;if(pr)S.prof={...DEF,...pr};const first=!S.ready;S.ready=true;render();if(first||pr)drawSettings();
+    sync.textContent=snap.metadata&&snap.metadata.fromCache?'Hors ligne':'À jour ✓';setTimeout(repairIdeas,1500);setTimeout(autoBook,2500);setTimeout(genQueue,3000);if(first)setTimeout(()=>igSync(false),3500);
+    /* kit : pas d'import */},
+    err=>{clearTimeout(timer);sync.textContent='Ton carnet ne répond pas ('+(err&&err.code||'erreur')+')'});
+})();
+}
+</script>
+<style>
+@media(max-width:1100px){
+  .bar .wrap{flex-wrap:nowrap;justify-content:space-between}
+  .sync{width:auto;order:0;font-size:11px;max-width:150px;text-align:right}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:light-dark(#fffdfc,#1f151b);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.06);justify-content:space-around;gap:0;padding:4px 2px max(14px,calc(6px + env(safe-area-inset-bottom)));overflow:visible;width:auto}
+  nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:4px 0;font-size:10.5px;min-height:52px;box-shadow:none!important}
+  nav a[aria-current=page]{background:var(--rose);border-radius:12px}
+  .ni{display:block;font-style:normal;font-size:19px;line-height:1}.ns{display:block}.nl{display:none}
+  main{padding-bottom:120px}
+  header.bar{backdrop-filter:none;background:var(--bg)}
+}
+@media(max-width:700px){
+  .ihead{align-items:stretch}.iact{width:100%}.iact .btn{flex:1 1 140px}
+  .itools{padding:8px}.seg{width:100%}.seg button{flex:1;text-align:center;padding:7px 6px}
+  .mob{display:block}
+  .wrap{padding-left:16px!important;padding-right:16px!important}
+  h1{font-size:22px!important}
+  .ovgrid{gap:22px}.igp{position:static}
+  .stats4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cal,.calhead,#v-planning .cal+.note{display:none}
+  #v-planning h2:nth-of-type(4){display:none}
+  .board{grid-auto-columns:78%}
+  #stbl{min-width:720px;font-size:13px;overflow:visible}#stbl th,#stbl td{padding:8px 7px}
+  #stbl th:first-child,#stbl td:first-child{position:sticky;left:0;background:var(--paper);z-index:1;max-width:150px;box-shadow:1px 0 0 var(--line)}
+  #stbl th:first-child{background:var(--soft)}
+  .stc{min-width:0}.stth{width:44px}
+  .tbl{font-size:13px}
+  .dpanel{width:100%;border-left:0;padding:16px 14px 90px}
+  .dhead{top:-16px;margin:-16px -14px 0;padding:10px 14px}.stepper li{min-width:64px}
+  .g2,.g3{grid-template-columns:1fr 1fr}
+  .frow select{min-width:0;width:100%}
+  .flab{width:auto;flex-basis:100%}
+  .popt.long{max-height:220px}
+}
+</style>
+<script>
+window.TAP_VERSION=1;
+(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
+s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
+b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
+document.getElementById('vcopy').onclick=function(){var t=this;navigator.clipboard&&navigator.clipboard.writeText('Passe mon carnet à la nouvelle version').then(function(){t.textContent='Copié ✓'},function(){t.textContent='Copie impossible ici'})}};
+document.head.appendChild(s)})();
+</script></body>
+</html>

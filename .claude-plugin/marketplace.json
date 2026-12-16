@@ -1,0 +1,14 @@
+{
+  "name": "trucs-a-poster",
+  "owner": {
+    "name": "Marion entreprend des trucs"
+  },
+  "plugins": [
+    {
+      "name": "trucs-a-poster",
+      "source": "./plugin",
+      "description": "Ton carnet de contenu Instagram « Trucs à poster » dans Claude : idées, scripts, légendes, planning et aperçu de ton compte.",
+      "version": "1.1.0"
+    }
+  ]
+}
