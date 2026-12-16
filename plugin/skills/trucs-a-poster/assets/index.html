@@ -598,7 +598,7 @@ let igTab='grid';
 
 /* ---------- aperçu Instagram de la personne (connecteur Instagram Scraper d'Apify) ---------- */
 const IG_SERVERS=['Instagram Scraper','Instagram scraper'];
-const APIFY_URL='https://mcp.apify.com?tools=apify/instagram-scraper,apify/web-fetch,get-actor-run,get-dataset-items';
+const APIFY_URL='https://mcp.apify.com?tools=apify/instagram-scraper,apify/instagram-reel-scraper,apify/instagram-hashtag-scraper,apify/instagram-profile-scraper,apify/web-fetch,get-actor-run,get-dataset-items,get-key-value-store-record';
 let IGIMGERR='';
 let IGST='',IGERR='',IGBUSY=false;
 function igHandle(){return String((S.prof||{}).ig||'').trim().replace(/^@/,'').toLowerCase()}
