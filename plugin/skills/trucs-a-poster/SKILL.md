@@ -23,8 +23,8 @@ Règles qui ne se discutent pas :
 
 « Installer » veut dire : créer dans son compte SA propre copie du carnet, à partir des fichiers de ce skill. N'utilise jamais un carnet qu'on lui a partagé et ne copie jamais un autre artifact : les seuls fichiers à publier sont ceux de `assets/`.
 
-1. **Vérifie qu'elle n'a pas déjà son carnet** : cherche parmi les artifacts dont elle est propriétaire (pas ceux qu'on lui a partagés) celui qui s'appelle exactement « Trucs à poster ». S'il existe, ne le recrée pas : passe à « Mettre à jour le carnet ». Ignore tout autre artifact au nom proche, en particulier ceux qu'on lui a partagés.
-2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png` à côté, titre « Trucs à poster », icône « heart ».
+1. **Vérifie qu'elle n'a pas déjà son carnet** : cherche parmi les artifacts dont elle est propriétaire (pas ceux qu'on lui a partagés) celui qui s'appelle « Mes trucs à poster 💖 » (ou, pour les carnets installés avant, « Trucs à poster »). S'il existe, ne le recrée pas : passe à « Mettre à jour le carnet ». Ignore tout autre artifact au nom proche, en particulier ceux qu'on lui a partagés.
+2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png` à côté, titre « Mes trucs à poster 💖 », icône « heart ».
 3. **Donne-lui ses autorisations** : déclare pour cet artifact exactement le contenu de `assets/capacites.json`.
 4. **Épingle le carnet** dans la barre de gauche de son Claude (si tu as un outil pour épingler un artifact, utilise-le ; sinon dis-lui : « Clique sur les ⋯ à côté du nom du carnet, puis Épingler »), pour qu'elle le retrouve toujours.
 5. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude (et Apify, pour ton Instagram), clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
@@ -46,12 +46,12 @@ Ne lui demande jamais de mot de passe ni de clé, et ne lui fais jamais ajouter 
 
 Déclencheurs : « Passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », ou la tâche planifiée.
 
-1. **Retrouve son carnet** : l'artifact « Trucs à poster » dont elle est propriétaire, jamais un carnet qu'on lui a partagé (s'il y en a plusieurs, demande lequel ; dans une tâche planifiée sans personne pour répondre, prends le plus récemment modifié et dis-le dans ton compte rendu).
+1. **Retrouve son carnet** : l'artifact « Mes trucs à poster 💖 » (ou « Trucs à poster » pour un carnet installé avant) dont elle est propriétaire, jamais un carnet qu'on lui a partagé (s'il y en a plusieurs, demande lequel ; dans une tâche planifiée sans personne pour répondre, prends le plus récemment modifié et dis-le dans ton compte rendu).
 2. **Lis sa version** : récupère la page actuelle avec sa version en cours, et cherche `window.TAP_VERSION=N;`. Si la ligne n'existe pas, sa version est 0.
 3. **Compare** avec le `window.TAP_VERSION` de `assets/index.html`.
    - Même numéro ou plus grand chez elle : réponds « Ton carnet est déjà à jour ✓ » et arrête-toi.
    - Plus petit : continue.
-4. **Publie la nouvelle page sur le même artifact**, en t'appuyant sur la version en cours que tu viens de lire : `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png`. Ne crée jamais un nouvel artifact pour une mise à jour : ses données sont attachées à celui-ci.
+4. **Publie la nouvelle page sur le même artifact**, avec le titre « Mes trucs à poster 💖 » (s'il s'appelait encore « Trucs à poster », il prend ainsi son nouveau nom), en t'appuyant sur la version en cours que tu viens de lire : `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png`. Ne crée jamais un nouvel artifact pour une mise à jour : ses données sont attachées à celui-ci.
    Si l'artifact a changé entre-temps, relis-le et recommence cette étape.
 5. **Redéclare ses autorisations** avec le contenu de `assets/capacites.json` (elles ont pu changer d'une version à l'autre).
 6. **Dis-lui** en une ou deux phrases : « Ton carnet est passé à la nouvelle version ✨ Tes idées et tes réglages sont toujours là. » Si une nouvelle autorisation est demandée à l'ouverture, dis-lui de cliquer sur Autoriser.
