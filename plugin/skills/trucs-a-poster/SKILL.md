@@ -1,6 +1,6 @@
 ---
 name: trucs-a-poster
-description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon carnet ». Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier Instagram Scraper », ou glisse le guide PDF du kit Trucs à poster.
+description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon carnet ». Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier mon Instagram », « aide-moi à connecter Apify », ou glisse le guide PDF du kit Trucs à poster.
 ---
 
 # Trucs à poster
@@ -10,7 +10,7 @@ description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon car
 Fichiers du skill :
 - `assets/index.html` : la dernière version de la page. Son numéro de version est la ligne `window.TAP_VERSION=N;`.
 - `assets/thumb.png` : la vignette de la page, facultative (l'icône est déjà dans la page). Si tu ne peux pas la publier, ce n'est pas grave : ne le signale pas à la personne.
-- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Instagram Scraper). À déclarer tel quel.
+- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Apify). À déclarer tel quel.
 
 Règles qui ne se discutent pas :
 - Tu parles à la personne en français, en la tutoyant, simplement, sans jargon technique (pas de « JSON », « artifact », « capabilities », « déclarer » dans tes messages : dis « ton carnet », « l'autorisation »).
