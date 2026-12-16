@@ -9,7 +9,7 @@ description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon car
 
 Fichiers du skill :
 - `assets/index.html` : la dernière version de la page. Son numéro de version est la ligne `window.TAP_VERSION=N;`.
-- `assets/thumb.png`, `assets/icon.png`, `assets/icon-180.png` : les images de la page, publiées avec elle sous ces mêmes noms.
+- `assets/thumb.png` : la vignette de la page, facultative (l'icône est déjà dans la page). Si tu ne peux pas la publier, ce n'est pas grave : ne le signale pas à la personne.
 - `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Instagram Scraper). À déclarer tel quel.
 
 Règles qui ne se discutent pas :
@@ -24,11 +24,12 @@ Règles qui ne se discutent pas :
 « Installer » veut dire : créer dans son compte SA propre copie du carnet, à partir des fichiers de ce skill. N'utilise jamais un carnet qu'on lui a partagé et ne copie jamais un autre artifact : les seuls fichiers à publier sont ceux de `assets/`.
 
 1. **Vérifie qu'elle n'a pas déjà son carnet** : cherche parmi les artifacts dont elle est propriétaire (pas ceux qu'on lui a partagés) celui qui s'appelle exactement « Trucs à poster ». S'il existe, ne le recrée pas : passe à « Mettre à jour le carnet ». Ignore tout autre artifact au nom proche, en particulier ceux qu'on lui a partagés.
-2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), plus `thumb.png`, `icon.png` et `icon-180.png` à côté, titre « Trucs à poster », icône « heart ».
+2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png` à côté, titre « Trucs à poster », icône « heart ».
 3. **Donne-lui ses autorisations** : déclare pour cet artifact exactement le contenu de `assets/capacites.json`.
 4. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude et Instagram Scraper, clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
 5. **Propose la mise à jour automatique** (voir plus bas). Si elle dit oui, crée la tâche.
-6. Dis-lui qu'elle peut ajouter le carnet à l'écran d'accueil de son téléphone : ouvrir le lien dans Safari, bouton Partager, « Sur l'écran d'accueil ».
+6. Dis-lui que pour bien utiliser son carnet (accroches, scripts, légendes), un abonnement Claude Pro est conseillé : en gratuit, les messages sont vite épuisés dans la journée.
+7. Dis-lui qu'elle peut ajouter le carnet à l'écran d'accueil de son téléphone : ouvrir le lien dans Safari, bouton Partager, « Sur l'écran d'accueil ».
 
 ## Relier Instagram (pour l'aperçu de son compte)
 
@@ -49,7 +50,7 @@ Déclencheurs : « Passe mon carnet à la nouvelle version », « mets à jour m
 3. **Compare** avec le `window.TAP_VERSION` de `assets/index.html`.
    - Même numéro ou plus grand chez elle : réponds « Ton carnet est déjà à jour ✓ » et arrête-toi.
    - Plus petit : continue.
-4. **Publie la nouvelle page sur le même artifact**, en t'appuyant sur la version en cours que tu viens de lire : `index.html` (copie de `assets/index.html`), avec `thumb.png`, `icon.png`, `icon-180.png`. Ne crée jamais un nouvel artifact pour une mise à jour : ses données sont attachées à celui-ci.
+4. **Publie la nouvelle page sur le même artifact**, en t'appuyant sur la version en cours que tu viens de lire : `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png`. Ne crée jamais un nouvel artifact pour une mise à jour : ses données sont attachées à celui-ci.
    Si l'artifact a changé entre-temps, relis-le et recommence cette étape.
 5. **Redéclare ses autorisations** avec le contenu de `assets/capacites.json` (elles ont pu changer d'une version à l'autre).
 6. **Dis-lui** en une ou deux phrases : « Ton carnet est passé à la nouvelle version ✨ Tes idées et tes réglages sont toujours là. » Si une nouvelle autorisation est demandée à l'ouverture, dis-lui de cliquer sur Autoriser.
