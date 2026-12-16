@@ -27,7 +27,7 @@ Règles qui ne se discutent pas :
 2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png` à côté, titre « Trucs à poster », icône « heart ».
 3. **Donne-lui ses autorisations** : déclare pour cet artifact exactement le contenu de `assets/capacites.json`.
 4. **Épingle le carnet** dans la barre de gauche de son Claude (si tu as un outil pour épingler un artifact, utilise-le ; sinon dis-lui : « Clique sur les ⋯ à côté du nom du carnet, puis Épingler »), pour qu'elle le retrouve toujours.
-5. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude et Instagram Scraper, clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
+5. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude (et Apify, pour ton Instagram), clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
 6. **Propose la mise à jour automatique** (voir plus bas). Si elle dit oui, crée la tâche.
 7. Dis-lui que pour bien utiliser son carnet (accroches, scripts, légendes), un abonnement Claude Pro est conseillé : en gratuit, les messages sont vite épuisés dans la journée.
 8. Dis-lui qu'elle peut ajouter le carnet à l'écran d'accueil de son téléphone : ouvrir le lien dans Safari, bouton Partager, « Sur l'écran d'accueil ».
