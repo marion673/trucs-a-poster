@@ -35,9 +35,10 @@ Le carnet affiche lui-même les étapes sur sa page d'accueil. Si elle te demand
 1. Créer un compte gratuit sur https://console.apify.com/sign-up (sans carte bancaire).
 2. Dans Claude : Paramètres, Connecteurs (https://claude.ai/settings/connectors), « Ajouter un connecteur personnalisé ».
 3. Nom : `Instagram Scraper`, écrit exactement ainsi (la page l'appelle par ce nom).
-4. Adresse : `https://mcp.apify.com?tools=apify/instagram-scraper,get-actor-run,get-dataset-items`
+4. Adresse : `https://mcp.apify.com?tools=apify/instagram-scraper,apify/web-fetch,get-actor-run,get-dataset-items`
 5. « Ajouter », puis se connecter à son compte Apify.
 6. Revenir dans son carnet, recharger la page, accepter l'autorisation, cliquer sur « J'ai relié, vérifier ».
+Si elle a déjà un connecteur Instagram Scraper avec une ancienne adresse (sans `apify/web-fetch`), ses images ne s'affichent pas : guide-la pour le supprimer dans Paramètres, Connecteurs, puis l'ajouter à nouveau avec l'adresse ci-dessus.
 Ne lui demande jamais de mot de passe ni de clé. Le crédit gratuit d'Apify est mensuel : quand il est épuisé, le carnet le dit et l'aperçu revient le mois suivant, rien n'est facturé.
 
 ## Mettre à jour le carnet

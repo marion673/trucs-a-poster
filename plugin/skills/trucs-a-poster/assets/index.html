@@ -180,6 +180,7 @@ input::placeholder,textarea::placeholder{color:#c4babe!important;font-weight:400
 .prog{display:flex;align-items:center;gap:8px;margin-top:2px}.prog .pbar{flex:1 1 auto;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.prog .pbar i{display:block;height:100%;background:var(--c,var(--fr));border-radius:99px}.prog small{font-size:11.5px;color:var(--mute);white-space:nowrap}
 .card[draggable=true]{cursor:grab}.card.dragging{opacity:.45}.col.over{outline:2px dashed var(--fr);outline-offset:-4px;background:color-mix(in srgb,var(--fr) 6%,var(--soft))}
 .igwait{border:1px dashed var(--line);border-radius:16px;padding:14px 16px;background:var(--paper);font-size:13px}.gr .noimg{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;background:light-dark(#f3ece9,#2a2026);font-size:22px}
+.ignote{font-size:12px;color:var(--mute);margin:6px 10px;line-height:1.6}
 .igwait .igsteps{margin:6px 0 10px 18px;padding:0;color:var(--mute);line-height:1.7}.igwait .igsteps a{font-weight:600}.igcopy{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:1px 9px;font-size:12px;cursor:pointer;margin-left:4px}.igwait .btn{margin:4px 8px 0 0}
 .igwait p{margin:4px 0 8px;color:var(--mute)}.igwait a{color:var(--fr);font-weight:600}
 .ptools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:10px}.ptools .tl{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:999px}.ptools .tl:hover,.ptools .tl.on{background:var(--soft);color:var(--fr)}.ptools{gap:6px!important}.ptools .tlh{flex-basis:100%;font-size:12.5px;color:var(--mute);margin:0 0 -2px 2px}.ptools .tl{color:var(--fr)!important;background:var(--soft);white-space:nowrap;padding:6px 11px!important;font-size:12.5px!important}.ptools .tl:hover,.ptools .tl.on{background:color-mix(in srgb,var(--fr) 12%,var(--paper))!important}@media(max-width:640px){.ptools .btn{flex-basis:100%;margin-left:0!important;margin-top:4px;text-align:center;justify-content:center}}.ptools .btn{margin-left:auto;padding:7px 16px;font-size:13px}
@@ -597,7 +598,8 @@ let igTab='grid';
 
 /* ---------- aperçu Instagram de la personne (connecteur Instagram Scraper d'Apify) ---------- */
 const IG_SERVERS=['Instagram Scraper','Instagram scraper'];
-const APIFY_URL='https://mcp.apify.com?tools=apify/instagram-scraper,get-actor-run,get-dataset-items';
+const APIFY_URL='https://mcp.apify.com?tools=apify/instagram-scraper,apify/web-fetch,get-actor-run,get-dataset-items';
+let IGIMGERR='';
 let IGST='',IGERR='',IGBUSY=false;
 function igHandle(){return String((S.prof||{}).ig||'').trim().replace(/^@/,'').toLowerCase()}
 function igMine(){const h=igHandle();return S.insta&&S.insta.user&&S.insta.user.toLowerCase()===h?S.insta:null}
@@ -617,9 +619,25 @@ function igWaitHtml(ig){const link=`<a href="https://www.instagram.com/${encodeU
   return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>L’aperçu de ton compte (tes derniers posts, tes abonnées) arrive dans un instant.</p>${link}</div>`}
 function igJSON(p){if(p==null)return null;if(typeof p!=='string')return p;try{return JSON.parse(p)}catch(e){const i=p.indexOf('{');try{return i>=0?JSON.parse(p.slice(i)):null}catch(_){return null}}}
 function igThumb(u){return new Promise(res=>{if(!/^https:\/\//.test(u||''))return res('');fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(!b||!/^image\//.test(b.type))return res('');const o=URL.createObjectURL(b),im=new Image();im.onload=()=>{const W=200,k=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);res(c.toDataURL('image/jpeg',.65))};im.onerror=()=>{URL.revokeObjectURL(o);res('')};im.src=o}).catch(()=>res(''))})}
+function igB64(p){const seen=new Set();const walk=(o,d)=>{if(!o||d>4||seen.has(o))return '';if(typeof o==='string')return '';seen.add(o);
+  for(const k of ['raw','base64','data','body','content']){const v=o[k];if(typeof v==='string'&&v.length>200)return v;}
+  for(const v of Object.values(o)){if(v&&typeof v==='object'){const r=walk(v,d+1);if(r)return r}}return ''};
+  if(typeof p==='string')return p;return walk(p,0)}
+function igShrink(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const W=220,k=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res({b,d:c.toDataURL('image/jpeg',.6)}),'image/jpeg',.72)};im.onerror=()=>res(null);im.src=src})}
+async function igImg(m,srv,u){if(!/^https:\/\//.test(u||''))return '';
+  let raw='',ct='image/jpeg';
+  try{const r=await m.callTool(srv,'apify--web-fetch',{method:'GET',path:'/',query:{url:u,formats:['raw']}},{cache:false});const p=igJSON(r&&r.payload!==undefined?r.payload:r);
+    raw=igB64(p);ct=(p&&(p.contentType||p.content_type||(p.metadata&&(p.metadata.contentType||p.metadata.content_type))))||ct}
+  catch(e){IGIMGERR=String(e&&(e.code||e.message)||'erreur').slice(0,80);return ''}
+  raw=String(raw||'').replace(/^data:[^,]+,/,'').replace(/\s+/g,'');
+  if(raw.length<200||!/^[A-Za-z0-9+/=_-]+$/.test(raw)){IGIMGERR=IGIMGERR||'format';return ''}
+  if(!/^image\//.test(ct))ct='image/jpeg';
+  const sm=await igShrink('data:'+ct+';base64,'+raw);if(!sm)return '';
+  try{const a=await window.claude?.use?.('assets');if(a&&sm.b){const up=await a.upload(sm.b);if(up&&up.url)return up.url}}catch(e){}
+  return sm.d}
 async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return;
   if(S.veille.some(v=>v.id==='_moi'))return;
-  const mine=igMine();if(mine&&!force&&Date.now()-(mine.at||0)<20*3600e3)return;
+  const mine=igMine();if(mine&&!force&&Date.now()-(mine.at||0)<20*3600e3&&(mine.pic||(mine.grid||[]).some(g=>g.img)||mine.v2))return;
   IGBUSY=true;IGST='load';IGERR='';render();
   try{let m=null;try{m=await window.claude?.use?.('mcp')}catch(e){}
     if(!m){IGST='noconn';return}
@@ -635,9 +653,9 @@ async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return
     if(!items&&ds){try{const r=igJSON((await m.callTool(srv,'get-dataset-items',{datasetId:ds,limit:1,clean:true},{cache:false})).payload);items=(r&&(r.items||(Array.isArray(r)?r:null)))||[]}catch(e){IGST='err';IGERR='lecture';return}}
     const x=items&&items[0];if(!x||(!x.username&&!x.followersCount)){IGST='err';IGERR=x&&x.error?String(x.error).slice(0,60):'compte introuvable';return}
     const posts=(x.latestPosts||[]).slice(0,9);
-    const grid=[];for(const q of posts){grid.push({img:(await igThumb(q.displayUrl))||'',url:q.url||('https://www.instagram.com/p/'+(q.shortCode||'')+'/'),v:+(q.videoViewCount||q.videoPlayCount||0)||null,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':''})}
+    IGIMGERR='';const grid=[];for(const q of posts){grid.push({img:(await igThumb(q.displayUrl))||(await igImg(m,srv,q.displayUrl))||'',url:q.url||('https://www.instagram.com/p/'+(q.shortCode||'')+'/'),v:+(q.videoViewCount||q.videoPlayCount||0)||null,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':''})}
     const top=[...grid].sort((a,b)=>((b.v||b.li)-(a.v||a.li))).slice(0,3).map(g=>({thumb:g.img,url:g.url,v:g.v||g.li,k:g.k}));
-    const doc={id:'insta',type:'insta',user:x.username||ig,nom:x.fullName||'',pic:(await igThumb(x.profilePicUrlHD||x.profilePicUrl))||'',pubs:x.postsCount??'',abos:x.followersCount??null,suivis:x.followsCount??'',bio:x.biography||'',lien:/^https:\/\//.test(x.externalUrl||'')?x.externalUrl:'',grid,top,at:Date.now()};
+    const doc={id:'insta',type:'insta',user:x.username||ig,nom:x.fullName||'',pic:(await igThumb(x.profilePicUrlHD||x.profilePicUrl))||(await igImg(m,srv,x.profilePicUrl||x.profilePicUrlHD))||'',imgErr:IGIMGERR,pubs:x.postsCount??'',abos:x.followersCount??null,suivis:x.followsCount??'',bio:x.biography||'',lien:/^https:\/\//.test(x.externalUrl||'')?x.externalUrl:'',grid,top,at:Date.now(),v2:1};
     S.insta=doc;await put(doc);IGST='ok'}
   catch(e){IGST='err';IGERR=String(e&&(e.code||e.message)||'').slice(0,60)}
   finally{IGBUSY=false;render()}}
@@ -654,7 +672,7 @@ function drawIg(me){const el=$('#igp');if(!me){const ig=igHandle();if(!ig){el.hi
   <div class="bt"><a href="${prof}" target="_blank" rel="noopener">Voir sur Insta</a><a href="#stats">Mes stats</a></div>
   ${(me.hl||[]).length?`<div class="hl">${me.hl.map(h=>`<a href="${prof}" target="_blank" rel="noopener"><img src="${esc(h.img)}" alt="">${esc(h.t)}</a>`).join('')}</div>`:''}
   <div class="tabs"><button data-igt="grid" aria-pressed="${igTab==='grid'}" title="Derniers posts" style="gap:5px;align-items:center;font-size:11.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>Mes posts</button><button data-igt="top" aria-pressed="${igTab==='top'}" title="Mes meilleurs contenus du mois" style="gap:5px;align-items:center;font-size:11.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Top du mois</button></div>
-  <div class="gr">${cells.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:`<span class="noimg">${c.k==='C'?'🖼️':'🎬'}</span>`}${c.md?`<span class="md">${c.md}</span>`:''}<span class="tg">${c.p?`<i style="background:${cv(c.p)}" title="${esc(P()[c.p]||'')}"></i>`:''}${c.k?(c.k==='C'?'Carrousel':'Reel'):''}</span>${c.v?`<span class="pv">${kfmt(c.v)}</span>`:''}</a>`).join('')}</div>
+  ${me.type==='insta'&&!me.pic&&!(me.grid||[]).some(g=>g.img)?`<p class="ignote">Pour voir tes images ici, ton connecteur Instagram Scraper a besoin de la nouvelle adresse : supprime-le et ajoute-le à nouveau avec celle-ci <button type="button" class="igcopy" data-igcopy="${esc(APIFY_URL)}">Copier l’adresse</button> puis <button type="button" class="igcopy" data-igsync>réessayer</button></p>`:''}<div class="gr">${cells.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:`<span class="noimg">${c.k==='C'?'🖼️':'🎬'}</span>`}${c.md?`<span class="md">${c.md}</span>`:''}<span class="tg">${c.p?`<i style="background:${cv(c.p)}" title="${esc(P()[c.p]||'')}"></i>`:''}${c.k?(c.k==='C'?'Carrousel':'Reel'):''}</span>${c.v?`<span class="pv">${kfmt(c.v)}</span>`:''}</a>`).join('')}</div>
   <div class="ft">${['A','E','T'].map(p=>`<span style="display:inline-flex;align-items:center;gap:3px;margin:0 5px"><i style="width:8px;height:8px;border-radius:50%;background:${cv(p)};display:inline-block"></i>${esc(P()[p]||'')}</span>`).join('')}<br>${igTab==='top'?'tes 3 meilleurs contenus des 30 derniers jours':'tes derniers posts'}${me.maj?' · mis à jour le '+esc(me.maj.split('-').reverse().slice(0,2).join('/')):''}</div>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sts]');if(!b)return;const k=b.dataset.sts;stSort=stSort.k===k?{k,dir:stSort.dir==='asc'?'desc':'asc'}:{k,dir:k==='p'||k==='k'?'asc':'desc'};drawStats()});
@@ -1039,7 +1057,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=1;
+window.TAP_VERSION=2;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
