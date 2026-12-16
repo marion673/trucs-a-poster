@@ -31,14 +31,12 @@ Règles qui ne se discutent pas :
 
 ## Relier Instagram (pour l'aperçu de son compte)
 
-Le carnet affiche lui-même les étapes sur sa page d'accueil. Si elle te demande de l'aide, guide-la une étape à la fois, en attendant sa réponse :
+Le carnet affiche lui-même les étapes sur sa page d'accueil. Utilise toujours les mots exacts des écrans de Claude : la page s'appelle « Plug-ins » (menu de gauche), avec un onglet « Connecteurs » ; il n'y a pas de page « Paramètres → Connecteurs ». Une fois ajouté, le connecteur s'affiche sous le nom « Apify », avec son logo. Si elle te demande de l'aide, guide-la une étape à la fois, en attendant sa réponse :
 1. Créer un compte gratuit sur https://console.apify.com/sign-up (sans carte bancaire).
-2. Dans Claude : Paramètres, Connecteurs (https://claude.ai/settings/connectors), « Ajouter un connecteur personnalisé ».
-3. Nom : `Instagram Scraper`, écrit exactement ainsi (la page l'appelle par ce nom).
-4. Adresse : `https://mcp.apify.com?tools=apify/instagram-scraper,apify/instagram-reel-scraper,apify/instagram-hashtag-scraper,apify/instagram-profile-scraper,apify/web-fetch,get-actor-run,get-dataset-items,get-key-value-store-record`
-5. « Ajouter », puis se connecter à son compte Apify.
-6. Revenir dans son carnet, recharger la page, accepter l'autorisation, cliquer sur « J'ai relié, vérifier ».
-Si elle a déjà un connecteur Instagram Scraper avec une ancienne adresse (sans `apify/web-fetch`), ses images ne s'affichent pas : guide-la pour le supprimer dans Paramètres, Connecteurs, puis l'ajouter à nouveau avec l'adresse ci-dessus.
+2. Ouvrir son carnet et recharger la page : une fenêtre « Cet artéfact nécessite un connecteur » s'ouvre. Cliquer sur « Ajouter un connecteur ». C'est le carnet qui donne le bon nom au connecteur : ne lui fais jamais créer le connecteur à la main par la page Plug-ins, le nom risquerait d'être différent.
+3. Dans « URL du serveur », coller : `https://mcp.apify.com?tools=apify/instagram-scraper,apify/instagram-reel-scraper,apify/instagram-hashtag-scraper,apify/instagram-profile-scraper,apify/web-fetch,get-actor-run,get-dataset-items,get-key-value-store-record` puis « Continuer ». Les avertissements de Claude sont normaux pour tout outil ajouté à la main.
+4. Se connecter à son compte Apify, revenir dans le carnet, cliquer sur « Autoriser », puis « J'ai relié, vérifier ».
+Si Claude répond « Vous avez déjà un connecteur avec cette URL », ou si ses images ne s'affichent pas : page Plug-ins, onglet Connecteurs, menu ⋯ sur « Apify », Supprimer ; puis recommencer à l'étape 2.
 Ne lui demande jamais de mot de passe ni de clé. Le crédit gratuit d'Apify est mensuel : quand il est épuisé, le carnet le dit et l'aperçu revient le mois suivant, rien n'est facturé.
 
 ## Mettre à jour le carnet
