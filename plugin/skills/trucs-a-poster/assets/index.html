@@ -690,7 +690,8 @@ async function igViaPage(m,srv,ig){
   const desc=(d&&d.description)||((html.match(/<meta[^>]+(?:name|property)="(?:og:)?description"[^>]+content="([^"]*)"/i)||[])[1]||'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
   const mm=desc.match(/^([\d.,]+\s?[KkMm]?)\s+(?:Followers|abonnés)[^,]*,\s*([\d.,]+\s?[KkMm]?)\s+(?:Following|abonnements)[^,]*,\s*([\d.,]+\s?[KkMm]?)\s+(?:Posts|publications)\s*-\s*([\s\S]*?)\s*\(@([A-Za-z0-9_.]+)\)[^:]*:\s*"?([\s\S]*?)"?\s*$/);
   if(!mm)throw {code:'profil_illisible',message:String((igDeep(bl,o=>o.httpStatusCode?o:null)||{}).httpStatusCode||'')};
-  const pic=((html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i)||[])[1]||'').replace(/&amp;/g,'&');
+  let pic=((html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i)||[])[1]||'').replace(/&amp;/g,'&');
+  if(!pic){let all='';igDeep(bl,o=>{for(const v of Object.values(o))if(typeof v==='string')all+=' '+v;return null});const mp=all.replace(/\\\//g,'/').replace(/\\u0026/g,'&').match(/https:\/\/[^"'\s<>]*(?:cdninstagram|fbcdn)[^"'\s<>]*t51\.\d+-19[^"'\s<>]*/);if(mp)pic=mp[0].replace(/&amp;/g,'&')}
   return {username:mm[5],fullName:mm[4],biography:mm[6],externalUrl:'',followersCount:igNum(mm[1]),followsCount:igNum(mm[2]),postsCount:igNum(mm[3]),profilePicUrl:/^https:\/\//.test(pic)?pic:'',latestPosts:[]}}
 async function igViaFetch(m,srv,ig){
   const r=await m.callTool(srv,'apify--web-fetch',{method:'GET',path:'/',query:{url:'https://i.instagram.com/api/v1/users/web_profile_info/?username='+encodeURIComponent(ig),formats:['text'],headers:JSON.stringify({'x-ig-app-id':'936619743392459'})}},{cache:false});
@@ -1130,7 +1131,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=15;
+window.TAP_VERSION=16;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
