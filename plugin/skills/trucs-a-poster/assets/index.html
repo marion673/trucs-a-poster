@@ -581,7 +581,7 @@ function render(){
   const me=S.veille.find(v=>v.id==='_moi')||igMine();drawIg(me);
   const tile=(o)=>`<div class="rc"><a class="tile" href="${esc(o.url)}" target="_blank" rel="noopener">${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy">`:`<span class="ph">${esc(o.t)}</span>`}${o.badge?`<span class="xb">${esc(o.badge)}</span>`:''}${o.nw?'<span class="nw">Nouveau</span>':''}<span class="ov"><b>${fmtN(o.v)}</b><small>VUES</small></span></a><span class="cap">${esc(o.t)}</span>${o.sub?`<span class="sv">${esc(o.sub)}</span>`:''}</div>`;
   const ln=allNiche().filter(n=>n.id!=='_moi').sort((a,b)=>(b.ratio||0)-(a.ratio||0)).slice(0,4);
-  $('#lastNiche').innerHTML=ln.length?ln.map(n=>tile({url:n.url,img:String(n.thumb||'').startsWith('/_blob/')?n.thumb:igFile(n),t:n.title||n.hook||'',v:num(n.vues),badge:n.ratio?(Math.round(n.ratio*10)/10).toString().replace('.',',')+'× sa normale':'',nw:isNew(n),sub:'@'+String(n.compte||'').replace(/^@/,'')})).join(''):'<p class="empty">Rien de repéré pour l\'instant</p>';
+  $('#lastNiche').innerHTML=ln.length?ln.map(n=>tile({url:n.url,img:String(n.thumb||'').startsWith('/_blob/')?n.thumb:igFile(n),t:n.title||n.hook||'',v:num(n.vues),badge:n.ratio?(Math.round(n.ratio*10)/10).toString().replace('.',',')+'× sa normale':'',nw:isNew(n),sub:'@'+String(n.compte||'').replace(/^@/,'')})).join(''):(nicheUsers().length?'<p class="empty">Rien de repéré pour l\'instant : lance la recherche dans <a href="#niche">Ce qui marche</a>.</p>':'<p class="empty">Ajoute les comptes de ta niche dans <a href="#reglages">Réglages</a> (bloc 6) : je repère leurs reels qui cartonnent.</p>');
   // niche
   $('#xinfo').innerHTML=info(XTXT,1);
   drawWall();
