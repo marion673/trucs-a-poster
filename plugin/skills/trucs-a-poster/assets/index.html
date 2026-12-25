@@ -673,7 +673,7 @@ async function igViaWindsor(m,ig){
   if(!u)throw {code:us.length?'windsor_autre':'windsor_vide',message:us.map(x=>'@'+x.username).join(', ')};
   const acc=u.account_id?{accounts:[String(u.account_id)]}:{};
   const F=['media_shortcode','timestamp','media_type','media_permalink','media_thumbnail_url','media_url','media_caption','media_views','media_reach','media_like_count','media_comments_count','media_saved','media_shares','media_follows'];
-  let rows=[];try{rows=await wGet(m,{...acc,fields:F,date_preset:'last_90dT'})}catch(e){rows=[]}
+  let rows=[];try{rows=await wGet(m,{...acc,fields:F,date_preset:'last_90dT'})}catch(e){try{rows=await wGet(m,{...acc,fields:F,date_preset:'last_30dT'})}catch(e2){rows=[]}}
   rows=rows.filter(r=>r.media_shortcode||r.media_permalink).sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)));
   const n=v=>v==null||v===''?null:+v;
   const post=r=>{const t=String(r.media_type||'').toUpperCase(),code=r.media_shortcode||igCode(r.media_permalink);
@@ -1130,7 +1130,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=13;
+window.TAP_VERSION=14;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
