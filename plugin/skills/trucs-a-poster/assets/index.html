@@ -825,7 +825,7 @@ function drawIg(me){const el=$('#igp');if(me&&me.type==='insta'&&(IGST==='noconn
   const prof='https://www.instagram.com/'+me.user+'/';
   const kfmt=n=>n==null?'':n>=1e6?(Math.round(n/1e5)/10+'').replace('.',',')+' M':n>=1e4?Math.floor(n/1e3)+' K':String(n);
   const top=(me.top||[]);
-  const cells=igTab==='top'?top.map((x,i)=>({img:x.thumb||igFile(x),url:x.url,v:x.v,md:['🥇','🥈','🥉'][i],p:x.p,k:x.k})):(me.grid||[]).map(x=>({img:x.img||igFile(x),url:x.url||prof,md:x.pin?'📌':'',v:x.v,p:x.p,k:x.k}));
+  const cells=igTab==='top'?top.map((x,i)=>({img:x.thumb||igFile(x),url:x.url,v:x.v,md:['🥇','🥈','🥉'][i],p:x.p,k:x.k})):(g=>g.slice(0,g.length>=3?g.length-g.length%3:g.length))(me.grid||[]).map(x=>({img:x.img||igFile(x),url:x.url||prof,md:x.pin?'📌':'',v:x.v,p:x.p,k:x.k}));
   const mePic=me.pic||(IGF&&igSafe(IGF.pic))||'';const noPics=!mePic&&!cells.some(c=>c.img);
   el.innerHTML=`<div class="bar">${esc(me.user)}<svg width="15" height="15" viewBox="0 0 24 24"><path fill="#0095f6" d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.3 3.2 1.3 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.4 13 2.1 9.8l3-1.7.9-3.3 3.4.4z"/><path d="M8 12.2l2.6 2.6L16.2 9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
   <div class="hd"><a class="ava" href="${prof}" target="_blank" rel="noopener"><img class="av" src="${esc(mePic)}" alt=""></a><div><div class="nm">${esc(me.nom||'')}</div><div class="ct"><div><b>${esc(String(me.pubs||''))}</b>publications</div><div><b>${kfmt(me.abos)}</b>followers</div><div><b>${esc(String(me.suivis||''))}</b>suivi(e)s</div></div></div></div>
@@ -1218,7 +1218,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=18;
+window.TAP_VERSION=19;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
