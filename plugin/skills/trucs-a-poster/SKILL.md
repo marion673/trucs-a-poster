@@ -1,6 +1,6 @@
 ---
 name: trucs-a-poster
-description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon carnet ». Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier mon Instagram », « aide-moi à connecter Apify », ou glisse le guide PDF du kit Trucs à poster.
+description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon carnet », et quand elle colle le message « Ajoute les photos de mon aperçu Instagram ». Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier mon Instagram », « aide-moi à connecter Apify », ou glisse le guide PDF du kit Trucs à poster.
 ---
 
 # Trucs à poster
@@ -11,6 +11,7 @@ Fichiers du skill :
 - `assets/index.html` : la dernière version de la page. Son numéro de version est la ligne `window.TAP_VERSION=N;`.
 - `assets/thumb.png` : la vignette de la page, facultative (l'icône est déjà dans la page). Si tu ne peux pas la publier, ce n'est pas grave : ne le signale pas à la personne.
 - `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Apify). À déclarer tel quel.
+- `scripts/photos.py` : télécharge les photos de son aperçu Instagram (photo de profil, miniatures des posts) et prépare les fichiers à publier à côté de la page.
 
 Règles qui ne se discutent pas :
 - Tu parles à la personne en français, en la TUTOYANT toujours (jamais « vous », « votre »), simplement, sans jargon technique (pas de « JSON », « artifact », « capabilities », « déclarer » dans tes messages : dis « ton carnet », « l'autorisation »).
@@ -42,6 +43,22 @@ Si elle te demande de l'aide, guide-la une étape à la fois, en attendant sa r�
 4. Revenir dans le carnet, cliquer sur « Autoriser », puis « J'ai connecté Apify, vérifier ».
 Ne lui demande jamais de mot de passe ni de clé, et ne lui fais jamais ajouter de « connecteur personnalisé ». Le crédit gratuit d'Apify est mensuel : quand il est épuisé, le carnet le dit et l'aperçu revient le mois suivant, rien n'est facturé.
 
+## Ajouter les photos de l'aperçu Instagram
+
+Déclencheur : elle colle le message copié depuis son carnet, qui commence par « Ajoute les photos de mon aperçu Instagram » et contient une ligne « profil : https://… » et une ligne « CODE : https://… » par post.
+Le carnet ne peut pas afficher une image d'Instagram tout seul : c'est toi qui télécharges les photos et les publies à côté de la page.
+
+1. Enregistre son message tel quel dans `message.txt`, puis lance `python3 scripts/photos.py message.txt photos` (le chemin `scripts/` est celui de ce skill).
+2. Si le script répond ECHEC parce qu'aucune image ne se télécharge, c'est qu'Internet est fermé aux images d'Instagram dans son Claude. Guide-la, une étape à la fois, en attendant sa réponse :
+   1. Ouvrir https://claude.ai/settings/capabilities (Paramètres → Capacités).
+   2. Dans « Créer et modifier des fichiers », activer « Utiliser Internet pendant la création de fichiers ».
+   3. À côté de « Sites web autorisés », cliquer sur « Gérer » et ajouter, une par une : `*.cdninstagram.com` et `*.fbcdn.net`. Enregistrer.
+   4. Revenir ici et écrire « C'est fait ».
+   Ce réglage n'existe pas en gratuit : avec un compte gratuit, dis-lui gentiment que les photos demandent l'abonnement Pro, et que son aperçu garde ses chiffres en attendant. Si son compte fait partie d'une organisation, c'est l'administrateur qui a ce réglage.
+   Les liens d'images d'Instagram expirent au bout de quelques jours : s'ils ne marchent plus, demande-lui de recopier le message depuis son carnet.
+3. **Publie les fichiers créés dans `photos/`** (`ig.json` et chaque `img/ig/….jpg`, avec ces chemins-là) sur SON carnet, le même artifact, en t'appuyant sur sa version en cours, en mise à jour partielle : `index.html` et le reste ne bougent pas.
+4. Dis-lui : « C'est fait ✨ Recharge ton carnet : ta photo et tes derniers posts s'affichent. » Si quelques images n'ont pas pu être téléchargées, dis-le en une phrase.
+
 ## Mettre à jour le carnet
 
 Déclencheurs : « Passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », ou la tâche planifiée.
@@ -51,7 +68,7 @@ Déclencheurs : « Passe mon carnet à la nouvelle version », « mets à jour m
 3. **Compare** avec le `window.TAP_VERSION` de `assets/index.html`.
    - Même numéro ou plus grand chez elle : réponds « Ton carnet est déjà à jour ✓ ». Ajoute que si elle attendait une nouveauté, il faut d'abord aller chercher la nouvelle version du kit, avec ces mots exacts : « Dans le menu de gauche, clique sur Plug-ins, puis sur la petite flèche à côté de Ajouter, puis sur Gérer les marketplaces. À côté de trucs-a-poster, clique sur les ··· puis sur Rechercher des mises à jour, puis sur Terminé. Ensuite, réécris-moi : Passe mon carnet à la nouvelle version. » Puis arrête-toi.
    - Plus petit : continue.
-4. **Publie la nouvelle page sur le même artifact**, avec le titre « 🏄🏻‍♀️ Mes trucs à poster » (s'il avait encore un ancien nom, il prend ainsi son nouveau nom), en t'appuyant sur la version en cours que tu viens de lire : `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png`. Ne crée jamais un nouvel artifact pour une mise à jour : ses données sont attachées à celui-ci.
+4. **Publie la nouvelle page sur le même artifact**, avec le titre « 🏄🏻‍♀️ Mes trucs à poster » (s'il avait encore un ancien nom, il prend ainsi son nouveau nom), en t'appuyant sur la version en cours que tu viens de lire : `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png`. Ne crée jamais un nouvel artifact pour une mise à jour : ses données sont attachées à celui-ci. Publie en mise à jour partielle : ne supprime jamais `ig.json` ni les photos `img/ig/…` déjà publiées à côté.
    Si l'artifact a changé entre-temps, relis-le et recommence cette étape.
 5. **Redéclare ses autorisations** avec le contenu de `assets/capacites.json` (elles ont pu changer d'une version à l'autre).
 6. **Dis-lui** en une ou deux phrases : « Ton carnet est passé à la nouvelle version ✨ Tes idées et tes réglages sont toujours là. » Si une nouvelle autorisation est demandée à l'ouverture, dis-lui de cliquer sur Autoriser.
