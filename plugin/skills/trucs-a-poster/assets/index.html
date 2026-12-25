@@ -1161,6 +1161,12 @@ async function offerImport(db){try{const snap=await db.doc('import/marion').get(
     for(const x of items){if(S.items.some(i=>i.id===x.id))continue;const d={...x,type:'item',at:x.at||Date.now()};S.items.push(d);await put(d)}
     render();drawSettings();bn.innerHTML=`<div class="banner"><span>C'est fait ✿ ${items.length} contenus importés</span></div>`;setTimeout(()=>{bn.innerHTML=''},6000)}}catch(e){}}
 
+async function applyProfileImport(){try{if(!S.db||(S.prof&&S.prof.prenom))return;const sn=await S.db.doc('import/profil').get();if(!sn.exists)return;const d=sn.data();if(!d||d.done||!d.prof)return;
+  const np={};for(const k of PKEYS){if(typeof d.prof[k]==='string'&&d.prof[k].trim())np[k]=d.prof[k].trim()}
+  if(np.ig)np.ig='@'+np.ig.replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?].*$/,'').replace(/^@+/,'');
+  S.prof={...DEF,...S.prof,...np,id:'profile',type:'profile'};await put(S.prof);try{await S.db.doc('import/profil').set({...d,done:true})}catch(e){}
+  render();drawSettings();const bn=$('#banner');bn.innerHTML=`<div class="banner"><span>Claude a rempli tes réglages ✿ Tu peux les relire quand tu veux dans Réglages.</span></div>`;setTimeout(()=>{bn.innerHTML=''},8000);setTimeout(()=>igSync(true),1500)}catch(e){}}
+
 /* ---------- démarrage ---------- */
 route();render();drawSettings();
 (async()=>{
@@ -1174,7 +1180,7 @@ route();render();drawSettings();
   const timer=setTimeout(()=>{if(!S.ready)sync.textContent='Ton carnet met du temps à s\'ouvrir…'},10000);
   S.col.onSnapshot(snap=>{clearTimeout(timer);const it=[],ni=[];let pr=null;for(const d of snap.docs){const v=d.data();if(!v)continue;if(v.type==='item')it.push({...v});else if(v.type==='niche')ni.push({...v});else if(v.type==='profile')pr={...v};else if(v.type==='insta')S.insta={...v}}
     S.items=it;S.niche=ni;if(pr)S.prof={...DEF,...pr};const first=!S.ready;S.ready=true;render();if(first||pr)drawSettings();
-    sync.textContent=snap.metadata&&snap.metadata.fromCache?'Hors ligne':'À jour ✓';setTimeout(repairIdeas,1500);setTimeout(autoBook,2500);setTimeout(genQueue,3000);if(first)setTimeout(()=>igSync(false),3500);
+    sync.textContent=snap.metadata&&snap.metadata.fromCache?'Hors ligne':'À jour ✓';setTimeout(repairIdeas,1500);setTimeout(autoBook,2500);setTimeout(genQueue,3000);if(first)setTimeout(()=>igSync(false),3500);if(first)setTimeout(applyProfileImport,900);
     /* kit : pas d'import */},
     err=>{clearTimeout(timer);sync.textContent='Ton carnet ne répond pas ('+(err&&err.code||'erreur')+')'});
 })();
@@ -1218,7 +1224,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=19;
+window.TAP_VERSION=20;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
