@@ -8,7 +8,7 @@
       "name": "trucs-a-poster",
       "source": "./plugin",
       "description": "Ton carnet de contenu Instagram « Trucs à poster » dans Claude : idées, scripts, légendes, planning et aperçu de ton compte.",
-      "version": "1.12.0"
+      "version": "1.13.0"
     }
   ]
 }

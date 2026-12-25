@@ -10,7 +10,7 @@ description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon car
 Fichiers du skill :
 - `assets/index.html` : la dernière version de la page. Son numéro de version est la ligne `window.TAP_VERSION=N;`.
 - `assets/thumb.png` : la vignette de la page, facultative (l'icône est déjà dans la page). Si tu ne peux pas la publier, ce n'est pas grave : ne le signale pas à la personne.
-- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Apify). À déclarer tel quel.
+- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Windsor pour son Instagram, et Apify en secours). À déclarer tel quel.
 - `scripts/photos.py` : télécharge les photos de son aperçu Instagram (photo de profil, miniatures des posts) et prépare les fichiers à publier à côté de la page.
 
 Règles qui ne se discutent pas :
@@ -28,20 +28,22 @@ Règles qui ne se discutent pas :
 2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png` à côté, titre « 🏄🏻‍♀️ Mes trucs à poster », icône « heart ».
 3. **Donne-lui ses autorisations** : déclare pour cet artifact exactement le contenu de `assets/capacites.json`.
 4. **Épingle le carnet** dans la barre de gauche de son Claude (si tu as un outil pour épingler un artifact, utilise-le ; sinon dis-lui : « Clique sur les ⋯ à côté du nom du carnet, puis Épingler »), pour qu'elle le retrouve toujours.
-5. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude (et Apify, pour ton Instagram), clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
+5. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude (et Windsor, pour ton Instagram), clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
 6. **Propose la mise à jour automatique** (voir plus bas). Si elle dit oui, crée la tâche.
 7. Dis-lui que pour bien utiliser son carnet (accroches, scripts, légendes), un abonnement Claude Pro est conseillé : en gratuit, les messages sont vite épuisés dans la journée.
 8. Dis-lui qu'elle peut ajouter le carnet à l'écran d'accueil de son téléphone : ouvrir le lien dans Safari, bouton Partager, « Sur l'écran d'accueil ».
 
 ## Relier Instagram (pour l'aperçu de son compte)
 
-Le carnet utilise le connecteur officiel **Apify** de l'annuaire de Claude (gratuit, sans carte bancaire). Il n'y a aucune adresse à coller. Utilise toujours les mots exacts des écrans : la page s'appelle « Plug-ins » (menu de gauche), avec un onglet « Connecteurs » ; il n'y a pas de page « Paramètres → Connecteurs ».
-Si elle te demande de l'aide, guide-la une étape à la fois, en attendant sa réponse :
-1. Ouvrir son carnet et recharger la page : une fenêtre lui propose de connecter Apify. Cliquer sur « Connecter ».
-2. Si la fenêtre ne s'ouvre pas : Plug-ins (menu de gauche), onglet Connecteurs, chercher « Apify » (celui marqué « Par Apify »), cliquer dessus puis sur « Connecter ».
-3. Apify demande de créer un compte : le plus simple est « Continuer avec Google ».
-4. Revenir dans le carnet, cliquer sur « Autoriser », puis « J'ai connecté Apify, vérifier ».
-Ne lui demande jamais de mot de passe ni de clé, et ne lui fais jamais ajouter de « connecteur personnalisé ». Le crédit gratuit d'Apify est mensuel : quand il est épuisé, le carnet le dit et l'aperçu revient le mois suivant, rien n'est facturé.
+Le carnet lit son Instagram avec le connecteur **Windsor.ai for Social Media** (connexion officielle à Instagram, offre gratuite de Windsor pour un compte). Il donne son profil, ses derniers posts et leurs vraies stats : vues, portée, likes, commentaires, enregistrements, partages, abonnées gagnées. Utilise toujours les mots exacts des écrans : la page s'appelle « Plug-ins » (menu de gauche), avec un onglet « Connecteurs » ; il n'y a pas de page « Paramètres → Connecteurs ».
+Si elle te demande de l'aide (« aide-moi à relier Windsor », « mon Instagram ne s'affiche pas »), guide-la une étape à la fois, en attendant sa réponse :
+1. Son compte Instagram doit être un compte professionnel (créatrice ou entreprise) : c'est le cas si elle voit ses statistiques dans l'appli Instagram.
+2. Aller sur https://onboard.windsor.ai/app/instagram, créer son compte Windsor gratuit (le plus simple : avec Google, sans carte bancaire), cliquer sur « Authorize via Instagram », se connecter à son Instagram et garder toutes les autorisations cochées.
+3. Dans Claude : Plug-ins (menu de gauche), onglet Connecteurs, chercher « Windsor » et choisir exactement « Windsor.ai for Social Media » (pas un autre Windsor), cliquer sur « Ajouter » et se connecter avec le même compte Windsor.
+4. Revenir dans le carnet, recharger la page, cliquer sur « Autoriser », puis « J'ai connecté Windsor, vérifier ».
+Si tu as l'outil Windsor dans la conversation, vérifie toi-même : `get_connectors` doit renvoyer une entrée `instagram` avec son compte. S'il n'y en a pas, c'est l'étape 2 qui manque.
+Sans Windsor, le carnet lit seulement sa page publique avec Apify (s'il est connecté) : nom, bio et nombre d'abonnés, sans les posts.
+Ne lui demande jamais de mot de passe ni de clé, et ne lui fais jamais ajouter de « connecteur personnalisé ».
 
 ## Ajouter les photos de l'aperçu Instagram
 
@@ -55,7 +57,7 @@ Le carnet ne peut pas afficher une image d'Instagram tout seul : c'est toi qui t
    3. À côté de « Sites web autorisés », cliquer sur « Gérer » et ajouter, une par une : `*.cdninstagram.com` et `*.fbcdn.net`. Enregistrer.
    4. Revenir ici et écrire « C'est fait ».
    Ce réglage n'existe pas en gratuit : avec un compte gratuit, dis-lui gentiment que les photos demandent l'abonnement Pro, et que son aperçu garde ses chiffres en attendant. Si son compte fait partie d'une organisation, c'est l'administrateur qui a ce réglage.
-   Les liens d'images d'Instagram expirent au bout de quelques jours : s'ils ne marchent plus, demande-lui de recopier le message depuis son carnet.
+   Les liens d'images d'Instagram expirent au bout de quelques jours. S'ils ne marchent plus et que tu as l'outil Windsor : relis-les toi-même avec `get_data` (connecteur `instagram`, champs `media_shortcode`, `media_type`, `media_thumbnail_url`, `media_url`, sur les 90 derniers jours ; pour un Reel prends `media_thumbnail_url`, sinon `media_url`), réécris les lignes « CODE : lien » de `message.txt` et relance le script. Sans Windsor, demande-lui de recopier le message depuis son carnet.
 3. **Publie les fichiers créés dans `photos/`** (`ig.json` et chaque `img/ig/….jpg`, avec ces chemins-là) sur SON carnet, le même artifact, en t'appuyant sur sa version en cours, en mise à jour partielle : `index.html` et le reste ne bougent pas.
 4. Dis-lui : « C'est fait ✨ Recharge ton carnet : ta photo et tes derniers posts s'affichent. » Si quelques images n'ont pas pu être téléchargées, dis-le en une phrase.
 

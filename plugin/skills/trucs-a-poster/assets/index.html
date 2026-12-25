@@ -598,11 +598,11 @@ function render(){
 }
 let igTab='grid';
 
-/* ---------- aperçu Instagram de la personne (connecteur Instagram Scraper d'Apify) ---------- */
+/* ---------- aperçu Instagram de la personne (Windsor, sinon page publique via Apify) ---------- */
 const IG_SERVERS=['Apify','Instagram Scraper','Instagram scraper'];
 const APIFY_URL='https://mcp.apify.com?tools=apify/instagram-scraper,apify/instagram-reel-scraper,apify/instagram-hashtag-scraper,apify/instagram-profile-scraper,apify/web-fetch,get-actor-run,get-dataset-items,get-key-value-store-record';
 let IGIMGERR='';
-let IGST='',IGERR='',IGBUSY=false;
+let IGST='',IGERR='',IGBUSY=false,IGWERR='';
 function igHandle(){return String((S.prof||{}).ig||'').trim().replace(/^@/,'').toLowerCase()}
 let IGF=null;
 fetch('ig.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){IGF=j;render()}}).catch(()=>{});
@@ -610,17 +610,18 @@ const igCode=u=>((String(u||'').match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/)||[])[
 const igSafe=f=>/^img\/ig\/[A-Za-z0-9_.-]+\.jpg$/.test(String(f||''))?f:'';
 function igFile(x){if(!IGF||!IGF.posts)return '';const c=(x&&x.code)||igCode(x&&x.url);return c?igSafe(IGF.posts[c]):''}
 function igAsk(me){const L=['Ajoute les photos de mon aperçu Instagram dans mon carnet Trucs à poster, avec le skill trucs-a-poster.','Compte : @'+(me.user||'')];
-  if(me.picSrc)L.push('profil : '+me.picSrc);for(const g of (me.grid||[]))if(g.src&&(g.code||igCode(g.url)))L.push((g.code||igCode(g.url))+' : '+g.src);return L.join('\n')}
+  if(me.picSrc)L.push('profil : '+me.picSrc);for(const g of [...(me.grid||[]),...(me.top||[])])if(g.src&&(g.code||igCode(g.url)))L.push((g.code||igCode(g.url))+' : '+g.src);return L.join('\n')}
 function igMine(){const h=igHandle();return S.insta&&S.insta.user&&S.insta.user.toLowerCase()===h?S.insta:null}
 function igWaitHtml(ig){const link=`<a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener">Voir mon compte →</a>`;
   if(IGST==='load')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>⏳ Je vais chercher ton compte Instagram… (ça peut prendre une minute)</p></div>`;
-  if(IGST==='noconn')return `<div class="igwait"><b>📸 Affiche ton Instagram ici (une seule fois, 2 minutes)</b>
-   <p>Ton carnet a besoin d’<b>Apify</b>, un outil gratuit qui lit Instagram.</p>
-   <ol class="igsteps"><li>Recharge cette page : une fenêtre te propose de connecter <b>Apify</b>. Clique sur <b>Connecter</b>.</li>
-   <li>Apify te demande de créer un compte : le plus simple, c’est <b>Continuer avec Google</b>. C’est gratuit, sans carte bancaire.</li>
-   <li>Reviens ici et clique sur <b>Autoriser</b>.</li></ol>
-   <p style="font-size:12px">La fenêtre ne s’ouvre pas ? Dans Claude, va dans <b>Plug-ins</b> (menu de gauche), onglet <b>Connecteurs</b>, cherche <b>Apify</b> et clique sur <b>Connecter</b>. Puis :</p>
-   <button type="button" class="btn" data-igsync>J’ai connecté Apify, vérifier</button></div>`;;
+  const wsteps=`<ol class="igsteps"><li>Ton compte Instagram doit être un compte <b>professionnel</b> (créatrice ou entreprise). C’est le cas si tu vois tes statistiques dans l’appli Instagram.</li>
+   <li>Va sur <a href="https://onboard.windsor.ai/app/instagram" target="_blank" rel="noopener">windsor.ai, page Instagram</a>. Crée ton compte gratuit (le plus simple : <b>avec Google</b>, sans carte bancaire), clique sur <b>Authorize via Instagram</b>, connecte-toi à ton Instagram et garde toutes les autorisations cochées.</li>
+   <li>Dans Claude : <b>Plug-ins</b> (menu de gauche), onglet <b>Connecteurs</b>, cherche <b>Windsor</b> et choisis <b>Windsor.ai for Social Media</b> (pas un autre Windsor). Clique sur <b>Ajouter</b> et connecte-toi avec le même compte Windsor.</li>
+   <li>Reviens ici, recharge la page et clique sur <b>Autoriser</b> si Claude te le demande.</li></ol>`;
+  if(IGST==='noconn')return `<div class="igwait"><b>📸 Affiche ton Instagram ici (une seule fois, 5 minutes)</b>
+   <p>Ton carnet se branche sur ton Instagram avec <b>Windsor</b>, un outil gratuit qui lit tes vraies stats : vues, enregistrements, partages, abonnées gagnées sur chaque post.</p>${wsteps}
+   <button type="button" class="btn" data-igsync>J’ai connecté Windsor, vérifier</button></div>`;
+  if(IGST==='wnoig')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>Windsor est bien connecté, mais ${IGWERR&&/@/.test(IGWERR)?'il lit un autre compte ('+esc(IGWERR.replace(/^[^@]*/,''))+'). Vérifie le compte écrit dans tes réglages, ou relie le bon compte':'ton Instagram n’y est pas encore relié'} : fais l’étape 2.</p>${wsteps}<button type="button" class="btn" data-igsync>C’est fait, vérifier</button></div>`;
   if(IGST==='limit')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>Ton crédit Apify gratuit du mois est épuisé : l’aperçu reviendra le mois prochain, rien ne t’est facturé.</p>${link}</div>`;
   if(IGST==='err')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>Instagram n’a pas répondu${IGERR?' ('+esc(IGERR)+')':''}. Vérifie que ton compte est public et bien écrit dans tes réglages.</p><button type="button" class="btn" data-igsync>Réessayer</button> ${link}</div>`;
   return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>L’aperçu de ton compte (tes derniers posts, tes abonnées) arrive dans un instant.</p>${link}</div>`}
@@ -662,6 +663,24 @@ function igLoose(bl){let raw='';const take=o=>{if(typeof o==='string'&&o.indexOf
     posts.push({shortCode:sc,url:'https://www.instagram.com/p/'+sc+'/',displayUrl:str('thumbnail_src',seg)||str('display_url',seg),type:ty==='GraphSidecar'?'Sidecar':vid?'Video':'Image',videoViewCount:vv?+vv:null,likesCount:lk?+lk:0})}
   const fol=cnt('edge_followed_by');if(fol==null&&!str('username'))return null;
   return {username:str('username'),fullName:str('full_name'),biography:str('biography'),externalUrl:str('external_url'),followersCount:fol,followsCount:cnt('edge_follow'),postsCount:cnt('edge_owner_to_timeline_media'),profilePicUrlHD:str('profile_pic_url_hd'),profilePicUrl:str('profile_pic_url'),latestPosts:posts}}
+const WS='Windsor.ai for Social Media';
+async function wGet(m,args){for(let i=0;i<5;i++){const r=await m.callTool(WS,'get_data',{connector:'instagram',reasoning:'aperçu Instagram du carnet Trucs à poster',...args},{cache:false});
+  const o=igDeep(igBlocks(r),o=>(Array.isArray(o.data)||o.status)?o:null);if(!o)throw {code:'windsor_illisible'};
+  if(!Array.isArray(o.data)&&/pending|running/i.test(String(o.status)))continue;if(o.error||/error|fail/i.test(String(o.status)))throw {code:'windsor',message:String(o.error||o.message||o.status).slice(0,80)};return o.data||[]}throw {code:'windsor_lent'}}
+async function igViaWindsor(m,ig){
+  const us=await wGet(m,{fields:['account_id','username','name','biography','website','followers_count','follows_count','media_count'],date_preset:'last_7d'});
+  const u=us.find(x=>String(x.username||'').toLowerCase()===ig)||(us.length===1&&!ig?us[0]:null);
+  if(!u)throw {code:us.length?'windsor_autre':'windsor_vide',message:us.map(x=>'@'+x.username).join(', ')};
+  const acc=u.account_id?{accounts:[String(u.account_id)]}:{};
+  const F=['media_shortcode','timestamp','media_type','media_permalink','media_thumbnail_url','media_url','media_caption','media_views','media_reach','media_like_count','media_comments_count','media_saved','media_shares','media_follows'];
+  let rows=[];try{rows=await wGet(m,{...acc,fields:F,date_preset:'last_90dT'})}catch(e){rows=[]}
+  rows=rows.filter(r=>r.media_shortcode||r.media_permalink).sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)));
+  const n=v=>v==null||v===''?null:+v;
+  const post=r=>{const t=String(r.media_type||'').toUpperCase(),code=r.media_shortcode||igCode(r.media_permalink);
+    return {shortCode:code,url:r.media_permalink||('https://www.instagram.com/p/'+code+'/'),displayUrl:(/REEL|VIDEO/.test(t)?r.media_thumbnail_url||r.media_url:r.media_url||r.media_thumbnail_url)||'',type:/CAROUSEL/.test(t)?'Sidecar':/REEL|VIDEO/.test(t)?'Video':'Image',
+      videoViewCount:n(r.media_views),likesCount:n(r.media_like_count),ts:r.timestamp||'',st:{vues:n(r.media_views),portee:n(r.media_reach),likes:n(r.media_like_count),coms:n(r.media_comments_count),enreg:n(r.media_saved),partages:n(r.media_shares),abonnes:n(r.media_follows)}}};
+  const lim=Date.now()-30*864e5,last30=rows.filter(r=>Date.parse(String(r.timestamp).replace('+0000','Z'))>=lim).map(post);
+  return {src:'w',username:u.username,fullName:u.name||'',biography:u.biography||'',externalUrl:u.website||'',followersCount:n(u.followers_count),followsCount:n(u.follows_count),postsCount:n(u.media_count),profilePicUrl:'',latestPosts:rows.slice(0,9).map(post),top30:last30}}
 function igNum(t){const m=String(t||'').replace(/\s/g,'').match(/^([\d.,]+)([KkMm]?)$/);if(!m)return null;let n=parseFloat(m[1].replace(/,(?=\d{3}\b)/g,'').replace(',','.'));if(/k/i.test(m[2]))n*=1e3;if(/m/i.test(m[2]))n*=1e6;return Math.round(n)}
 async function igViaPage(m,srv,ig){
   const r=await m.callTool(srv,'apify--web-fetch',{method:'GET',path:'/',query:{url:'https://www.instagram.com/'+encodeURIComponent(ig)+'/',formats:['html']}},{cache:false});
@@ -683,17 +702,19 @@ async function igViaFetch(m,srv,ig){
     latestPosts:(tl.edges||[]).map(e=>e.node||{}).map(n=>({shortCode:n.shortcode,url:'https://www.instagram.com/p/'+n.shortcode+'/',displayUrl:n.thumbnail_src||n.display_url,type:n.__typename==='GraphSidecar'?'Sidecar':n.is_video?'Video':'Image',videoViewCount:n.video_view_count,likesCount:(n.edge_liked_by||n.edge_media_preview_like||{}).count}))}}
 async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return;
   if(S.veille.some(v=>v.id==='_moi'))return;
-  const mine=igMine();if(mine&&!force&&Date.now()-(mine.at||0)<20*3600e3&&(mine.pic||(mine.grid||[]).some(g=>g.img)||mine.v2))return;
+  const mine=igMine();if(mine&&!force&&Date.now()-(mine.at||0)<20*3600e3&&mine.v3)return;
   IGBUSY=true;IGST='load';IGERR='';render();
   try{let m=null;try{m=await window.claude?.use?.('mcp')}catch(e){}
     if(!m){IGST='noconn';return}
     const url='https://www.instagram.com/'+ig+'/';let p=null,srv=null,last='';
-    const IGIN={directUrls:[url],resultsType:'details',resultsLimit:12};
+    const IGIN={directUrls:[url],resultsType:'details',resultsLimit:12};let wErr='';
+    try{const wx=await igViaWindsor(m,ig);p={items:[wx]};srv=WS;try{const ap=await igViaPage(m,'Apify',ig);if(ap&&ap.profilePicUrl)wx.profilePicUrl=ap.profilePicUrl}catch(e){}}catch(e){wErr=String(e&&(e.code||e.message)||'');IGWERR=wErr;}
+    if(!srv)
     for(const sv of IG_SERVERS){if(sv==='Apify'){try{let x0=null;try{x0=await igViaFetch(m,sv,ig)}catch(e0){const c0=String(e0&&(e0.code||e0.message)||'');if(/not_connected|not_granted|denied|unknown_server|no_server|limit|exceeded|disabled|402/i.test(c0))throw e0;x0=await igViaPage(m,sv,ig)}p={items:[x0]};srv=sv;break}catch(e){last=String(e&&(e.code||e.message)||'')+(e&&e.message?' '+e.message:'');if(/not_connected|not_granted|denied|unknown_server|no_server/i.test(last))continue;if(/limit|exceeded|disabled|402/i.test(last)){IGST='limit';return}srv=sv;p=null;break}}
       try{const r=await m.callTool(sv,'call-actor',{actor:'apify/instagram-scraper',input:IGIN,waitSecs:45},{cache:false});
       p=igDeep(igBlocks(r),o=>(Array.isArray(o.items)||o.runId||o.defaultDatasetId||(o.storages&&o.storages.datasets))?o:(o.username&&o.followersCount!=null?{items:[o]}:null))||igJSON(r&&r.payload!==undefined?r.payload:r);srv=sv;break}
       catch(e){last=String(e&&(e.code||e.message)||'');if(/not_connected|not_granted|denied|unknown_server|no_server/i.test(last))continue;if(/limit|exceeded|disabled|402|403/i.test(String(e&&(e.message||''))+last)){IGST='limit';return}srv=sv;break}}
-    if(!srv){IGST='noconn';return}
+    if(!srv){IGST=/windsor_vide|windsor_autre/.test(wErr)?'wnoig':'noconn';return}
     if(!p){IGST='err';IGERR=last;return}
     let items=Array.isArray(p.items)&&p.items.length?p.items:Array.isArray(p)?p:null;
     const ds=p.storages&&p.storages.datasets&&p.storages.datasets.default&&p.storages.datasets.default.id||p.datasetId||p.defaultDatasetId;
@@ -702,15 +723,17 @@ async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return
     if(!items&&ds){try{const r=igDeep(igBlocks(await m.callTool(srv,'get-dataset-items',{datasetId:ds,limit:1,clean:true},{cache:false})),o=>Array.isArray(o)?{items:o}:Array.isArray(o.items)?o:null);items=(r&&r.items)||[]}catch(e){IGST='err';IGERR='lecture';return}}
     const x=items&&items[0];if(!x||(!x.username&&!x.followersCount)){IGST='err';IGERR=x&&x.error?String(x.error).slice(0,60):'compte introuvable';return}
     const posts=(x.latestPosts||[]).slice(0,9);
-    IGIMGERR='';const grid=[];for(const q of posts){grid.push({img:'',src:/^https:\/\//.test(q.displayUrl||'')?q.displayUrl:'',code:q.shortCode||'',url:q.url||('https://www.instagram.com/p/'+(q.shortCode||'')+'/'),v:+(q.videoViewCount||q.videoPlayCount||0)||null,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':''})}
-    const top=[...grid].sort((a,b)=>((b.v||b.li)-(a.v||a.li))).slice(0,3).map(g=>({thumb:g.img,url:g.url,v:g.v||g.li,k:g.k}));
-    const doc={id:'insta',type:'insta',user:x.username||ig,nom:x.fullName||'',pic:'',picSrc:[x.profilePicUrlHD,x.profilePicUrl].find(u=>/^https:\/\//.test(u||''))||'',imgErr:IGIMGERR,pubs:x.postsCount??'',abos:x.followersCount??null,suivis:x.followsCount??'',bio:x.biography||'',lien:/^https:\/\//.test(x.externalUrl||'')?x.externalUrl:'',grid,top,at:Date.now(),v2:1};
+    IGIMGERR='';const grid=[];for(const q of posts){grid.push({img:'',src:/^https:\/\//.test(q.displayUrl||'')?q.displayUrl:'',code:q.shortCode||'',url:q.url||('https://www.instagram.com/p/'+(q.shortCode||'')+'/'),v:+(q.videoViewCount||q.videoPlayCount||0)||null,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':'',...(q.st?{st:q.st,ts:q.ts}:{})})}
+    const t30=(x.top30||[]).map(q=>({img:'',src:/^https:\/\//.test(q.displayUrl||'')?q.displayUrl:'',code:q.shortCode||'',url:q.url,v:q.videoViewCount,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':'',st:q.st}));
+    const top=[...(t30.length?t30:grid)].sort((a,b)=>((b.v||b.li)-(a.v||a.li))).slice(0,3).map(g=>({thumb:g.img,url:g.url,v:g.v||g.li,k:g.k,code:g.code,src:g.src,st:g.st}));
+    const doc={id:'insta',type:'insta',user:x.username||ig,nom:x.fullName||'',pic:'',picSrc:[x.profilePicUrlHD,x.profilePicUrl].find(u=>/^https:\/\//.test(u||''))||'',imgErr:IGIMGERR,pubs:x.postsCount??'',abos:x.followersCount??null,suivis:x.followsCount??'',bio:x.biography||'',lien:/^https:\/\//.test(x.externalUrl||'')?x.externalUrl:'',grid,top,at:Date.now(),v2:1,v3:1,src:x.src||'a'};
     S.insta=doc;await put(doc);IGST='ok'}
   catch(e){IGST='err';IGERR=String(e&&(e.code||e.message)||'').slice(0,60)}
   finally{IGBUSY=false;render()}}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-igcopy]');if(c){navigator.clipboard?.writeText(c.dataset.igcopy).then(()=>{c.textContent='Copié ✓'},()=>{c.textContent='Copie impossible ici'});return}
+  if(e.target.closest('[data-igw]')){IGST='noconn';render();return}
   if(e.target.closest('[data-igsync]'))igSync(true)});
-function drawIg(me){const el=$('#igp');if(me&&me.type==='insta'&&IGST==='noconn'){const ig=igHandle();el.hidden=false;el.innerHTML=igWaitHtml(ig);return}if(!me){const ig=igHandle();if(!ig){el.hidden=true;return}el.hidden=false;el.innerHTML=igWaitHtml(ig);return}el.hidden=false;
+function drawIg(me){const el=$('#igp');if(me&&me.type==='insta'&&(IGST==='noconn'||IGST==='wnoig')){const ig=igHandle();el.hidden=false;el.innerHTML=igWaitHtml(ig);return}if(!me){const ig=igHandle();if(!ig){el.hidden=true;return}el.hidden=false;el.innerHTML=igWaitHtml(ig);return}el.hidden=false;
   const prof='https://www.instagram.com/'+me.user+'/';
   const kfmt=n=>n==null?'':n>=1e6?(Math.round(n/1e5)/10+'').replace('.',',')+' M':n>=1e4?Math.floor(n/1e3)+' K':String(n);
   const top=(me.top||[]);
@@ -722,7 +745,7 @@ function drawIg(me){const el=$('#igp');if(me&&me.type==='insta'&&IGST==='noconn'
   <div class="bt"><a href="${prof}" target="_blank" rel="noopener">Voir sur Insta</a><a href="#stats">Mes stats</a></div>
   ${(me.hl||[]).length?`<div class="hl">${me.hl.map(h=>`<a href="${prof}" target="_blank" rel="noopener"><img src="${esc(h.img)}" alt="">${esc(h.t)}</a>`).join('')}</div>`:''}
   <div class="tabs"><button data-igt="grid" aria-pressed="${igTab==='grid'}" title="Derniers posts" style="gap:5px;align-items:center;font-size:11.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>Mes posts</button><button data-igt="top" aria-pressed="${igTab==='top'}" title="Mes meilleurs contenus du mois" style="gap:5px;align-items:center;font-size:11.5px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Top du mois</button></div>
-  ${me.type==='insta'?(IGBUSY?'<p class="ignote">⏳ Je mets ton aperçu à jour…</p>':IGST==='limit'?'<p class="ignote">Ton crédit Apify gratuit du mois est épuisé : l’aperçu se remettra à jour le mois prochain, rien ne t’est facturé.</p>':IGST==='err'?`<p class="ignote">Instagram n’a pas répondu${IGERR?' ('+esc(IGERR.slice(0,80))+')':''}. <button type="button" class="igcopy" data-igsync>Réessayer</button></p>`:noPics&&me.type==='insta'?`<p class="ignote">📸 Pour voir ta photo et tes posts ici, demande-les à Claude : clique sur le bouton, puis colle le message dans une nouvelle conversation. <button type="button" class="igcopy" data-igcopy="${esc(igAsk(me))}">Copier le message</button></p>`:''):''}<div class="gr">${cells.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:`<span class="noimg">${c.k==='C'?'🖼️':'🎬'}</span>`}${c.md?`<span class="md">${c.md}</span>`:''}<span class="tg">${c.p?`<i style="background:${cv(c.p)}" title="${esc(P()[c.p]||'')}"></i>`:''}${c.k?(c.k==='C'?'Carrousel':'Reel'):''}</span>${c.v?`<span class="pv">${kfmt(c.v)}</span>`:''}</a>`).join('')}</div>
+  ${me.type==='insta'?(IGBUSY?'<p class="ignote">⏳ Je mets ton aperçu à jour…</p>':IGST==='limit'?'<p class="ignote">Ton crédit Apify gratuit du mois est épuisé : l’aperçu se remettra à jour le mois prochain, rien ne t’est facturé.</p>':IGST==='err'?`<p class="ignote">Instagram n’a pas répondu${IGERR?' ('+esc(IGERR.slice(0,80))+')':''}. <button type="button" class="igcopy" data-igsync>Réessayer</button></p>`:me.type==='insta'&&me.src!=='w'?`<p class="ignote">📊 Pour voir tes derniers posts et leurs vraies stats ici, relie ton Instagram à Windsor (gratuit). <button type="button" class="igcopy" data-igw>Voir comment</button></p>`:noPics&&me.type==='insta'?`<p class="ignote">📸 Pour voir ta photo et tes posts ici, demande-les à Claude : clique sur le bouton, puis colle le message dans une nouvelle conversation. <button type="button" class="igcopy" data-igcopy="${esc(igAsk(me))}">Copier le message</button></p>`:''):''}<div class="gr">${cells.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:`<span class="noimg">${c.k==='C'?'🖼️':'🎬'}</span>`}${c.md?`<span class="md">${c.md}</span>`:''}<span class="tg">${c.p?`<i style="background:${cv(c.p)}" title="${esc(P()[c.p]||'')}"></i>`:''}${c.k?(c.k==='C'?'Carrousel':'Reel'):''}</span>${c.v?`<span class="pv">${kfmt(c.v)}</span>`:''}</a>`).join('')}</div>
   <div class="ft">${['A','E','T'].map(p=>`<span style="display:inline-flex;align-items:center;gap:3px;margin:0 5px"><i style="width:8px;height:8px;border-radius:50%;background:${cv(p)};display:inline-block"></i>${esc(P()[p]||'')}</span>`).join('')}<br>${igTab==='top'?'tes 3 meilleurs contenus des 30 derniers jours':'tes derniers posts'}${me.maj?' · mis à jour le '+esc(me.maj.split('-').reverse().slice(0,2).join('/')):''}</div>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sts]');if(!b)return;const k=b.dataset.sts;stSort=stSort.k===k?{k,dir:stSort.dir==='asc'?'desc':'asc'}:{k,dir:k==='p'||k==='k'?'asc':'desc'};drawStats()});
@@ -1107,7 +1130,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=12;
+window.TAP_VERSION=13;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
