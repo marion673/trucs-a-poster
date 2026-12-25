@@ -1,1 +1,1 @@
-{"db":{},"user":{},"sample":{},"assets":{},"mcp":{"servers":[{"server":"Apify","tools":["apify--web-fetch","call-actor","get-actor-run","get-dataset-items"]}]}}
+{"db":{},"user":{},"sample":{},"assets":{},"mcp":{"servers":[{"server":"Apify","tools":["apify--web-fetch"]}]}}
