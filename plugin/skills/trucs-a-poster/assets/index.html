@@ -671,10 +671,10 @@ async function igViaWindsor(m,ig){
   const us=await wGet(m,{fields:['account_id','username','name','biography','website','followers_count','follows_count','media_count'],date_preset:'last_7d'});
   const u=us.find(x=>String(x.username||'').toLowerCase()===ig)||(us.length===1&&!ig?us[0]:null);
   if(!u)throw {code:us.length?'windsor_autre':'windsor_vide',message:us.map(x=>'@'+x.username).join(', ')};
-  const acc=u.account_id?{accounts:[String(u.account_id)]}:{};
-  const F=['media_shortcode','timestamp','media_type','media_permalink','media_thumbnail_url','media_url','media_caption','media_views','media_reach','media_like_count','media_comments_count','media_saved','media_shares','media_follows'];
+  const acc={};
+  const F=['media_shortcode','timestamp','media_type','media_permalink','media_thumbnail_url','media_url','media_caption','media_views','media_reach','media_like_count','media_comments_count','media_saved','media_shares','media_follows','media_owner_username'];
   let rows=[];try{rows=await wGet(m,{...acc,fields:F,date_preset:'last_90dT'})}catch(e){try{rows=await wGet(m,{...acc,fields:F,date_preset:'last_30dT'})}catch(e2){rows=[]}}
-  rows=rows.filter(r=>r.media_shortcode||r.media_permalink).sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)));
+  rows=rows.filter(r=>(r.media_shortcode||r.media_permalink)&&(us.length<2||!r.media_owner_username||String(r.media_owner_username).toLowerCase()===ig)).sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)));
   const n=v=>v==null||v===''?null:+v;
   const post=r=>{const t=String(r.media_type||'').toUpperCase(),code=r.media_shortcode||igCode(r.media_permalink);
     return {shortCode:code,url:r.media_permalink||('https://www.instagram.com/p/'+code+'/'),displayUrl:(/REEL|VIDEO/.test(t)?r.media_thumbnail_url||r.media_url:r.media_url||r.media_thumbnail_url)||'',type:/CAROUSEL/.test(t)?'Sidecar':/REEL|VIDEO/.test(t)?'Video':'Image',
@@ -702,7 +702,7 @@ async function igViaFetch(m,srv,ig){
     latestPosts:(tl.edges||[]).map(e=>e.node||{}).map(n=>({shortCode:n.shortcode,url:'https://www.instagram.com/p/'+n.shortcode+'/',displayUrl:n.thumbnail_src||n.display_url,type:n.__typename==='GraphSidecar'?'Sidecar':n.is_video?'Video':'Image',videoViewCount:n.video_view_count,likesCount:(n.edge_liked_by||n.edge_media_preview_like||{}).count}))}}
 async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return;
   if(S.veille.some(v=>v.id==='_moi'))return;
-  const mine=igMine();if(mine&&!force&&Date.now()-(mine.at||0)<20*3600e3&&mine.v3)return;
+  const mine=igMine();if(mine&&!force&&Date.now()-(mine.at||0)<20*3600e3&&mine.v4&&(mine.grid||[]).length)return;
   IGBUSY=true;IGST='load';IGERR='';render();
   try{let m=null;try{m=await window.claude?.use?.('mcp')}catch(e){}
     if(!m){IGST='noconn';return}
@@ -726,7 +726,7 @@ async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return
     IGIMGERR='';const grid=[];for(const q of posts){grid.push({img:'',src:/^https:\/\//.test(q.displayUrl||'')?q.displayUrl:'',code:q.shortCode||'',url:q.url||('https://www.instagram.com/p/'+(q.shortCode||'')+'/'),v:+(q.videoViewCount||q.videoPlayCount||0)||null,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':'',...(q.st?{st:q.st,ts:q.ts}:{})})}
     const t30=(x.top30||[]).map(q=>({img:'',src:/^https:\/\//.test(q.displayUrl||'')?q.displayUrl:'',code:q.shortCode||'',url:q.url,v:q.videoViewCount,li:+(q.likesCount||0),k:q.type==='Sidecar'?'C':q.type==='Video'?'R':'',st:q.st}));
     const top=[...(t30.length?t30:grid)].sort((a,b)=>((b.v||b.li)-(a.v||a.li))).slice(0,3).map(g=>({thumb:g.img,url:g.url,v:g.v||g.li,k:g.k,code:g.code,src:g.src,st:g.st}));
-    const doc={id:'insta',type:'insta',user:x.username||ig,nom:x.fullName||'',pic:'',picSrc:[x.profilePicUrlHD,x.profilePicUrl].find(u=>/^https:\/\//.test(u||''))||'',imgErr:IGIMGERR,pubs:x.postsCount??'',abos:x.followersCount??null,suivis:x.followsCount??'',bio:x.biography||'',lien:/^https:\/\//.test(x.externalUrl||'')?x.externalUrl:'',grid,top,at:Date.now(),v2:1,v3:1,src:x.src||'a'};
+    const doc={id:'insta',type:'insta',user:x.username||ig,nom:x.fullName||'',pic:'',picSrc:[x.profilePicUrlHD,x.profilePicUrl].find(u=>/^https:\/\//.test(u||''))||'',imgErr:IGIMGERR,pubs:x.postsCount??'',abos:x.followersCount??null,suivis:x.followsCount??'',bio:x.biography||'',lien:/^https:\/\//.test(x.externalUrl||'')?x.externalUrl:'',grid,top,at:Date.now(),v2:1,v3:1,v4:1,src:x.src||'a'};
     S.insta=doc;await put(doc);IGST='ok'}
   catch(e){IGST='err';IGERR=String(e&&(e.code||e.message)||'').slice(0,60)}
   finally{IGBUSY=false;render()}}
@@ -1130,7 +1130,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=14;
+window.TAP_VERSION=15;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
