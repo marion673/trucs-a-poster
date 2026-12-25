@@ -10,7 +10,7 @@ description: Tutoie toujours la personne, dès ta première phrase (jamais « vo
 Fichiers du skill :
 - `assets/index.html` : la dernière version de la page. Son numéro de version est la ligne `window.TAP_VERSION=N;`.
 - `assets/thumb.png` : la vignette de la page, facultative (l'icône est déjà dans la page). Si tu ne peux pas la publier, ce n'est pas grave : ne le signale pas à la personne.
-- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Windsor pour son Instagram, et Apify en secours). À déclarer tel quel.
+- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Windsor pour son Instagram). À déclarer tel quel.
 - `scripts/photos.py` : télécharge les photos de son aperçu Instagram (photo de profil, miniatures des posts) et prépare les fichiers à publier à côté de la page.
 
 Règles qui ne se discutent pas :
@@ -42,7 +42,7 @@ Si elle te demande de l'aide (« aide-moi à relier Windsor », « mon Instagram
 3. Dans Claude : Plug-ins (menu de gauche), onglet Connecteurs, chercher « Windsor » et choisir exactement « Windsor.ai for Social Media » (pas un autre Windsor), cliquer sur « Ajouter » et se connecter avec le même compte Windsor.
 4. Revenir dans le carnet, recharger la page, cliquer sur « Autoriser », puis « J'ai connecté Windsor, vérifier ».
 Si tu as l'outil Windsor dans la conversation, vérifie toi-même : `get_connectors` doit renvoyer une entrée `instagram` avec son compte. S'il n'y en a pas, c'est l'étape 2 qui manque.
-Sans Windsor, le carnet lit seulement sa page publique avec Apify (s'il est connecté) : nom, bio et nombre d'abonnés, sans les posts.
+Sans Windsor, le carnet ne peut pas afficher son Instagram.
 Ne lui demande jamais de mot de passe ni de clé, et ne lui fais jamais ajouter de « connecteur personnalisé ».
 
 ## Ajouter les photos de l'aperçu Instagram
