@@ -662,6 +662,17 @@ function igLoose(bl){let raw='';const take=o=>{if(typeof o==='string'&&o.indexOf
     posts.push({shortCode:sc,url:'https://www.instagram.com/p/'+sc+'/',displayUrl:str('thumbnail_src',seg)||str('display_url',seg),type:ty==='GraphSidecar'?'Sidecar':vid?'Video':'Image',videoViewCount:vv?+vv:null,likesCount:lk?+lk:0})}
   const fol=cnt('edge_followed_by');if(fol==null&&!str('username'))return null;
   return {username:str('username'),fullName:str('full_name'),biography:str('biography'),externalUrl:str('external_url'),followersCount:fol,followsCount:cnt('edge_follow'),postsCount:cnt('edge_owner_to_timeline_media'),profilePicUrlHD:str('profile_pic_url_hd'),profilePicUrl:str('profile_pic_url'),latestPosts:posts}}
+function igNum(t){const m=String(t||'').replace(/\s/g,'').match(/^([\d.,]+)([KkMm]?)$/);if(!m)return null;let n=parseFloat(m[1].replace(/,(?=\d{3}\b)/g,'').replace(',','.'));if(/k/i.test(m[2]))n*=1e3;if(/m/i.test(m[2]))n*=1e6;return Math.round(n)}
+async function igViaPage(m,srv,ig){
+  const r=await m.callTool(srv,'apify--web-fetch',{method:'GET',path:'/',query:{url:'https://www.instagram.com/'+encodeURIComponent(ig)+'/',formats:['html']}},{cache:false});
+  const bl=igBlocks(r);
+  const d=igDeep(bl,o=>typeof o.description==='string'&&/Followers|abonn/i.test(o.description)?o:null);
+  let html='';igDeep(bl,o=>{for(const v of Object.values(o))if(typeof v==='string'&&v.length>html.length&&/<meta/i.test(v))html=v;return null});
+  const desc=(d&&d.description)||((html.match(/<meta[^>]+(?:name|property)="(?:og:)?description"[^>]+content="([^"]*)"/i)||[])[1]||'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+  const mm=desc.match(/^([\d.,]+\s?[KkMm]?)\s+(?:Followers|abonnés)[^,]*,\s*([\d.,]+\s?[KkMm]?)\s+(?:Following|abonnements)[^,]*,\s*([\d.,]+\s?[KkMm]?)\s+(?:Posts|publications)\s*-\s*([\s\S]*?)\s*\(@([A-Za-z0-9_.]+)\)[^:]*:\s*"?([\s\S]*?)"?\s*$/);
+  if(!mm)throw {code:'profil_illisible',message:String((igDeep(bl,o=>o.httpStatusCode?o:null)||{}).httpStatusCode||'')};
+  const pic=((html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i)||[])[1]||'').replace(/&amp;/g,'&');
+  return {username:mm[5],fullName:mm[4],biography:mm[6],externalUrl:'',followersCount:igNum(mm[1]),followsCount:igNum(mm[2]),postsCount:igNum(mm[3]),profilePicUrl:/^https:\/\//.test(pic)?pic:'',latestPosts:[]}}
 async function igViaFetch(m,srv,ig){
   const r=await m.callTool(srv,'apify--web-fetch',{method:'GET',path:'/',query:{url:'https://i.instagram.com/api/v1/users/web_profile_info/?username='+encodeURIComponent(ig),formats:['text'],headers:JSON.stringify({'x-ig-app-id':'936619743392459'})}},{cache:false});
   const bl=igBlocks(r);
@@ -678,7 +689,7 @@ async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return
     if(!m){IGST='noconn';return}
     const url='https://www.instagram.com/'+ig+'/';let p=null,srv=null,last='';
     const IGIN={directUrls:[url],resultsType:'details',resultsLimit:12};
-    for(const sv of IG_SERVERS){if(sv==='Apify'){try{const x0=await igViaFetch(m,sv,ig);p={items:[x0]};srv=sv;break}catch(e){last=String(e&&(e.code||e.message)||'')+(e&&e.message?' '+e.message:'');if(/not_connected|not_granted|denied|unknown_server|no_server/i.test(last))continue;if(/limit|exceeded|disabled|402/i.test(last)){IGST='limit';return}srv=sv;p=null;break}}
+    for(const sv of IG_SERVERS){if(sv==='Apify'){try{let x0=null;try{x0=await igViaFetch(m,sv,ig)}catch(e0){const c0=String(e0&&(e0.code||e0.message)||'');if(/not_connected|not_granted|denied|unknown_server|no_server|limit|exceeded|disabled|402/i.test(c0))throw e0;x0=await igViaPage(m,sv,ig)}p={items:[x0]};srv=sv;break}catch(e){last=String(e&&(e.code||e.message)||'')+(e&&e.message?' '+e.message:'');if(/not_connected|not_granted|denied|unknown_server|no_server/i.test(last))continue;if(/limit|exceeded|disabled|402/i.test(last)){IGST='limit';return}srv=sv;p=null;break}}
       try{const r=await m.callTool(sv,'call-actor',{actor:'apify/instagram-scraper',input:IGIN,waitSecs:45},{cache:false});
       p=igDeep(igBlocks(r),o=>(Array.isArray(o.items)||o.runId||o.defaultDatasetId||(o.storages&&o.storages.datasets))?o:(o.username&&o.followersCount!=null?{items:[o]}:null))||igJSON(r&&r.payload!==undefined?r.payload:r);srv=sv;break}
       catch(e){last=String(e&&(e.code||e.message)||'');if(/not_connected|not_granted|denied|unknown_server|no_server/i.test(last))continue;if(/limit|exceeded|disabled|402|403/i.test(String(e&&(e.message||''))+last)){IGST='limit';return}srv=sv;break}}
@@ -1096,7 +1107,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=11;
+window.TAP_VERSION=12;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
