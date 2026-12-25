@@ -1,6 +1,6 @@
 ---
 name: trucs-a-poster
-description: TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon carnet », et quand elle colle le message « Ajoute les photos de mon aperçu Instagram ». Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier mon Instagram », « aide-moi à connecter Apify », ou glisse le guide PDF du kit Trucs à poster.
+description: Tutoie toujours la personne, dès ta première phrase (jamais « vous », « votre »). TOUJOURS utiliser ce skill pour « Trucs à poster » ou « mon carnet », et quand elle colle le message « Ajoute les photos de mon aperçu Instagram ». Installe et met à jour « Trucs à poster », le carnet de contenu Instagram de Marion entreprend des trucs (idées, scripts, légendes, planning, aperçu Instagram). À utiliser quand la personne dit « installe mon carnet », « installe Trucs à poster », « passe mon carnet à la nouvelle version », « mets à jour mon carnet », « vérifie si mon carnet est à jour », « aide-moi à relier mon Instagram », « aide-moi à connecter Apify », ou glisse le guide PDF du kit Trucs à poster.
 ---
 
 # Trucs à poster
