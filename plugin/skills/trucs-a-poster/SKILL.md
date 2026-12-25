@@ -46,12 +46,12 @@ Le carnet lit son Instagram avec le connecteur **Windsor.ai for Social Media** (
 Si elle te demande de l'aide (« aide-moi à relier Windsor », « mon Instagram ne s'affiche pas »), guide-la une étape à la fois, en attendant sa réponse :
 1. Son compte Instagram doit être un compte professionnel (créatrice ou entreprise) : c'est le cas si elle voit ses statistiques dans l'appli Instagram.
 2. Aller sur https://onboard.windsor.ai/app/instagram, créer son compte Windsor gratuit (le plus simple : avec Google, sans carte bancaire), cliquer sur « Authorize via Instagram », se connecter à son Instagram et garder toutes les autorisations cochées.
-3. Dans Claude : Plug-ins (menu de gauche), onglet Connecteurs, chercher « Windsor » et choisir exactement « Windsor.ai for Social Media » (pas un autre Windsor), cliquer sur « Ajouter » et se connecter avec le même compte Windsor.
+3. Dans Claude : Plug-ins (menu de gauche) (si elle arrive dans les Paramètres : d'abord « Rechercher et ajouter d'autres plug-ins »), onglet Connecteurs, chercher « Windsor » et choisir exactement « Windsor.ai for Social Media » (pas un autre Windsor), cliquer sur « Ajouter » et se connecter avec le même compte Windsor.
 4. Revenir dans le carnet, recharger la page, cliquer sur « Autoriser », puis « J'ai connecté Windsor, vérifier ».
 Si tu as l'outil Windsor dans la conversation, vérifie toi-même : `get_connectors` doit renvoyer une entrée `instagram` avec son compte. S'il n'y en a pas, c'est l'étape 2 qui manque.
 Sans Windsor, le carnet ne peut pas afficher son Instagram.
 **Instagram Scraper** (connecteur personnalisé d'Apify, gratuit avec le crédit mensuel d'Apify, sans carte bancaire) sert à deux choses : l'onglet « Ce qui marche » (les reels des comptes de sa niche qui font plus de vues que d'habitude) et l'adresse de sa photo de profil. Sans lui, tout le reste marche. Pour l'ajouter, une étape à la fois :
-1. Plug-ins (menu de gauche), « Ajouter », puis « Ajouter un connecteur personnalisé ».
+1. Plug-ins (menu de gauche) (si elle arrive dans les Paramètres : d'abord « Rechercher et ajouter d'autres plug-ins »), « Ajouter », puis « Ajouter un connecteur personnalisé ».
 2. Nom : `Instagram Scraper`, exactement (le carnet l'appelle par ce nom).
 3. Adresse : `https://mcp.apify.com?tools=apify/instagram-reel-scraper,apify/instagram-profile-scraper,get-actor-run,get-dataset-items`
 4. « Ajouter », puis « Se connecter » : Apify demande de créer un compte, le plus simple est « Continuer avec Google ».
