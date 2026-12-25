@@ -10,7 +10,7 @@ description: Tutoie toujours la personne, dès ta première phrase (jamais « vo
 Fichiers du skill :
 - `assets/index.html` : la dernière version de la page. Son numéro de version est la ligne `window.TAP_VERSION=N;`.
 - `assets/thumb.png` : la vignette de la page, facultative (l'icône est déjà dans la page). Si tu ne peux pas la publier, ce n'est pas grave : ne le signale pas à la personne.
-- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Windsor pour son Instagram, et Apify pour sa photo de profil). À déclarer tel quel.
+- `assets/capacites.json` : ce que la page a le droit d'utiliser (sa base de données, Claude, le connecteur Windsor pour son Instagram, et le connecteur Instagram Scraper pour sa niche et sa photo de profil). À déclarer tel quel.
 - `scripts/photos.py` : télécharge les photos de son aperçu Instagram (photo de profil, miniatures des posts) et prépare les fichiers à publier à côté de la page.
 
 Règles qui ne se discutent pas :
@@ -28,7 +28,7 @@ Règles qui ne se discutent pas :
 2. **Publie la page** comme nouvel artifact : fichier `index.html` (copie de `assets/index.html`), et si tu le peux `thumb.png` à côté, titre « 🏄🏻‍♀️ Mes trucs à poster », icône « heart ».
 3. **Donne-lui ses autorisations** : déclare pour cet artifact exactement le contenu de `assets/capacites.json`.
 4. **Épingle le carnet** dans la barre de gauche de son Claude (si tu as un outil pour épingler un artifact, utilise-le ; sinon dis-lui : « Clique sur les ⋯ à côté du nom du carnet, puis Épingler »), pour qu'elle le retrouve toujours.
-5. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude (et Windsor et Apify, pour ton Instagram), clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
+5. **Envoie-lui le lien** avec ces mots : « Ton carnet est prêt ! Ouvre-le : à la première ouverture, une fenêtre te demande d'autoriser ton carnet à utiliser Claude (et Windsor et Instagram Scraper, pour ton Instagram et ta niche), clique sur Autoriser. Ensuite, va dans Réglages et présente-toi : ton prénom, ton @ Instagram, ce que tu fais, ta cible. »
 6. **Propose la mise à jour automatique** (voir plus bas). Si elle dit oui, crée la tâche.
 7. Dis-lui que pour bien utiliser son carnet (accroches, scripts, légendes), un abonnement Claude Pro est conseillé : en gratuit, les messages sont vite épuisés dans la journée.
 8. Dis-lui qu'elle peut ajouter le carnet à l'écran d'accueil de son téléphone : ouvrir le lien dans Safari, bouton Partager, « Sur l'écran d'accueil ».
@@ -43,15 +43,21 @@ Si elle te demande de l'aide (« aide-moi à relier Windsor », « mon Instagram
 4. Revenir dans le carnet, recharger la page, cliquer sur « Autoriser », puis « J'ai connecté Windsor, vérifier ».
 Si tu as l'outil Windsor dans la conversation, vérifie toi-même : `get_connectors` doit renvoyer une entrée `instagram` avec son compte. S'il n'y en a pas, c'est l'étape 2 qui manque.
 Sans Windsor, le carnet ne peut pas afficher son Instagram.
-**Apify** (connecteur officiel « Par Apify », gratuit, sans carte bancaire) sert seulement à trouver l'adresse de sa photo de profil, que Windsor ne donne pas. Si elle l'a refusé ou pas connecté, tout le reste marche : seule la photo de profil manque. Pour le connecter : Plug-ins (menu de gauche), onglet Connecteurs, chercher « Apify » (celui marqué « Par Apify »), « Connecter », puis « Continuer avec Google » pour créer le compte.
-Ne lui demande jamais de mot de passe ni de clé, et ne lui fais jamais ajouter de « connecteur personnalisé ».
+**Instagram Scraper** (connecteur personnalisé d'Apify, gratuit avec le crédit mensuel d'Apify, sans carte bancaire) sert à deux choses : l'onglet « Ce qui marche » (les reels des comptes de sa niche qui font plus de vues que d'habitude) et l'adresse de sa photo de profil. Sans lui, tout le reste marche. Pour l'ajouter, une étape à la fois :
+1. Plug-ins (menu de gauche), « Ajouter », puis « Ajouter un connecteur personnalisé ».
+2. Nom : `Instagram Scraper`, exactement (le carnet l'appelle par ce nom).
+3. Adresse : `https://mcp.apify.com?tools=apify/instagram-reel-scraper,apify/instagram-profile-scraper,get-actor-run,get-dataset-items`
+4. « Ajouter », puis « Se connecter » : Apify demande de créer un compte, le plus simple est « Continuer avec Google ».
+5. Dans le carnet : Réglages, bloc 6 « Ta niche », 3 à 8 comptes de sa niche ; puis onglet « Ce qui marche », « Trouve ce qui cartonne dans ma niche ».
+Le compte gratuit de Claude n'accepte qu'un seul connecteur personnalisé : si elle en a déjà un, elle doit choisir. Le crédit gratuit d'Apify est mensuel : une recherche par semaine suffit largement ; s'il est épuisé, le carnet le dit et rien n'est facturé.
+Ne lui demande jamais de mot de passe ni de clé.
 
 ## Ajouter les photos de l'aperçu Instagram
 
 Déclencheur : elle colle le message copié depuis son carnet, qui commence par « Ajoute les photos de mon aperçu Instagram » et contient une ligne « profil : https://… » et une ligne « CODE : https://… » par post.
 Le carnet ne peut pas afficher une image d'Instagram tout seul : c'est toi qui télécharges les photos et les publies à côté de la page.
 
-1. Enregistre son message tel quel dans `message.txt`. S'il n'a pas de ligne « profil : » et que tu as l'outil `apify--web-fetch` d'Apify : lis sa page `https://www.instagram.com/SON_COMPTE/` (format `html`), prends l'adresse de la balise `og:image` (ou une adresse cdninstagram.com qui contient `-19/`), et ajoute la ligne `profil : adresse` à `message.txt`. Puis puis lance `python3 scripts/photos.py message.txt photos` (le chemin `scripts/` est celui de ce skill).
+1. Enregistre son message tel quel dans `message.txt`. S'il n'a pas de ligne « profil : » et que tu as l'outil `apify--instagram-profile-scraper` (connecteur Instagram Scraper) : appelle-le avec `path: "/"` et `query: {"username": "SON_COMPTE"}`, prends `profilePicUrlHD` (ou `profilePicUrl`) et ajoute la ligne `profil : adresse` à `message.txt`. Le message contient aussi les couvertures des reels de sa niche : traite-les pareil. Puis puis lance `python3 scripts/photos.py message.txt photos` (le chemin `scripts/` est celui de ce skill).
 2. Si le script répond ECHEC parce qu'aucune image ne se télécharge, c'est qu'Internet est fermé aux images d'Instagram dans son Claude. Guide-la, une étape à la fois, en attendant sa réponse :
    1. Ouvrir https://claude.ai/settings/capabilities (Paramètres → Capacités).
    2. Dans « Créer et modifier des fichiers », activer « Utiliser Internet pendant la création de fichiers ».

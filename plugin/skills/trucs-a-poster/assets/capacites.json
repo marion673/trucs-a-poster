@@ -1,1 +1,1 @@
-{"db":{},"user":{},"sample":{},"assets":{},"mcp":{"servers":[{"server":"Windsor.ai for Social Media","tools":["get_data"]},{"server":"Apify","tools":["apify--web-fetch"]}]}}
+{"db":{},"user":{},"sample":{},"assets":{},"mcp":{"servers":[{"server":"Windsor.ai for Social Media","tools":["get_data"]},{"server":"Instagram Scraper","tools":["apify--instagram-reel-scraper","apify--instagram-profile-scraper","get-actor-run","get-dataset-items"]}]}}

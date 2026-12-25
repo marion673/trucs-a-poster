@@ -181,6 +181,7 @@ input::placeholder,textarea::placeholder{color:#c4babe!important;font-weight:400
 .card[draggable=true]{cursor:grab}.card.dragging{opacity:.45}.col.over{outline:2px dashed var(--fr);outline-offset:-4px;background:color-mix(in srgb,var(--fr) 6%,var(--soft))}
 .igwait{border:1px dashed var(--line);border-radius:16px;padding:14px 16px;background:var(--paper);font-size:13px}.gr .noimg{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;background:light-dark(#f3ece9,#2a2026);font-size:22px}
 .ignote{font-size:12px;color:var(--mute);margin:6px 10px;line-height:1.6}
+.nfind{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:6px 0 14px}.nfind .note{margin:0}
 .igwait .igsteps{margin:6px 0 10px 18px;padding:0;color:var(--mute);line-height:1.7}.igwait .igsteps a{font-weight:600}.igcopy{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:1px 9px;font-size:12px;cursor:pointer;margin-left:4px}.igwait .btn{margin:4px 8px 0 0}
 .igwait p{margin:4px 0 8px;color:var(--mute)}.igwait a{color:var(--fr);font-weight:600}
 .ptools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:10px}.ptools .tl{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:999px}.ptools .tl:hover,.ptools .tl.on{background:var(--soft);color:var(--fr)}.ptools{gap:6px!important}.ptools .tlh{flex-basis:100%;font-size:12.5px;color:var(--mute);margin:0 0 -2px 2px}.ptools .tl{color:var(--fr)!important;background:var(--soft);white-space:nowrap;padding:6px 11px!important;font-size:12.5px!important}.ptools .tl:hover,.ptools .tl.on{background:color-mix(in srgb,var(--fr) 12%,var(--paper))!important}@media(max-width:640px){.ptools .btn{flex-basis:100%;margin-left:0!important;margin-top:4px;text-align:center;justify-content:center}}.ptools .btn{margin-left:auto;padding:7px 16px;font-size:13px}
@@ -221,6 +222,7 @@ details.add{margin-top:26px}details.add summary{cursor:pointer;color:var(--fr);f
 <section class="view band" id="v-niche" hidden><div class="wrap">
   <h2>Ce qui marche dans ma niche</h2>
   <p class="hand">les reels de ta niche qui font beaucoup plus de vues que d'habitude : inspire-toi du sujet et de l'accroche, jamais des mots exacts</p>
+  <div id="nbox"></div>
   <p class="note" id="vinfo"></p>
   <div class="filters" id="nfilters"></div>
   <div class="wall" id="wall"></div>
@@ -366,6 +368,7 @@ details.add{margin-top:26px}details.add summary{cursor:pointer;color:var(--fr);f
 <details class="rblk"><summary><span class="rn">3</span><span class="rt2"><b>Ce que tu vends</b><small>tes offres</small></span></summary><div class="set"><label style="grid-column:1/-1"><span>Ce que tu vends<span class="info l" tabindex="0" role="note" aria-label="Tes offres : Claude fait en sorte que tes contenus mènent vers elles." data-tip="Tes offres : Claude fait en sorte que tes contenus mènent vers elles.">i</span></span><textarea name="offre" placeholder="Ex. : mes tasses (35 €, pour les amoureuses du café), mes ateliers poterie du samedi (pour celles qui veulent apprendre en s’amusant)"></textarea></label></div></details>
 <details class="rblk"><summary><span class="rn">4</span><span class="rt2"><b>Ton avatar</b><small>la personne à qui tu parles, en 6 profils</small></span></summary><div class="set"><p class="hint" style="grid-column:1/-1;margin:0">Recopie ce que tu as écrit dans ton carnet de bord du module 1. Plus c’est précis, plus tes idées, tes accroches et tes légendes vont lui parler.</p><label style="grid-column:1/-1"><span>Ton avatar en une phrase<span class="info l" tabindex="0" role="note" aria-label="La personne idéale à qui tu parles, avec son problème ou son envie." data-tip="La personne idéale à qui tu parles, avec son problème ou son envie.">i</span></span><input type="text" name="cible" placeholder="Ex. : les jeunes mamans qui veulent une déco faite main"></label><label style="grid-column:1/-1"><span>Profil observable<span class="info l" tabindex="0" role="note" aria-label="Son âge, son rythme de vie, les lieux où elle va, les comptes qu’elle suit" data-tip="Son âge, son rythme de vie, les lieux où elle va, les comptes qu’elle suit">i</span></span><textarea name="avObs" placeholder="Ex. : 30-40 ans, maman de deux enfants, bosse à mi-temps, suit des comptes de déco et de recettes"></textarea></label><label style="grid-column:1/-1"><span>Profil émotionnel<span class="info l" tabindex="0" role="note" aria-label="Ses frustrations, ses peurs, ses désirs, et les mots exacts qu’elle emploie" data-tip="Ses frustrations, ses peurs, ses désirs, et les mots exacts qu’elle emploie">i</span></span><textarea name="avEmo" placeholder="Ex. : frustrée que sa maison ressemble à un catalogue, peur de mal choisir, rêve d’un intérieur qui lui ressemble. Ses mots : « je ne sais pas par où commencer »"></textarea></label><label style="grid-column:1/-1"><span>Profil aspirationnel<span class="info l" tabindex="0" role="note" aria-label="Sa vision de la réussite, l’idéal qu’elle a d’elle-même" data-tip="Sa vision de la réussite, l’idéal qu’elle a d’elle-même">i</span></span><textarea name="avAsp" placeholder="Ex. : une maison chaleureuse où ses amis se sentent bien, être une femme qui prend le temps"></textarea></label><label style="grid-column:1/-1"><span>Profil comportemental<span class="info l" tabindex="0" role="note" aria-label="Ses fausses croyances, ses mauvaises expériences, ses objections et ses freins avant d’acheter" data-tip="Ses fausses croyances, ses mauvaises expériences, ses objections et ses freins avant d’acheter">i</span></span><textarea name="avComp" placeholder="Ex. : croit que le fait main est hors de prix, a déjà acheté des tasses qui se sont cassées, se dit « je verrai plus tard »"></textarea></label><label style="grid-column:1/-1"><span>Profil relationnel et esthétique<span class="info l" tabindex="0" role="note" aria-label="Le ton, les formats et les codes visuels qu’elle aime" data-tip="Le ton, les formats et les codes visuels qu’elle aime">i</span></span><textarea name="avRel" placeholder="Ex. : aime qu’on lui parle comme une copine, regarde surtout des reels courts, adore les couleurs douces"></textarea></label><label style="grid-column:1/-1"><span>Profil humain et affinitaire<span class="info l" tabindex="0" role="note" aria-label="Ses valeurs, ses petits bouts de vie, les causes qui lui tiennent à cœur" data-tip="Ses valeurs, ses petits bouts de vie, les causes qui lui tiennent à cœur">i</span></span><textarea name="avHum" placeholder="Ex. : consomme local, aime les marchés du dimanche, les plantes, défend l’artisanat"></textarea></label></div></details>
 <details class="rblk"><summary><span class="rn">5</span><span class="rt2"><b>Tes hashtags</b><small>tes 3 paquets de 5</small></span></summary><div class="set"><p class="hint" style="grid-column:1/-1;margin:0;font-size:13px"><b style="color:var(--ink)">Tes 3 paquets de hashtags</b> · 5 hashtags tournés vers ta cible dans chaque paquet. Le carnet les alterne d'un post à l'autre et les ajoute sous ta légende.</p><label style="grid-column:1/-1">Paquet 1<input type="text" name="tag1" placeholder="Ex. : #decointerieure #interieurcosy #decomaison #mamanorganisee #cocooning"></label><label style="grid-column:1/-1">Paquet 2<input type="text" name="tag2" placeholder="Ex. : #decoboheme #ideecadeau #maisonchaleureuse #slowlife #consommerlocal"></label><label style="grid-column:1/-1">Paquet 3<input type="text" name="tag3" placeholder="Ex. : #petitdejeuner #pausecafe #moodmaison #artdevivre #faitmainenfrance"></label></div></details>
+<details class="rblk"><summary><span class="rn">6</span><span class="rt2"><b>Ta niche</b><small>les comptes que le carnet surveille pour toi</small></span></summary><div class="set"><p class="hint" style="grid-column:1/-1;margin:0;font-size:13px">3 à 8 comptes Instagram qui parlent <b style="color:var(--ink)">à la même cible que toi</b>, petits ou gros. Le carnet repère leurs reels qui font beaucoup plus de vues que d’habitude, dans l’onglet « Ce qui marche ».</p><label style="grid-column:1/-1">Les comptes de ta niche<textarea name="niche" rows="2" placeholder="Ex. : @compte1 @compte2 @compte3"></textarea></label></div></details>
   </div>
   <h3 style="margin-top:22px;font-size:18px">Mon rythme</h3><p class="note">Les jours où tu publies. Clique sur un jour pour passer de rien → reel → carrousel, puis choisis ton heure de publication. Le carnet place tes vidéos prêtes sur ces jours-là.</p>
   <div class="days" id="days"></div>
@@ -481,8 +484,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ST=[['I','Idée'],['S','À scripter'],['T','À tourner'],['M','À monter'],['V','À valider'],['P','Prêt'],['G','Programmé'],['D','Publié']];
 const SN=Object.fromEntries(ST);
 const STEPS=[{s:['T'],ic:'🎬',t:'À tourner',h:'script validé, prête pour ta session',nx:'M',nl:'✓ Tournée',bk:'I',bl:'↩ En idée'},{s:['M'],ic:'✂️',t:'À monter',h:'monte-la avec ton outil (CapCut, Edits…)',nx:'P',nl:'✓ Montée'},{s:['P','G'],ic:'🗓️',t:'Prêt à poster',h:'programme-la sur Insta à la date prévue',bk:'M',bl:'↩ Pas prête'},{s:['D'],ic:'✅',t:'Publié',h:'les 30 derniers jours'}];
-const PKEYS=['prenom','ig','metier','cible','offre','ton','methode','obj','tag1','tag2','tag3','promesse','mission','diff','transfo','univers','avObs','avEmo','avAsp','avComp','avRel','avHum'];
-const DEF={prenom:'',promesse:'',mission:'',diff:'',transfo:'',univers:'',avObs:'',avEmo:'',avAsp:'',avComp:'',avRel:'',avHum:'',metier:'',cible:'',offre:'',ton:'',methode:'',_m:"Accroche = une scène courte + un élément manquant (le mystère) → bridge (phrase de rétention qui relance la curiosité avec un élément manquant, sans donner la réponse) → contexte → bridge → chute utile avec la révélation à la fin, et un seul appel à l'action qui ne fait pas commercial.",pE:'Éducatif',pA:'Attache',pT:'Attire',obj:'',tag1:'',tag2:'',tag3:'',slots:{2:'R',5:'R',0:'C'}};
+const PKEYS=['prenom','ig','metier','cible','offre','ton','methode','obj','tag1','tag2','tag3','promesse','mission','diff','transfo','univers','avObs','avEmo','avAsp','avComp','avRel','avHum','niche'];
+const DEF={prenom:'',promesse:'',mission:'',diff:'',transfo:'',univers:'',avObs:'',avEmo:'',avAsp:'',avComp:'',avRel:'',avHum:'',metier:'',cible:'',offre:'',ton:'',methode:'',_m:"Accroche = une scène courte + un élément manquant (le mystère) → bridge (phrase de rétention qui relance la curiosité avec un élément manquant, sans donner la réponse) → contexte → bridge → chute utile avec la révélation à la fin, et un seul appel à l'action qui ne fait pas commercial.",pE:'Éducatif',pA:'Attache',pT:'Attire',obj:'',tag1:'',tag2:'',tag3:'',niche:'',slots:{2:'R',5:'R',0:'C'}};
 const S={veille:[],db:null,items:[],niche:[],prof:{...DEF},col:null,uid:null,sample:null,ready:false};
 const FMT=[['FC','🎥 Face caméra'],['VO','🎙️ Voix off'],['TX','📝 Texte à l\'écran'],['C','▦ Carrousel']];
 const fmtOf=x=>x.k==='C'?'C':(['FC','VO','TX'].includes(x.fmt)?x.fmt:'FC');
@@ -578,7 +581,7 @@ function render(){
   const me=S.veille.find(v=>v.id==='_moi')||igMine();drawIg(me);
   const tile=(o)=>`<div class="rc"><a class="tile" href="${esc(o.url)}" target="_blank" rel="noopener">${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy">`:`<span class="ph">${esc(o.t)}</span>`}${o.badge?`<span class="xb">${esc(o.badge)}</span>`:''}${o.nw?'<span class="nw">Nouveau</span>':''}<span class="ov"><b>${fmtN(o.v)}</b><small>VUES</small></span></a><span class="cap">${esc(o.t)}</span>${o.sub?`<span class="sv">${esc(o.sub)}</span>`:''}</div>`;
   const ln=allNiche().filter(n=>n.id!=='_moi').sort((a,b)=>(b.ratio||0)-(a.ratio||0)).slice(0,4);
-  $('#lastNiche').innerHTML=ln.length?ln.map(n=>tile({url:n.url,img:n.thumb,t:n.title||n.hook||'',v:num(n.vues),badge:n.ratio?(Math.round(n.ratio*10)/10).toString().replace('.',',')+'× sa normale':'',nw:isNew(n),sub:'@'+String(n.compte||'').replace(/^@/,'')})).join(''):'<p class="empty">Rien de repéré pour l\'instant</p>';
+  $('#lastNiche').innerHTML=ln.length?ln.map(n=>tile({url:n.url,img:String(n.thumb||'').startsWith('/_blob/')?n.thumb:igFile(n),t:n.title||n.hook||'',v:num(n.vues),badge:n.ratio?(Math.round(n.ratio*10)/10).toString().replace('.',',')+'× sa normale':'',nw:isNew(n),sub:'@'+String(n.compte||'').replace(/^@/,'')})).join(''):'<p class="empty">Rien de repéré pour l\'instant</p>';
   // niche
   $('#xinfo').innerHTML=info(XTXT,1);
   drawWall();
@@ -599,7 +602,7 @@ function render(){
 let igTab='grid';
 
 /* ---------- aperçu Instagram de la personne (Windsor, sinon page publique via Apify) ---------- */
-const IG_SERVERS=['Apify','Instagram Scraper','Instagram scraper'];
+const IG_SERVERS=[];
 const APIFY_URL='https://mcp.apify.com?tools=apify/instagram-scraper,apify/instagram-reel-scraper,apify/instagram-hashtag-scraper,apify/instagram-profile-scraper,apify/web-fetch,get-actor-run,get-dataset-items,get-key-value-store-record';
 let IGIMGERR='';
 let IGST='',IGERR='',IGBUSY=false,IGWERR='';
@@ -610,7 +613,7 @@ const igCode=u=>((String(u||'').match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/)||[])[
 const igSafe=f=>/^img\/ig\/[A-Za-z0-9_.-]+\.jpg$/.test(String(f||''))?f:'';
 function igFile(x){if(!IGF||!IGF.posts)return '';const c=(x&&x.code)||igCode(x&&x.url);return c?igSafe(IGF.posts[c]):''}
 function igAsk(me){const L=['Ajoute les photos de mon aperçu Instagram dans mon carnet Trucs à poster, avec le skill trucs-a-poster.','Compte : @'+(me.user||'')];
-  if(me.picSrc)L.push('profil : '+me.picSrc);for(const g of [...(me.grid||[]),...(me.top||[])])if(g.src&&(g.code||igCode(g.url)))L.push((g.code||igCode(g.url))+' : '+g.src);return L.join('\n')}
+  if(me.picSrc)L.push('profil : '+me.picSrc);for(const g of [...(me.grid||[]),...(me.top||[]),...S.veille.filter(v=>v.src==='niche'&&!v.hidden&&v.imgSrc).slice(0,12).map(v=>({src:v.imgSrc,code:v.code}))])if(g.src&&(g.code||igCode(g.url)))L.push((g.code||igCode(g.url))+' : '+g.src);return L.join('\n')}
 function igMine(){const h=igHandle();return S.insta&&S.insta.user&&S.insta.user.toLowerCase()===h?S.insta:null}
 function igWaitHtml(ig){const link=`<a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener">Voir mon compte →</a>`;
   if(IGST==='load')return `<div class="igwait"><b>📸 @${esc(ig)}</b><p>⏳ Je vais chercher ton compte Instagram… (ça peut prendre une minute)</p></div>`;
@@ -663,7 +666,63 @@ function igLoose(bl){let raw='';const take=o=>{if(typeof o==='string'&&o.indexOf
     posts.push({shortCode:sc,url:'https://www.instagram.com/p/'+sc+'/',displayUrl:str('thumbnail_src',seg)||str('display_url',seg),type:ty==='GraphSidecar'?'Sidecar':vid?'Video':'Image',videoViewCount:vv?+vv:null,likesCount:lk?+lk:0})}
   const fol=cnt('edge_followed_by');if(fol==null&&!str('username'))return null;
   return {username:str('username'),fullName:str('full_name'),biography:str('biography'),externalUrl:str('external_url'),followersCount:fol,followsCount:cnt('edge_follow'),postsCount:cnt('edge_owner_to_timeline_media'),profilePicUrlHD:str('profile_pic_url_hd'),profilePicUrl:str('profile_pic_url'),latestPosts:posts}}
-const WS='Windsor.ai for Social Media';
+const WS='Windsor.ai for Social Media',SC='Instagram Scraper';
+const SC_URL='https://mcp.apify.com?tools=apify/instagram-reel-scraper,apify/instagram-profile-scraper,get-actor-run,get-dataset-items';
+const RF='shortCode,url,ownerUsername,videoPlayCount,videoViewCount,likesCount,commentsCount,caption,timestamp,displayUrl,videoDuration,productType,type';
+const rows=o=>Array.isArray(o)&&o.length&&o[0]&&typeof o[0]==='object'&&(o[0].shortCode||o[0].ownerUsername||o[0].url)?{items:o}:(Array.isArray(o.items)&&o.items.length&&o.items[0]&&(o.items[0].shortCode||o.items[0].url)?o:null);
+async function scrReels(m,users){
+  const r=await m.callTool(SC,'apify--instagram-reel-scraper',{username:users,resultsLimit:12,onlyPostsNewerThan:'3 months',skipPinnedPosts:true,waitSecs:45},{cache:false});
+  const bl=igBlocks(r);const direct=igDeep(bl,rows);if(direct)return direct.items;
+  let run=igDeep(bl,o=>(o.runId||(o.id&&o.actId))?o:null)||igDeep(bl,o=>o.status&&(o.defaultDatasetId||o.storages)?o:null);
+  if(!run)throw {code:'scraper_illisible'};
+  const runId=run.runId||run.id;const dsOf=x=>x&&(x.defaultDatasetId||x.datasetId||(x.storages&&x.storages.datasets&&(x.storages.datasets.default&&x.storages.datasets.default.id||x.storages.datasets.default)));
+  for(let i=0;i<8&&!/SUCCEEDED|FAILED|ABORTED|TIMED/.test(String(run.status||''));i++){const q=igDeep(igBlocks(await m.callTool(SC,'get-actor-run',{runId,waitSecs:40},{cache:false})),o=>o.status?o:null);if(q)run={...run,...q}}
+  if(/FAILED|ABORTED|TIMED/.test(String(run.status)))throw {code:'scraper_'+String(run.status).toLowerCase()};
+  const ds=dsOf(run);const g=await m.callTool(SC,'get-dataset-items',{...(typeof ds==='string'&&ds?{datasetId:ds}:{runId}),limit:150,clean:true,fields:RF},{cache:false});
+  const it=igDeep(igBlocks(g),rows);return it?it.items:[]}
+function nicheUsers(){return [...new Set(String(S.prof.niche||'').split(/[\s,;]+/).map(x=>x.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'').replace(/^@/,'').toLowerCase()).filter(x=>/^[a-z0-9._]{2,30}$/.test(x)&&x!==igHandle()))].slice(0,8)}
+let NST='',NBUSY=false;
+async function nicheFind(){if(NBUSY)return;const us=nicheUsers();if(!us.length){NST='nousers';drawNiche();return}
+  NBUSY=true;NST='load';drawNiche();
+  try{let m=null;try{m=await window.claude?.use?.('mcp')}catch(e){}if(!m){NST='noconn';return}
+    let items;try{items=await scrReels(m,us)}catch(e){const c=String(e&&(e.code||e.message)||'')+' '+String(e&&e.message||'');if(/not_connected|not_granted|denied|unknown_server|no_server|not_declared/i.test(c)){NST='noconn';return}if(/limit|exceeded|disabled|402|403/i.test(c)){NST='limit';return}NST='err:'+c.slice(0,60);return}
+    const n=x=>{const v=+x;return isFinite(v)&&v>0?v:null};
+    const R=items.map(x=>({code:x.shortCode||igCode(x.url),own:String(x.ownerUsername||'').toLowerCase(),v:n(x.videoPlayCount)||n(x.videoViewCount),li:n(x.likesCount),co:n(x.commentsCount),cap:String(x.caption||''),ts:Date.parse(x.timestamp)||null,img:/^https:\/\//.test(x.displayUrl||'')?x.displayUrl:'',dur:n(x.videoDuration)})).filter(x=>x.code&&x.v);
+    if(!R.length){NST='vide';return}
+    const med={};for(const u of new Set(R.map(x=>x.own))){const a=R.filter(x=>x.own===u).map(x=>x.v).sort((a,b)=>a-b);med[u]=a.length?a[Math.floor(a.length/2)]:0}
+    R.forEach(x=>x.ratio=med[x.own]?x.v/med[x.own]:0);
+    const recent=R.filter(x=>!x.ts||Date.now()-x.ts<60*864e5);
+    let pick=recent.filter(x=>x.ratio>=1.5).sort((a,b)=>b.ratio-a.ratio).slice(0,12);
+    if(pick.length<4)pick=[...pick,...recent.filter(x=>!pick.includes(x)).sort((a,b)=>b.v-a.v)].slice(0,6);
+    const old=Object.fromEntries(S.veille.map(v=>[v.id,v]));pick=pick.filter(x=>!(old[x.code]&&old[x.code].hidden));
+    let an=[];if(S.sample&&pick.length){try{NST='analyse';drawNiche();
+      const j=await ask(ctx()+`\n\nVoici des reels de comptes de sa niche qui ont fait beaucoup plus de vues que d'habitude. Pour chacun, d'après sa légende, donne en français, en la tutoyant :\n- p : le pilier qui correspond le mieux (A = ${P().A}, E = ${P().E}, T = ${P().T})\n- title : le sujet en 6 mots maximum\n- hook : ce qu'on y voit, en une phrase\n- why : pourquoi ça marche, en 2 phrases maximum\n- idea : sa version à elle, adaptée à son métier et à sa cible, sans copier les mots\n- myhook : une accroche orale pour sa version, courte\nRéponds en JSON : {"r":[{"i":0,"p":"E","title":"","hook":"","why":"","idea":"","myhook":""}]}\n\n`+pick.map((x,i)=>`${i}. @${x.own} · ${x.v} vues (${(Math.round(x.ratio*10)/10)}× sa normale) · légende : ${x.cap.replace(/\s+/g,' ').slice(0,400)}`).join('\n'),true);
+      an=(j&&(j.r||j.reels))||[]}catch(e){an=[]}}
+    const at=Date.now();
+    for(const [i,x] of pick.entries()){const a=an.find(z=>+z.i===i)||{};const o=old[x.code]||{};
+      const d={...o,url:'https://www.instagram.com/reel/'+x.code+'/',code:x.code,compte:'@'+x.own,vues:x.v,likes:x.li,comm:x.co,dur:x.dur,ratio:Math.round(x.ratio*10)/10,imgSrc:x.img,src:'niche',at,
+        hook:a.hook||o.hook||x.cap.replace(/\s+/g,' ').slice(0,160),title:a.title||o.title||'',p:['A','E','T'].includes(a.p)?a.p:(o.p||''),why:a.why||o.why||'',idea:a.idea||o.idea||'',myhook:a.myhook||o.myhook||''};
+      for(const k of Object.keys(d))if(d[k]===undefined||d[k]===null)delete d[k];
+      const k0=S.veille.findIndex(v=>v.id===x.code);if(k0>=0)S.veille[k0]={...d,id:x.code};else S.veille.push({...d,id:x.code});
+      if(S.db){try{await S.db.doc('veille/'+x.code).set(d)}catch(e){}}}
+    NST='ok:'+pick.length}
+  catch(e){NST='err:'+String(e&&(e.code||e.message)||'').slice(0,60)}
+  finally{NBUSY=false;drawWall();render();drawNiche()}}
+function nicheSteps(){return `<ol class="igsteps"><li>Dans Claude : <b>Plug-ins</b> (menu de gauche), clique sur <b>Ajouter</b>, puis <b>Ajouter un connecteur personnalisé</b>.</li>
+  <li>Nom : <b>Instagram Scraper</b> (écris-le exactement comme ça).</li>
+  <li>Adresse : colle celle-ci <button type="button" class="igcopy" data-igcopy="${esc(SC_URL)}">Copier l’adresse</button></li>
+  <li>Clique sur <b>Ajouter</b>, puis sur <b>Se connecter</b> : Apify te demande de créer un compte gratuit. Le plus simple : <b>Continuer avec Google</b>, sans carte bancaire.</li>
+  <li>Reviens ici, recharge la page et clique sur <b>Autoriser</b> si Claude te le demande.</li></ol>`}
+function drawNiche(){const el=$('#nbox');if(!el)return;const us=nicheUsers(),go=`<button type="button" class="btn" data-nfind ${NBUSY?'disabled':''}>🔎 ${S.veille.some(v=>v.src==='niche')?'Relancer la recherche':'Trouve ce qui cartonne dans ma niche'}</button>`;
+  const noImg=S.veille.some(v=>v.src==='niche'&&!v.hidden&&!igFile(v)&&v.imgSrc);
+  const me=S.veille.find(v=>v.id==='_moi')||igMine()||{user:igHandle()};
+  const msg=NST==='load'?'⏳ Je regarde les derniers reels de '+us.length+' compte'+(us.length>1?'s':'')+'… (une à deux minutes)':NST==='analyse'?'✨ Claude analyse ce qui marche et prépare ta version…':
+    NST==='nousers'?'Ajoute d’abord les comptes de ta niche dans <a href="#reglages">Réglages</a>, bloc 6 « Ta niche ».':NST==='limit'?'Ton crédit Apify gratuit du mois est épuisé : relance le mois prochain, rien ne t’est facturé.':
+    NST==='vide'?'Je n’ai trouvé aucun reel récent sur ces comptes. Vérifie qu’ils sont publics et bien écrits.':/^ok:/.test(NST)?'✓ '+NST.slice(3)+' reels repérés. Une recherche par semaine suffit.':/^err:/.test(NST)?'La recherche n’a pas abouti ('+esc(NST.slice(4))+'). Réessaie dans un moment.':
+    us.length?'Je regarde les reels récents de '+us.map(u=>'@'+esc(u)).join(', ')+' et je garde ceux qui font beaucoup plus de vues que d’habitude.':'Ajoute les comptes de ta niche dans <a href="#reglages">Réglages</a> (bloc 6), puis lance la recherche.';
+  el.innerHTML=NST==='noconn'?`<div class="igwait"><b>🔎 Pour repérer ce qui cartonne dans ta niche (une seule fois, 3 minutes)</b><p>Ton carnet a besoin d’<b>Instagram Scraper</b>, un connecteur gratuit d’Apify qui lit les reels publics.</p>${nicheSteps()}<button type="button" class="btn" data-nfind>J’ai ajouté Instagram Scraper, lancer la recherche</button></div>`:
+    `<div class="nfind">${go}<p class="note">${msg}</p>${noImg?`<p class="note">📸 Pour voir les couvertures de ces reels (avec un abonnement Claude Pro), demande-les à Claude : clique sur le bouton, puis colle le message dans une nouvelle conversation. <button type="button" class="igcopy" data-igcopy="${esc(igAsk(me))}">Copier le message</button></p>`:''}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-nfind]'))nicheFind()});
 async function wGet(m,args){for(let i=0;i<5;i++){const r=await m.callTool(WS,'get_data',{connector:'instagram',reasoning:'aperçu Instagram du carnet Trucs à poster',...args},{cache:false});
   const o=igDeep(igBlocks(r),o=>(Array.isArray(o.data)||o.status)?o:null);if(!o)throw {code:'windsor_illisible'};
   if(!Array.isArray(o.data)&&/pending|running/i.test(String(o.status)))continue;if(o.error||/error|fail/i.test(String(o.status)))throw {code:'windsor',message:String(o.error||o.message||o.status).slice(0,80)};return o.data||[]}throw {code:'windsor_lent'}}
@@ -709,7 +768,7 @@ async function igSync(force){const ig=igHandle();if(!ig||IGBUSY||!S.ready)return
     if(!m){IGST='noconn';return}
     const url='https://www.instagram.com/'+ig+'/';let p=null,srv=null,last='';
     const IGIN={directUrls:[url],resultsType:'details',resultsLimit:12};let wErr='';
-    try{const wx=await igViaWindsor(m,ig);p={items:[wx]};srv=WS;try{const ap=await igViaPage(m,'Apify',ig);if(ap&&ap.profilePicUrl)wx.profilePicUrl=ap.profilePicUrl}catch(e){}}catch(e){wErr=String(e&&(e.code||e.message)||'');IGWERR=wErr;}
+    try{const wx=await igViaWindsor(m,ig);p={items:[wx]};srv=WS;try{const pr=igDeep(igBlocks(await m.callTool(SC,'apify--instagram-profile-scraper',{method:'GET',path:'/',query:{username:ig}},{cache:false})),o=>(o.profilePicUrlHD||o.profilePicUrl)?o:null);const u=pr&&[pr.profilePicUrlHD,pr.profilePicUrl].find(x=>/^https:\/\//.test(x||''));if(u)wx.profilePicUrl=u}catch(e){}}catch(e){wErr=String(e&&(e.code||e.message)||'');IGWERR=wErr;}
     if(!srv)
     for(const sv of IG_SERVERS){if(sv==='Apify'){try{let x0=null;try{x0=await igViaFetch(m,sv,ig)}catch(e0){const c0=String(e0&&(e0.code||e0.message)||'');if(/not_connected|not_granted|denied|unknown_server|no_server|limit|exceeded|disabled|402/i.test(c0))throw e0;x0=await igViaPage(m,sv,ig)}p={items:[x0]};srv=sv;break}catch(e){last=String(e&&(e.code||e.message)||'')+(e&&e.message?' '+e.message:'');if(/not_connected|not_granted|denied|unknown_server|no_server/i.test(last))continue;if(/limit|exceeded|disabled|402/i.test(last)){IGST='limit';return}srv=sv;p=null;break}}
       try{const r=await m.callTool(sv,'call-actor',{actor:'apify/instagram-scraper',input:IGIN,waitSecs:45},{cache:false});
@@ -965,7 +1024,7 @@ function pubDate(n){if(n._pd!==undefined)return n._pd;const m=String(n.url||'').
 const isNew=n=>{const t=pubDate(n);return t!=null&&Date.now()-t<14*864e5};
 const allNiche=()=>[...S.veille.filter(v=>!v.hidden&&!String(v.id).startsWith('_')).map(v=>({...v,_v:1})),...S.niche].sort((a,b)=>(b.at||0)-(a.at||0)||(num(b.vues)||0)-(num(a.vues)||0));
 let nsort='ratio',nacc='';
-function drawWall(){const pp=P(),l=allNiche();
+function drawWall(){drawNiche();const pp=P(),l=allNiche();
   const accs=[...new Set(l.map(n=>n.compte).filter(Boolean))];
   const at=a=>'@'+String(a).replace(/^@/,'');
   const SORTS=[['ratio',"Plus de vues que d'habitude"],['vues','Le plus de vues'],['likes','Le plus de likes'],['enr',"Le plus d'enregistrements"],['comm','Le plus de commentaires'],['shares','Le plus de partages'],['recent','Les plus récents']].filter(([k])=>['ratio','vues','recent'].includes(k)||l.some(n=>num(n[k])!=null));
@@ -974,7 +1033,7 @@ function drawWall(){const pp=P(),l=allNiche();
   <div class="frow"><span class="flab">Pilier</span><button class="f" data-nf="" aria-pressed="${!nf}">Tous</button>${['A','E','T'].map(p=>`<button class="f" data-nf="${p}" aria-pressed="${nf===p}"><i class="pdot" style="background:${cv(p)}"></i>${esc(pp[p])}</button>`).join('')}${info(PTXT,1)}</div>
   ${accs.length>1?`<div class="frow"><span class="flab">Compte</span><select id="naccSel" aria-label="Compte"><option value="">Tous les comptes (${accs.length})</option>${[...accs].sort((a,b)=>at(a).localeCompare(at(b))).map(a=>`<option value="${esc(a)}"${nacc===a?' selected':''}>${esc(at(a))}</option>`).join('')}</select></div>`:''}`;
   const f=l.filter(n=>(!nf||n.p===nf)&&(!nacc||n.compte===nacc)).sort((a,b)=>{if(nsort==='recent'){const t=x=>pubDate(x)??(typeof x.at==='number'?x.at:(Date.parse(x.at)||0));return t(b)-t(a)}return (num(b[nsort])??-1)-(num(a[nsort])??-1)});
-  $('#wall').innerHTML=f.map(n=>{const ok=String(n.url||'').startsWith('https://');const img=String(n.thumb||'').startsWith('/_blob/')?`<img src="${esc(n.thumb)}" alt="" loading="lazy">`:`<span class="ph">${esc(String(n.hook||'').slice(0,120))}</span>`;
+  $('#wall').innerHTML=f.map(n=>{const ok=String(n.url||'').startsWith('https://');const nimg=String(n.thumb||'').startsWith('/_blob/')?n.thumb:igFile(n);const img=nimg?`<img src="${esc(nimg)}" alt="" loading="lazy">`:`<span class="ph">${esc(String(n.hook||'').slice(0,120))}</span>`;
     const pd=pubDate(n);const meta=[n.compte,pd?'publié le '+new Date(pd).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',num(n.dur)?Math.round(n.dur)+' s':'',num(n.likes)!=null?fmtN(num(n.likes))+' likes':'',num(n.comm)!=null?fmtN(num(n.comm))+' commentaires':'',num(n.shares)!=null?fmtN(num(n.shares))+' partages':'',num(n.enr)!=null?fmtN(num(n.enr))+' enreg.':''].filter(Boolean).map(esc).join(' · ');
     return `<article class="rc" style="--c:${cv(n.p)}"><a class="tile" ${ok?`href="${esc(n.url)}" target="_blank" rel="noopener"`:''} aria-label="Voir le reel sur Instagram">${img}${num(n.ratio)?`<span class="xb">${esc(String(Math.round(n.ratio)))}× sa normale</span>`:''}${isNew(n)?'<span class="nw">Nouveau</span>':''}<span class="ov">${num(n.vues)!=null?`<b>${fmtN(num(n.vues))}</b><small>vues</small>`:''}</span></a>
     <h3 class="rt">${esc(n.title||String(n.hook||'').slice(0,60))}</h3><p class="rm"><span class="dotp"></span>${meta}</p>
@@ -1131,7 +1190,7 @@ route();render();drawSettings();
 }
 </style>
 <script>
-window.TAP_VERSION=16;
+window.TAP_VERSION=17;
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/marion673/trucs-a-poster@main/version.js';
 s.onload=function(){var L=window.TAP_LATEST;if(!L||!(+L.v>window.TAP_VERSION))return;var b=document.getElementById('vbanner');if(!b)return;
 b.innerHTML='<div class="banner"><span>✨ Une nouvelle version de ton carnet est prête. Écris à ton Claude : <b>Passe mon carnet à la nouvelle version</b></span><button type="button" class="btn ghost" id="vcopy">Copier la phrase</button></div>';
