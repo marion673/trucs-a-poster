@@ -1164,12 +1164,17 @@ async function offerImport(db){try{const snap=await db.doc('import/marion').get(
     for(const x of items){if(S.items.some(i=>i.id===x.id))continue;const d={...x,type:'item',at:x.at||Date.now()};S.items.push(d);await put(d)}
     render();drawSettings();bn.innerHTML=`<div class="banner"><span>C'est fait ✿ ${items.length} contenus importés</span></div>`;setTimeout(()=>{bn.innerHTML=''},6000)}}catch(e){}}
 
-async function applyProfileImport(){try{if(!S.db||(S.prof&&S.prof.prenom))return;const sn=await S.db.doc('import/profil').get();if(!sn.exists)return;const d=sn.data();if(!d||d.done||!d.prof)return;
+async function applyProfileImport(){try{if(!S.db)return;const sn=await S.db.doc('import/profil').get();if(!sn.exists)return;const d=sn.data();if(!d||!d.prof)return;
+  const at=+d.at||0,ia=+S.prof.impAt||0;if(d.done&&!ia)return;if(at<=ia)return;
   const np={};for(const k of PKEYS){if(typeof d.prof[k]==='string'&&d.prof[k].trim())np[k]=d.prof[k].trim()}
+  const sl=d.prof.slots;if(sl&&typeof sl==='object'){const o={};for(const k of ['0','1','2','3','4','5','6']){if(sl[k]==='R'||sl[k]==='C')o[k]=sl[k]}if(Object.keys(o).length)np.slots=o}
+  const hr=d.prof.hours;if(hr&&typeof hr==='object'){const o={};for(const k of Object.keys(hr)){if(/^[0-6]$/.test(k)&&/^\d{1,2}:\d{2}$/.test(String(hr[k])))o[k]=String(hr[k]).padStart(5,'0')}if(Object.keys(o).length)np.hours=o}
+  np.impAt=at||Date.now();
   if(np.ig)np.ig='@'+np.ig.replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?].*$/,'').replace(/^@+/,'');
   S.prof={...DEF,...S.prof,...np,id:'profile',type:'profile'};await put(S.prof);try{await S.db.doc('import/profil').set({...d,done:true})}catch(e){}
   render();drawSettings();const bn=$('#banner');bn.innerHTML=`<div class="banner"><span>Claude a rempli tes réglages ✿ Tu peux les relire quand tu veux dans Réglages.</span></div>`;setTimeout(()=>{bn.innerHTML=''},8000);setTimeout(()=>igSync(true),1500)}catch(e){}}
 
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ready)applyProfileImport()});
 /* ---------- démarrage ---------- */
 route();render();drawSettings();
 (async()=>{
