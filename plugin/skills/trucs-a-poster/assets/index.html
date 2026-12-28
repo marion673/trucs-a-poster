@@ -321,7 +321,7 @@ details.add{margin-top:26px}details.add summary{cursor:pointer;color:var(--fr);f
   <h2>🧭 Mon circuit</h2><p class="hand">de l'idée choisie jusqu'à la publication : chaque contenu avance de colonne en colonne</p>
   <div class="board" id="board"></div>
   <p class="note">Dès qu'une vidéo passe en « Prêt », je la booke sur ton prochain créneau libre (ton rythme est dans Réglages), en respectant reel ou carrousel.</p>
-  <h2 style="margin-top:34px">📅 Mon mois</h2><p class="hand">tes contenus datés, case par case : clique sur un contenu pour l'ouvrir</p>
+  <h2 class="monthh" style="margin-top:34px">📅 Mon mois</h2><p class="hand monthh">tes contenus datés, case par case : clique sur un contenu pour l'ouvrir</p>
   <div class="calhead"><button type="button" id="mPrev" aria-label="Mois précédent">‹</button><strong id="mlabel"></strong><button type="button" id="mNext" aria-label="Mois suivant">›</button><div class="legend" id="legend"></div></div>
   <div class="cal" id="cal"></div>
 </div></section>
@@ -354,7 +354,7 @@ details.add{margin-top:26px}details.add summary{cursor:pointer;color:var(--fr);f
 .rblks{display:flex;flex-direction:column;gap:12px;margin-top:16px}.rmore{margin-top:14px}.rmore h3{font-size:18px;margin:0 0 4px}.rmore h3 small{font-weight:400;color:var(--mute);font-size:14px}.rmore .note{margin:0 0 10px}.rhelp{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rclub{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px}.rclub a{font-weight:700;color:var(--fr)}.rblk{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:4px 16px}.rblk[open]{padding-bottom:16px}.rblk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 0}.rblk>summary::-webkit-details-marker{display:none}.rblk>summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .2s}.rblk[open]>summary::after{transform:rotate(180deg)}.rn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rose);color:var(--fr);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}.rt2{display:flex;flex-direction:column;line-height:1.25}.rt2 b{font-size:15px;color:var(--pru)}.rt2 small{font-size:12px;color:var(--mute)}.rblk .set{margin-top:4px}
 .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .set label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
-.days{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.dayw{display:flex;flex-direction:column;gap:6px;align-items:stretch}.dayh{font:inherit;font-size:13px;padding:5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-align:center;max-width:84px}
+.days{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.dayw{display:flex;flex-direction:column;gap:6px;align-items:stretch}.dayh{font:inherit;font-size:13px;padding:5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-align:center;max-width:100px}
 .dayb{border:1px solid var(--line);background:var(--paper);border-radius:12px;min-width:84px;min-height:56px;padding:6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:13px}
 .dayb b{font-size:15px}.dayb[data-k=R],.dayb[data-k=C]{background:var(--pru);border-color:var(--pru);color:#fff}
 @media(max-width:700px){.set{grid-template-columns:1fr}}
@@ -385,7 +385,8 @@ details.add{margin-top:26px}details.add summary{cursor:pointer;color:var(--fr);f
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-20px;z-index:3;background:var(--bg);margin:-20px calc(-1 * clamp(16px,3vw,28px)) 0;padding:12px clamp(16px,3vw,28px);border-bottom:1px solid var(--line)}
 .dsaved{font-size:12.5px;color:var(--mute);flex:1;text-align:right}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ttl{font:inherit;font-size:22px!important;font-weight:700;color:var(--pru);border:0!important;border-bottom:2px dashed transparent!important;border-radius:0!important;background:transparent!important;padding:6px 0!important;width:100%}
+.empty a{color:var(--fr)}
+.ttl{font:inherit;font-size:22px!important;font-weight:700;color:var(--pru);border:0!important;border-bottom:2px dashed transparent!important;border-radius:0!important;background:transparent!important;padding:6px 0!important;width:100%;resize:none;overflow:hidden;line-height:1.3;min-height:0!important;display:block}
 .ttl:hover,.ttl:focus{border-bottom-color:var(--line)!important;outline:none}
 .dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:-4px}
 .chipsel{width:auto!important;min-height:32px!important;border-radius:999px!important;font-size:13px!important;padding:4px 12px!important;background:var(--paper);border:1px solid var(--line)}
@@ -441,7 +442,7 @@ details.add{margin-top:26px}details.add summary{cursor:pointer;color:var(--fr);f
   <form class="dpanel" id="dform">
     <div class="dhead"><button type="button" class="back" id="dclose">← Retour</button><span class="dsaved" id="dsaved" aria-live="polite"></span><button class="btn" type="submit" id="dsub">✓ Terminé</button></div>
     <h3 id="dtitle" class="vh">Mon contenu</h3>
-    <input type="text" name="t" class="ttl" required placeholder="Le titre de ton idée…" aria-label="Titre">
+    <textarea name="t" class="ttl" rows="1" required placeholder="Le titre de ton idée…" aria-label="Titre"></textarea>
     <div class="dmeta"><label class="chipsel chipd mlab"><span>Pilier</span><select name="p" aria-label="Pilier"></select></label><span id="pinf"></span><label class="chipsel chipd mlab"><span>Format</span><select name="k" aria-label="Format"><option value="FC">🎥 Face caméra</option><option value="VO">🎙️ Voix off</option><option value="TX">📝 Texte à l'écran</option><option value="C">▦ Carrousel</option></select></label><span id="finf"></span><label class="chipsel chipd" id="dwrap">📅 <input type="date" name="d" aria-label="Date de publication"></label><select name="s" hidden aria-hidden="true"></select></div>
     <ol class="stepper" id="stepper" aria-label="Où en est ce contenu"></ol>
     <div class="nextbar" id="nextbar"></div>
@@ -582,7 +583,7 @@ function render(){
   const me=S.veille.find(v=>v.id==='_moi')||igMine();drawIg(me);
   const tile=(o)=>`<div class="rc"><a class="tile" href="${esc(o.url)}" target="_blank" rel="noopener">${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy">`:`<span class="ph">${esc(o.t)}</span>`}${o.badge?`<span class="xb">${esc(o.badge)}</span>`:''}${o.nw?'<span class="nw">Nouveau</span>':''}<span class="ov"><b>${fmtN(o.v)}</b><small>VUES</small></span></a><span class="cap">${esc(o.t)}</span>${o.sub?`<span class="sv">${esc(o.sub)}</span>`:''}</div>`;
   const ln=allNiche().filter(n=>n.id!=='_moi').sort((a,b)=>(b.ratio||0)-(a.ratio||0)).slice(0,4);
-  $('#lastNiche').innerHTML=ln.length?ln.map(n=>tile({url:n.url,img:String(n.thumb||'').startsWith('/_blob/')?n.thumb:igFile(n),t:n.title||n.hook||'',v:num(n.vues),badge:n.ratio?(Math.round(n.ratio*10)/10).toString().replace('.',',')+'× sa normale':'',nw:isNew(n),sub:'@'+String(n.compte||'').replace(/^@/,'')})).join(''):(nicheUsers().length?'<p class="empty">Rien de repéré pour l\'instant : lance la recherche dans <a href="#niche">Ce qui marche</a>.</p>':'<p class="empty">Ajoute les comptes de ta niche dans <a href="#reglages">Réglages</a> (bloc « Ta niche ») : je repère leurs reels qui cartonnent.</p>');
+  $('#lastNiche').innerHTML=ln.length?ln.map(n=>tile({url:n.url,img:String(n.thumb||'').startsWith('/_blob/')?n.thumb:igFile(n),t:n.title||n.hook||'',v:num(n.vues),badge:n.ratio?(Math.round(n.ratio*10)/10).toString().replace('.',',')+'× sa normale':'',nw:isNew(n),sub:'@'+String(n.compte||'').replace(/^@/,'')})).join(''):(nicheUsers().length?'<p class="empty" style="grid-column:1/-1">Rien de repéré pour l\'instant : lance la recherche dans <a href="#niche">Ce qui marche</a>.</p>':'<p class="empty" style="grid-column:1/-1">Ajoute les comptes de ta niche dans <a href="#reglages">Réglages</a> (bloc « Ta niche ») : je repère leurs reels qui cartonnent.</p>');
   // niche
   $('#xinfo').innerHTML=info(XTXT,1);
   drawWall();
@@ -719,7 +720,7 @@ function drawNiche(){const el=$('#nbox');if(!el)return;const us=nicheUsers(),go=
   const me=S.veille.find(v=>v.id==='_moi')||igMine()||{user:igHandle()};
   const msg=NST==='load'?'⏳ Je regarde les derniers reels de '+us.length+' compte'+(us.length>1?'s':'')+'… (une à deux minutes)':NST==='analyse'?'✨ Claude analyse ce qui marche et prépare ta version…':
     NST==='nousers'?'Ajoute d’abord les comptes de ta niche dans <a href="#reglages">Réglages</a>, bloc « Ta niche ».':NST==='limit'?'Ton crédit Apify gratuit du mois est épuisé : relance le mois prochain, rien ne t’est facturé.':
-    NST==='vide'?'Je n’ai trouvé aucun reel récent sur ces comptes. Vérifie qu’ils sont publics et bien écrits.':/^ok:/.test(NST)?'✓ '+NST.slice(3)+' reels repérés. Une recherche par semaine suffit.':/^err:/.test(NST)?'La recherche n’a pas abouti ('+esc(NST.slice(4))+'). Réessaie dans un moment.':
+    NST==='vide'?'Je n’ai trouvé aucun reel récent sur ces comptes. Vérifie qu’ils sont publics et bien écrits.':/^ok:/.test(NST)?'✓ '+NST.slice(3)+(+NST.slice(3)>1?' reels repérés':' reel repéré')+'. Une recherche par semaine suffit.':/^err:/.test(NST)?'La recherche n’a pas abouti ('+esc(NST.slice(4))+'). Réessaie dans un moment.':
     us.length?'Je regarde les reels récents de '+us.map(u=>'@'+esc(u)).join(', ')+' et je garde ceux qui font beaucoup plus de vues que d’habitude.':'Ajoute les comptes de ta niche dans <a href="#reglages">Réglages</a> (bloc « Ta niche »), puis lance la recherche.';
   el.innerHTML=NST==='noconn'?`<div class="igwait"><b>🔎 Pour repérer ce qui cartonne dans ta niche (une seule fois, 3 minutes)</b><p>Ton carnet a besoin d’<b>Instagram Scraper</b>, un connecteur gratuit d’Apify qui lit les reels publics.</p>${nicheSteps()}<button type="button" class="btn" data-nfind>J’ai ajouté Instagram Scraper, lancer la recherche</button></div>`:
     `<div class="nfind">${go}<p class="note">${msg}</p>${noImg?`<p class="note">📸 Pour voir les couvertures de ces reels (avec un abonnement Claude Pro), demande-les à Claude : clique sur le bouton, puis colle le message dans une nouvelle conversation. <button type="button" class="igcopy" data-igcopy="${esc(igAsk(me))}">Copier le message</button></p>`:''}</div>`}
@@ -867,7 +868,7 @@ function drawAgenda(){const el=$('#agenda');if(!el)return;const pp=P(),out=[],en
   for(const d=new Date(today);d<=end;d.setDate(d.getDate()+1)){const k=iso(d),ev=S.items.filter(x=>x.d===k&&['P','G','D'].includes(x.s)),slot=0;
     const dt=`<span class="dt">${d.getDate()}<small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small></span>`;
     ev.forEach(x=>out.push(`<button class="agr" data-open="${esc(x.id)}">${dt}<span class="tx"><b>${esc(x.t)}</b><span><i class="pdot" style="background:${cv(x.p)}"></i>${esc(pp[x.p]||'')} · ${x.k==='C'?'Carrousel':'Reel'} · ${esc(SN[x.s]||'')}</span></span></button>`));
-    if(slot&&!ev.length)out.push(`<div class="agr hole">${dt}<span class="tx"><b>Créneau à remplir</b><span>${slot==='C'?'carrousel':'reel'} · je le remplis avec ta prochaine vidéo montée</span></span></div>`)}
+    if(slot&&!ev.length)out.push(`<div class="agr hole">${dt}<span class="tx"><b>Créneau à remplir</b><span>${slot==='C'?'carrousel':'reel'} · je le remplis avec ton prochain contenu prêt</span></span></div>`)}
   el.innerHTML=`<div class="agd">${out.join('')||'<p class="empty">Rien de booké pour l\'instant : dès qu\'une vidéo est prête, je la place sur ton prochain créneau.</p>'}</div>`}
 let cm=new Date(today.getFullYear(),today.getMonth(),1);
 function drawCal(){if(!$('#cal'))return;
@@ -913,9 +914,11 @@ function drawStats(){
 /* ---------- tiroir ---------- */
 const dr=$('#drawer'),df=$('#dform');let cur=null,lastFocus=null;
 df.s.innerHTML=ST.map(z=>`<option value="${z[0]}">${z[1]}</option>`).join('');
+function fitTtl(){const t=df.t;t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+df.t.addEventListener('input',fitTtl);df.t.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
 function openItem(x){cur=x;POPEN.clear();MINEO.clear();CONSO.clear();lastFocus=document.activeElement;const pp=P();df.p.innerHTML=['A','E','T'].map(p=>`<option value="${p}">${esc(pp[p])}</option>`).join('');
   for(const k of ['t','s','d','p','k','hook','hookw','cover','script','caption','ins','notes','vues','likes','comm','part','enr','abo'])df[k].value=x[k]??'';df.k.value=fmtOf(x);$('#pinf').innerHTML=info(PTXT,1);$('#finf').innerHTML=info(FTXT,1);drawProps();drawTags();drawIgStat();drawReady(x);if(!x.props&&['I','S','T'].includes(x.s)&&S.sample&&!GEN.has(x.id)){$('#propmsg').textContent='Claude écrit tes 3 versions…';genProps(x).then(()=>{$('#propmsg').textContent='Coche tes préférées ↓'}).catch(()=>{$('#propmsg').textContent=''})}
-  $('#dtitle').textContent=S.items.some(i=>i.id===x.id)?'Mon contenu':'Nouveau contenu';$('#dsaved').textContent='';$('#dsub').textContent=S.items.some(i=>i.id===x.id)?'✓ Terminé':'Créer l’idée';dtab(x.s==='D'?'st':'w');refreshD();$('#ddel').hidden=!S.items.some(i=>i.id===x.id);$('#aimsg').textContent='';$('#dmsg').textContent='';dr.hidden=false;if(!x.t){df.t.focus()}else{$('#dclose').focus({preventScroll:true});df.scrollTop=0}}
+  $('#dtitle').textContent=S.items.some(i=>i.id===x.id)?'Mon contenu':'Nouveau contenu';$('#dsaved').textContent='';$('#dsub').textContent=S.items.some(i=>i.id===x.id)?'✓ Terminé':'Créer l’idée';dtab(x.s==='D'?'st':'w');refreshD();$('#ddel').hidden=!S.items.some(i=>i.id===x.id);$('#aimsg').textContent='';$('#dmsg').textContent='';dr.hidden=false;fitTtl();if(!x.t){df.t.focus()}else{$('#dclose').focus({preventScroll:true});df.scrollTop=0}}
 function drawReady(x){const el=$('#rdy');if(!['V','P','G','D'].includes(x.s)){el.hidden=true;el.innerHTML='';return}
   const cap=(x.caption||pickTxt(x,'caption')||'').trim(),tags=S.prof['tag'+tagOf(x)]||'',full=(cap+(tags?'\n\n'+tags:'')).trim();
   const st=x.s==='V'?'👀 à valider par toi':x.s==='P'?(x.d?'✅ prêt · booké le '+short(x.d)+' · pas encore programmé':'✅ prêt'):x.s==='G'?'🗓️ programmé le '+short(x.d||''):'✓ publié';
@@ -1067,7 +1070,7 @@ function drawWall(){drawNiche();const pp=P(),l=allNiche();
     <h3 class="rt">${esc(n.title||String(n.hook||'').slice(0,60))}</h3><p class="rm"><span class="dotp"></span>${meta}</p>
     ${n.added?`<div class="rdone"><button class="btn rbtn done" data-redopen="${esc(n.id)}">✓ Je le refais</button><button class="btn ghost rundo" data-redo="${esc(n.id)}">↩ Retirer</button></div>`:`<button class="btn rbtn" data-redo="${esc(n.id)}">↻ Refaire ce reel</button>`}
     <details class="rd"><summary>Détails</summary><h4>Ce qu'on y voit</h4><p>${esc(n.hook||'')}</p>${n.why?`<h4>Pourquoi ça marche</h4><p>${esc(n.why)}</p>`:''}${n.idea?`<h4>Ta version</h4><p>${esc(n.idea)}</p>`:''}${n.myhook?`<h4>Accroche proposée</h4><p>« ${esc(n.myhook)} »</p>`:''}<p class="rlinks">${ok?`<a class="link" href="${esc(n.url)}" target="_blank" rel="noopener">▶ Voir sur Instagram</a>`:''}${n._v?'':`<button class="lk" data-nan="${esc(n.id)}">✨ ${n.why?'Réanalyser':'Analyser'}</button>`}<button class="lk" data-nhide="${esc(n.id)}">${n._v?'Pas pour moi':'Supprimer'}</button></p></details></article>`}).join('')||'<p class="empty">Rien pour l\'instant</p>';
-  const lv=S.veille.reduce((a,v)=>Math.max(a,v.at||0),0);$('#vinfo').innerHTML=(lv?`${S.veille.filter(v=>!v.hidden).length} reels repérés · dernière veille le ${esc(new Date(lv).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))} · `:'')+'« × sa normale », c’est quoi ? '+info(XTXT,1);
+  const nv=S.veille.filter(v=>v.src==='niche'&&!v.hidden),lv=nv.reduce((a,v)=>Math.max(a,v.at||0),0);$('#vinfo').innerHTML=(lv?`${nv.length} reel${nv.length>1?'s':''} repéré${nv.length>1?'s':''} · dernière veille le ${esc(new Date(lv).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))} · `:'')+'« × sa normale », c’est quoi ? '+info(XTXT,1);
 }
 const fi=document.createElement('div');fi.className='drawer';fi.hidden=true;fi.setAttribute('role','dialog');fi.setAttribute('aria-modal','true');document.body.appendChild(fi);
 let fcur=null;
@@ -1208,8 +1211,8 @@ route();render();drawSettings();
   .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
   .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cal,.calhead,#v-planning .cal+.note{display:none}
-  #v-planning h2:nth-of-type(4){display:none}
-  .board{grid-auto-columns:78%}
+  .monthh{display:none!important}
+  .board{grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;overflow:visible;scroll-snap-type:none}
   #stbl{min-width:720px;font-size:13px;overflow:visible}#stbl th,#stbl td{padding:8px 7px}
   #stbl th:first-child,#stbl td:first-child{position:sticky;left:0;background:var(--paper);z-index:1;max-width:150px;box-shadow:1px 0 0 var(--line)}
   #stbl th:first-child{background:var(--soft)}
