@@ -77,6 +77,7 @@ Sans Windsor, le carnet ne peut pas afficher son Instagram.
 3. Adresse : `https://mcp.apify.com?tools=apify/instagram-reel-scraper,apify/instagram-profile-scraper,get-actor-run,get-dataset-items`
 4. « Ajouter », puis « Se connecter » : Apify demande de créer un compte, le plus simple est « Continuer avec Google ».
 5. Dans le carnet : Réglages, bloc « Ta niche », 3 à 8 comptes de sa niche ; puis onglet « Ce qui marche », « Trouve ce qui cartonne dans ma niche ».
+Si le carnet lui redemande d'ajouter Instagram Scraper alors qu'elle l'a déjà fait, c'est presque toujours le nom : dans Plug-ins, onglet Connecteurs, le connecteur doit s'appeler exactement `Instagram Scraper` (majuscules et espace compris). Sinon, elle le retire et le rajoute avec ce nom, puis recharge le carnet et clique sur « Autoriser ».
 Le compte gratuit de Claude n'accepte qu'un seul connecteur personnalisé : si elle en a déjà un, elle doit choisir. Le crédit gratuit d'Apify est mensuel : une recherche par semaine suffit largement ; s'il est épuisé, le carnet le dit et rien n'est facturé.
 Ne lui demande jamais de mot de passe ni de clé.
 
